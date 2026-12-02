@@ -19,13 +19,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=fae16a47af">
+<link rel="stylesheet" href="/style.css?v=0040d859d0">
 
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><nav class="nav" aria-label="Main"><a class="me" href="/">Connor McEleney</a><a href="/football/">Football</a><a href="/basketball/">Basketball</a><a href="/portal/" aria-current="page">Portal</a><a href="/hockey/">Hockey</a><a href="/track-record/">Track record</a><a href="/methods/">Methods</a><a href="/faq/">FAQ</a></nav></header>
-<main id="top">
+<main id="main" tabindex="-1">
 
+<div class="alert band" role="note"><div class="wrap"><b>Educational and unpaid.</b> Portal recommendations are free and offered for informational use. Paid scouting services for NCAA Division I programs require NCAA approval, so nothing here is a paid service, and any further arrangement goes through your compliance office first.</div></div>
 <section class="hero band"><div class="wrap grid2" style="align-items:end">
 <div><span class="lbl">Transfer portal, for college basketball staffs</span>
 <h1>Transfer targets translated to your level</h1>
@@ -52,10 +54,11 @@
 <a class="btn ghost" href="/methods/portal/" style="color:var(--ink)!important">How it works and how it was tested</a></div></div></section>
 </main>
 <footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
-<div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a><a href="/legal/">Privacy, terms and sources</a></div>
 <div>Spot an error or have a question? <a href="mailto:comceleney@gmail.com">comceleney@gmail.com</a>. This site uses no analytics and no cookies.</div>
 <div>Connor McEleney</div>
 </div></footer>
 
+<script>{const f=document.querySelector('form.bug');if(f)f.addEventListener('submit',e=>{e.preventDefault();const k=f.querySelector('#bug-kind').value,t=f.querySelector('#bug-what').value;location.href='mailto:comceleney@gmail.com?subject='+encodeURIComponent(f.dataset.where+': '+k)+'&body='+encodeURIComponent(t+'\n\nPage: '+location.href)})}</script>
 </body>
 </html>

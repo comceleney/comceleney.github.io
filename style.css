@@ -159,3 +159,22 @@ tr.det td{background:var(--panel);font-size:15px;padding:12px 14px}
 .feat .fc span{display:block;margin-top:2px}
 td.pl{min-width:9em}
 @media(max-width:600px){.feat{display:none}.hero.page h1{font-size:32px}.cta .btn{font-size:19px}}
+/* v3.2 */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:20;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font:600 18px "Barlow Condensed",sans-serif;text-decoration:none}
+.skip:focus{top:10px}
+main:focus{outline:none}
+.alert{padding-block:14px!important;background:color-mix(in srgb,var(--accent) 16%,var(--bg));border-bottom:1px solid color-mix(in srgb,var(--accent) 45%,transparent);font-size:16px}
+.tag2.warn{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--acc-ink)}
+.mv.new{color:var(--blue)}
+.strip{display:inline-flex;gap:3px;vertical-align:middle}
+.strip i{width:11px;height:11px;border-radius:3px;background:color-mix(in srgb,var(--line) 80%,transparent);display:inline-block}
+.strip i.on{background:var(--blue)}.strip i.two{background:var(--accent)}
+.sc-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:12px}
+.sc-grid label{display:grid;gap:4px;font:600 17px "Barlow Condensed",sans-serif}
+.sc-grid input,.bug textarea{font:16px "Source Serif 4",serif;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.bug{display:grid;gap:10px}.bug label{font:600 22px "Barlow Condensed",sans-serif}
+.bug textarea{padding:10px;min-height:96px}
+.bug .btn{justify-self:start}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:700px){.sc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>College basketball projections | Connor McEleney</title>
-<meta name="description" content="Daily college fantasy basketball projections for every D-I game, sealed before tipoff and graded against the box scores.">
+<meta name="description" content="Daily college fantasy basketball projections for every D-I game, sealed before tipoff and graded against the box scores. Custom scoring and CSV export.">
 <link rel="canonical" href="https://comceleney.github.io/basketball/">
 <meta property="og:title" content="College basketball projections | Connor McEleney">
-<meta property="og:description" content="Daily college fantasy basketball projections for every D-I game, sealed before tipoff and graded against the box scores.">
+<meta property="og:description" content="Daily college fantasy basketball projections for every D-I game, sealed before tipoff and graded against the box scores. Custom scoring and CSV export.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://comceleney.github.io/basketball/">
 <meta property="og:image" content="https://comceleney.github.io/og.png">
@@ -19,40 +19,67 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=fae16a47af">
-
+<link rel="stylesheet" href="/style.css?v=0040d859d0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Daily college fantasy basketball projections", "description": "Projected fantasy points with 80% ranges for every D-I men's college basketball player-game, sealed before tipoff and graded after.", "url": "https://comceleney.github.io/basketball/", "creator": {"@type": "Person", "name": "Connor McEleney"}, "isAccessibleForFree": true, "temporalCoverage": "2026-11-01/..", "keywords": ["college basketball", "fantasy basketball", "projections"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://comceleney.github.io/data/cbb/board.json"}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><nav class="nav" aria-label="Main"><a class="me" href="/">Connor McEleney</a><a href="/football/">Football</a><a href="/basketball/" aria-current="page">Basketball</a><a href="/portal/">Portal</a><a href="/hockey/">Hockey</a><a href="/track-record/">Track record</a><a href="/methods/">Methods</a><a href="/faq/">FAQ</a></nav></header>
-<main id="top">
+<main id="main" tabindex="-1">
 
-<section class="hero band page"><div class="wrap"><span class="lbl">College basketball</span><h1>Every D-I game, projected each morning</h1><p class="dek">Fantasy points for every D-I player with a game today, with an 80% range, plus a season board ranked by per-game value. Projections are sealed before the first tip and graded the next morning.</p><p class="updated" id="bb-upd">Loading</p></div></section>
+<section class="hero band page"><div class="wrap"><span class="lbl">College basketball</span><h1>Every D-I game, projected each morning</h1><p class="dek">Fantasy points for every D-I player with a game today, with an 80% range, plus a season board ranked by per-game value. Projections are sealed before the first tip and graded the next morning.</p><p class="updated" id="bb-upd" role="status">Loading</p></div></section>
+<div id="bb-warn"></div>
+<section class="band tight" style="padding-top:28px" id="scoring"><div class="wrap">
+<details class="panel" id="sc-box"><summary style="cursor:pointer;font:600 22px 'Barlow Condensed',sans-serif">Your league's scoring: <span id="sc-sum"></span></summary>
+<p class="note" style="margin-top:10px">Change the points per stat to match your league. Every projection, range, rank and export below rescores instantly, and your settings are saved on this device. Ranges for today's games are scaled to the new totals.</p>
+<form id="sc-form" class="sc-grid">
+<label>Points<input type="number" step="0.05" id="w-pts" inputmode="decimal"></label>
+<label>Rebounds<input type="number" step="0.05" id="w-reb" inputmode="decimal"></label>
+<label>Assists<input type="number" step="0.05" id="w-ast" inputmode="decimal"></label>
+<label>Steals<input type="number" step="0.05" id="w-stl" inputmode="decimal"></label>
+<label>Blocks<input type="number" step="0.05" id="w-blk" inputmode="decimal"></label>
+<label>Turnovers<input type="number" step="0.05" id="w-to" inputmode="decimal"></label>
+</form>
+<button type="button" class="sel" id="sc-reset" style="margin-top:12px">Reset to site scoring</button>
+</details></div></section>
 <section class="band" id="today"><div class="wrap">
 <div class="sec-head"><div><span class="lbl">Today</span><h2 id="t-h">Today's top projections</h2></div>
-<p>Scoring: PTS 1, REB 1.25, AST 1.5, STL 2, BLK 2, TO -1. Players expected to play at least 15 minutes, chosen before tipoff. Tap a player for minutes, availability and his season baseline.</p></div>
+<p>Players expected to play at least 15 minutes, chosen before tipoff. Tap a player for minutes, availability, his stat line and his season baseline.</p></div>
 <div class="feat" id="t-feat"></div>
-<div class="find"><input id="t-q" type="search" placeholder="Find a player or team" aria-label="Search today's slate"></div>
+<div class="find"><input id="t-q" type="search" placeholder="Find a player or team" aria-label="Search today's slate"><button type="button" class="sel" id="t-csv">Download CSV</button></div>
 <div class="scroll"><table>
-<thead><tr><th>#</th><th>Player</th><th class="hide">Game (CT)</th><th class="n">Proj.</th><th>80% range</th><th class="n hide">Season</th></tr></thead>
+<caption class="sr">Today's projections, ranked by projected fantasy points</caption>
+<thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="hide">Game (CT)</th><th scope="col" class="n">Proj.</th><th scope="col">80% range</th><th scope="col" class="n hide">Season</th></tr></thead>
 <tbody id="t-rows"><tr><td colspan="6" class="loading">Loading today's slate</td></tr></tbody></table></div>
 <button type="button" class="more-btn" id="t-more" style="margin-top:14px">Show more</button>
 </div></section>
 <section class="band why" id="board"><div class="wrap">
 <div class="sec-head"><div><span class="lbl">Season board</span><h2>Top 300 by per-game value</h2></div>
-<p>Value is the projection against an average D-I opponent on a neutral floor at league pace, so schedule strength doesn't flatter anyone. Minimum three games and 10 minutes a game. Sort by any column; your view is remembered on this device.</p></div>
+<p>Value is the projection against an average D-I opponent on a neutral floor at league pace. Minimum three games and 10 minutes a game. Sort by any column; the dots show games in the next seven days.</p></div>
 <div class="tabs" role="group" aria-label="Position" id="b-tabs"></div>
-<div class="find"><input id="b-q" type="search" placeholder="Find a player or team" aria-label="Search the board"><button type="button" class="sel" id="b-movers" aria-pressed="false">Biggest movers</button><span class="note" id="b-upd"></span></div>
+<div class="find"><input id="b-q" type="search" placeholder="Find a player or team" aria-label="Search the board"><button type="button" class="sel" id="b-movers" aria-pressed="false">Biggest movers</button><button type="button" class="sel" id="b-csv">Download CSV</button><span class="note" id="b-upd"></span></div>
 <div class="scroll"><table>
-<thead id="b-head"><tr><th>#</th><th>Player</th><th class="n"><button type="button" data-k="4">Value</button></th><th class="n hide"><button type="button" data-k="17">Move</button></th><th class="n"><button type="button" data-k="5">Min</button></th><th class="n hide"><button type="button" data-k="6">Pts</button></th><th class="n hide"><button type="button" data-k="7">Reb</button></th><th class="n hide"><button type="button" data-k="8">Ast</button></th><th class="n hide"><button type="button" data-k="9">Stl</button></th><th class="n hide"><button type="button" data-k="10">Blk</button></th><th class="n hide"><button type="button" data-k="11">TO</button></th></tr></thead>
+<caption class="sr">Season board: per-game value, movement, minutes, stat line and the next seven days of games</caption>
+<thead id="b-head"><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="n"><button type="button" data-k="4">Value</button></th><th scope="col" class="hide"><button type="button" data-k="17">Move</button></th><th scope="col" class="hide"><button type="button" data-k="20">Next 7 days</button></th><th scope="col" class="n"><button type="button" data-k="5">Min</button></th><th scope="col" class="n hide"><button type="button" data-k="6">Pts</button></th><th scope="col" class="n hide"><button type="button" data-k="7">Reb</button></th><th scope="col" class="n hide"><button type="button" data-k="8">Ast</button></th><th scope="col" class="n hide"><button type="button" data-k="9">Stl</button></th><th scope="col" class="n hide"><button type="button" data-k="10">Blk</button></th><th scope="col" class="n hide"><button type="button" data-k="11">TO</button></th></tr></thead>
 <tbody id="b-rows"></tbody></table></div>
 <button type="button" class="more-btn" id="b-more" style="margin-top:14px">Show more</button>
-<p class="disc">Source: CollegeBasketballData.com box scores, pulled each morning. The source can revise a box score after the fact; grades use the data available at grading time. About one player in six has no listed position and appears only under All. Projections are estimates with stated uncertainty, built for fantasy decisions. They are not betting advice and guarantee nothing about any game. <a href="/faq/#estimates">More on this</a>.</p>
+<p class="disc" id="b-src">Source: CollegeBasketballData.com box scores, pulled each morning. The source can revise a box score after the fact; grades use the data available at grading time. About one player in six has no listed position and appears only under All. Projections are estimates with stated uncertainty, built for fantasy decisions. They are not betting advice and guarantee nothing about any game. <a href="/faq/#estimates">More on this</a>.</p>
 </div></section>
 <section class="band"><div class="wrap grid2"><div><span class="lbl">Track record</span><h2>Graded every morning</h2></div>
 <div id="g-box"><div class="empty">The first sealed slate went out Dec. 2, 2026. Its grade posts the next morning.</div><p class="note" style="margin-top:12px"><a href="/track-record/#cbb">Every sealed day and its fingerprint</a> · <a href="/methods/basketball/">How the model works</a></p></div></div></section>
+<section class="band why" id="feedback"><div class="wrap grid2">
+<div><span class="lbl">Feedback</span><h2>Was this page useful?</h2>
+<div class="cta" style="margin-top:14px"><a class="btn ghost fbk" style="color:var(--ink)!important" href="mailto:comceleney@gmail.com?subject=Basketball board%3A%20useful">Yes</a><a class="btn ghost fbk" style="color:var(--ink)!important" href="mailto:comceleney@gmail.com?subject=Basketball board%3A%20not%20useful">No</a></div>
+<p class="note">Both open an email to me with the page filled in. Nothing is recorded on this site.</p></div>
+<form class="bug" data-where="Basketball board"><label for="bug-what">Report a problem</label>
+<select id="bug-kind" aria-label="Kind of problem" class="sel"><option>Wrong or missing data</option><option>Page looks broken</option><option>Something is confusing</option><option>Other</option></select>
+<textarea id="bug-what" rows="3" placeholder="What happened, and which player or number?"></textarea>
+<button type="submit" class="btn">Email the report</button>
+<p class="note" style="margin:6px 0 0">Opens your email app with the details filled in. If nothing opens, write to comceleney@gmail.com.</p></form>
+</div></section>
 </main>
 <footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
-<div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a><a href="/legal/">Privacy, terms and sources</a></div>
 <div>Spot an error or have a question? <a href="mailto:comceleney@gmail.com">comceleney@gmail.com</a>. This site uses no analytics and no cookies.</div>
 <div>Connor McEleney</div>
 </div></footer>
@@ -60,62 +87,96 @@
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const f1=x=>x==null?'':Number(x).toFixed(1);
+const f1=x=>x==null||isNaN(x)?'':Number(x).toFixed(1);
 const get=p=>fetch(p,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const ct=(t,o)=>{try{return new Date(t).toLocaleString('en-US',Object.assign({timeZone:'America/Chicago'},o))}catch(e){return ''}};
 const tip=t=>ct(t,{hour:'numeric',minute:'2-digit'});
 const dayLbl=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
-const store={get(){try{return JSON.parse(localStorage.getItem('bb-view')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('bb-view',JSON.stringify(v))}catch(e){}}};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const K=['pts','reb','ast','stl','blk','to'],DEF={pts:1,reb:1.25,ast:1.5,stl:2,blk:2,to:-1};
+let W=Object.assign({},DEF,ls.get('bb-scoring',{}));
+const custom=()=>K.some(k=>Number(W[k])!==DEF[k]);
+const score=s=>s?K.reduce((a,k,i)=>a+(Number(W[k])||0)*(s[i]||0),0):null;
+const csv=(name,meta,head,rows)=>{const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const txt=meta.map(m=>'# '+m).join('\n')+'\n'+[head,...rows].map(r=>r.map(q).join(',')).join('\n');try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){alert('Download is not available in this browser.')}};
+const avail=p=>p<0.5?'<span class="tag2 warn">Unlikely to play</span>':p<0.8?'<span class="tag2 warn">Questionable</span>':'';
 Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/cbb/grades.json')]).then(async([B,S,G])=>{
  S=S||{};G=G||{};
+ const nowDay=new Date().toLocaleDateString('en-CA',{timeZone:'America/Chicago'});
+ const warn=[];
+ if(!B)warn.push(['Data unavailable','The board could not be loaded. Try again in a minute; if it persists, the daily update may have failed.']);
+ else{const age=(Date.now()-new Date(B.updated).getTime())/36e5;
+  if(age>30)warn.push(['Data delayed','The last update was '+Math.round(age)+' hours ago. Projections below may be missing recent games.']);
+  else if(B.as_of<nowDay)warn.push(['Model not yet run today','Today\'s update runs each morning around 7:15 a.m. Central. These are the latest projections until then.']);
+  (B.warnings||[]).forEach(w=>warn.push(['Incomplete data',w]))}
+ $('bb-warn').innerHTML=warn.map(w=>`<div class="alert band" role="alert"><div class="wrap"><b>${esc(w[0])}.</b> ${esc(w[1])}</div></div>`).join('');
  const day=B?B.as_of:Object.keys(S).sort().pop();
  const slate=day&&S[day]?await get('/data/cbb/slates/'+day+'.json'):null;
- $('bb-upd').innerHTML=B?'Board refreshed '+esc(ct(B.updated,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' CT. '+(slate?'Today\'s slate sealed '+esc(tip(S[day].sealed_at))+' CT, fingerprint <code>'+esc(S[day].sha256.slice(0,16))+'…</code>':'No games left to seal today.')+' Model '+esc(B.model||'v2')+'.':'The board could not be loaded.';
- // ---- today
- let tq='',tn=20,topen=-1;const P=slate?slate.players:[];
+ $('bb-upd').innerHTML=B?'Board refreshed '+esc(ct(B.updated,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' CT, with games through '+esc(B.data_through?dayLbl(B.data_through):'yesterday')+'. '+(slate?'Today\'s slate sealed '+esc(tip(S[day].sealed_at))+' CT, fingerprint <code>'+esc(S[day].sha256.slice(0,16))+'…</code>. ':'No games left to seal today. ')+'Model '+esc(B.model||'v2')+'. Source: CollegeBasketballData.com.':'The board could not be loaded.';
+ const P=slate?slate.players:[],R=B?B.rows:[];
+ // scoring form
+ K.forEach(k=>{$('w-'+k).value=W[k]});
+ const sumTxt=()=>{$('sc-sum').textContent=custom()?'custom ('+K.map(k=>k.toUpperCase()+' '+W[k]).join(', ')+')':'site default (PTS 1, REB 1.25, AST 1.5, STL 2, BLK 2, TO -1)'};
+ $('sc-form').addEventListener('input',()=>{K.forEach(k=>{const v=parseFloat($('w-'+k).value);W[k]=isNaN(v)?0:v});ls.set('bb-scoring',W);sumTxt();redraw()});
+ $('sc-form').addEventListener('submit',e=>e.preventDefault());
+ $('sc-reset').addEventListener('click',()=>{W=Object.assign({},DEF);K.forEach(k=>{$('w-'+k).value=W[k]});ls.set('bb-scoring',{});sumTxt();redraw()});
+ sumTxt();
+ // today
+ let tq='',tn=20,topen=-1;
  if(slate)$('t-h').textContent=dayLbl(day)+': top projections';
- $('t-feat').innerHTML=P.slice(0,3).map(r=>`<div class="fc"><div class="n">${f1(r.proj)}</div><b>${esc(r.name)}</b><span>${esc(r.team)} ${esc(r.opp)}, ${esc(tip(r.tip))}</span></div>`).join('');
- const drawT=()=>{const L=P.map((r,i)=>({r,i})).filter(o=>!tq||(o.r.name+' '+o.r.team+' '+o.r.opp).toLowerCase().includes(tq));
-  const mx=Math.max(1,...P.slice(0,60).map(r=>r.p90));
-  $('t-rows').innerHTML=L.length?L.slice(0,tn).map(({r,i})=>`<tr class="pr" data-i="${i}" tabindex="0" aria-expanded="${topen===i}"><td class="rk">${i+1}</td><td class="pl"><b>${esc(r.name)}</b><span>${esc(r.team)}${r.pos?', '+esc(r.pos):''}</span></td><td class="hide">${esc(r.opp)}<br><span class="note">${esc(tip(r.tip))}</span></td><td class="n"><b>${f1(r.proj)}</b></td><td><div class="rg" aria-label="${f1(r.p10)} to ${f1(r.p90)}"><i style="left:${Math.min(r.p10/mx,1)*100}%;width:${Math.max(0,Math.min(r.p90,mx)-r.p10)/mx*100}%"></i><b style="left:${Math.min(r.proj/mx,1)*100}%"></b></div></td><td class="n hide">${f1(r.base)}</td></tr>`+(topen===i?`<tr class="det"><td colspan="6"><div class="det-grid"><div><b>${f1(r.p_min)}</b>Projected minutes</div><div><b>${Math.round(r.p_play*100)}%</b>Chance he plays</div><div><b>${f1(r.p10)} to ${f1(r.p90)}</b>80% range</div><div><b>${f1(r.base)}</b>Season FP/G (${r.gp} games)</div><div><b>${esc(r.opp)}</b>${esc(tip(r.tip))} CT</div></div></td></tr>`:'')).join(''):'<tr><td colspan="6" class="empty">'+(P.length?'No match.':'No D-I games left to project today.')+'</td></tr>';
+ const tp=r=>{const s=custom()&&r.stats?score(r.stats):r.proj;const f=r.proj?s/r.proj:1;return{proj:s,p10:r.p10*f,p90:r.p90*f}};
+ const drawT=()=>{const L=P.map((r,i)=>({r,i,v:tp(r)})).sort((a,b)=>b.v.proj-a.v.proj).map((o,j)=>Object.assign(o,{rk:j+1})).filter(o=>!tq||(o.r.name+' '+o.r.team+' '+o.r.opp).toLowerCase().includes(tq));
+  $('t-feat').innerHTML=L.slice(0,3).map(({r,v})=>`<div class="fc"><div class="n">${f1(v.proj)}</div><b>${esc(r.name)}</b><span>${esc(r.team)} ${esc(r.opp)}, ${esc(tip(r.tip))}</span></div>`).join('');
+  const mx=Math.max(1,...L.slice(0,60).map(o=>o.v.p90));
+  $('t-rows').innerHTML=L.length?L.slice(0,tn).map(({r,i,v,rk})=>`<tr class="pr" data-i="${i}" tabindex="0" aria-expanded="${topen===i}"><td class="rk">${rk}</td><td class="pl"><b>${esc(r.name)}</b><span>${esc(r.team)}${r.pos?', '+esc(r.pos):''} ${avail(r.p_play)}</span></td><td class="hide">${esc(r.opp)}<br><span class="note">${esc(tip(r.tip))}</span></td><td class="n"><b>${f1(v.proj)}</b></td><td><div class="rg" role="img" aria-label="80% range ${f1(v.p10)} to ${f1(v.p90)}"><i style="left:${Math.min(v.p10/mx,1)*100}%;width:${Math.max(0,Math.min(v.p90,mx)-v.p10)/mx*100}%"></i><b style="left:${Math.min(v.proj/mx,1)*100}%"></b></div></td><td class="n hide">${f1(r.base)}</td></tr>`+(topen===i?`<tr class="det"><td colspan="6"><div class="det-grid"><div><b>${f1(r.p_min)}</b>Projected minutes</div><div><b>${Math.round(r.p_play*100)}%</b>Chance he plays</div><div><b>${f1(v.p10)} to ${f1(v.p90)}</b>80% range</div>${r.stats?`<div><b>${r.stats.map(f1).join(' / ')}</b>Pts / Reb / Ast / Stl / Blk / TO</div>`:''}<div><b>${f1(r.base)}</b>Season FP/G, ${r.gp} games${custom()?' (site scoring)':''}</div><div><b>${esc(r.opp)}</b>${esc(tip(r.tip))} CT</div></div><p class="note" style="margin:8px 0 0"><a href="/methods/basketball/">How this projection is built</a></p></td></tr>`:'')).join(''):'<tr><td colspan="6" class="empty">'+(P.length?'No match.':(B?'No D-I games left to project today.':'Today\'s slate could not be loaded.'))+'</td></tr>';
   $('t-more').hidden=L.length<=tn};
- const tev=t=>{const tr=t.closest('tr.pr');if(!tr)return;const i=+tr.dataset.i;topen=topen===i?-1:i;drawT()};
- $('t-rows').addEventListener('click',e=>tev(e.target));$('t-rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tev(e.target)}});
+ const tev=t=>{const tr=t.closest('tr.pr');if(!tr)return;const i=+tr.dataset.i;topen=topen===i?-1:i;drawT();const el=document.querySelector('#t-rows tr.pr[data-i="'+i+'"]');if(el)el.focus()};
+ $('t-rows').addEventListener('click',e=>{if(e.target.closest('a'))return;tev(e.target)});$('t-rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tev(e.target)}});
  $('t-q').addEventListener('input',e=>{tq=e.target.value.trim().toLowerCase();tn=20;drawT()});
- $('t-more').addEventListener('click',()=>{tn+=40;drawT()});drawT();
- // ---- board
- const R=B?B.rows:[];const sv=store.get();let pos=sv.pos||'All',bq='',bn=25,k=sv.k||4,movers=false,bopen=-1;
+ $('t-more').addEventListener('click',()=>{tn+=40;drawT()});
+ $('t-csv').addEventListener('click',()=>{if(!P.length)return;csv('cbb-slate-'+day+'.csv',['College basketball projections for '+day+' by Connor McEleney (comceleney.github.io)','Model: '+(B?B.model:'cbb-fantasy v2')+'. Sealed '+(S[day]?S[day].sealed_at+' SHA-256 '+S[day].sha256:''),'Scoring: '+K.map(k=>k.toUpperCase()+' '+W[k]).join(', ')+(custom()?' (custom; ranges scaled)':''),'Source: CollegeBasketballData.com. Estimates only, not betting advice.'],['rank','player','team','pos','game','tip_utc','proj','p10','p90','proj_minutes','p_play','season_fpg'],P.map(r=>({r,v:tp(r)})).sort((a,b)=>b.v.proj-a.v.proj).map(({r,v},i)=>[i+1,r.name,r.team,r.pos,r.opp,r.tip,f1(v.proj),f1(v.p10),f1(v.p90),r.p_min,r.p_play,r.base]))});
+ // board
+ const sv=ls.get('bb-view',{});let pos=sv.pos||'All',bq='',bn=25,k=sv.k||4,movers=false,bopen=-1;
  const hasPrev=!!(B&&B.prev_as_of);
  $('b-upd').textContent=B?(hasPrev?'Moves compare with '+dayLbl(B.prev_as_of)+'.':'Moves start with the next daily update.'):'';
  const hl=location.hash.match(/^#p-(\d+)$/);const hid=hl?+hl[1]:null;
+ const val=r=>custom()?score(r.slice(6,12)):r[4];
+ const ng=r=>(r[20]||'').split('').reduce((a,c)=>a+(+c),0);
+ const mvLabel=r=>{if(!hasPrev)return '';if(r[17]==null)return '<span class="mv new">New</span>';const d=r[17]-r[0];return d>0?`<span class="mv up">Up ${d}</span>`:d<0?`<span class="mv dn">Down ${-d}</span>`:'<span class="mv">Same</span>'};
+ const strip=r=>{const s=r[20]||'';if(!s)return '';const n=ng(r);return `<span class="strip" role="img" aria-label="${n} game${n===1?'':'s'} in the next 7 days">${s.split('').map((c,i)=>`<i class="${c>0?'on':''}${c>1?' two':''}" title="${i===0?'Today':'+'+i+' days'}: ${c} game${c==='1'?'':'s'}"></i>`).join('')}</span>`};
+ const ranked=()=>{const L=R.map(r=>({r,v:val(r)}));if(custom()){L.sort((a,b)=>b.v-a.v)}return L.map((o,i)=>Object.assign(o,{rk:custom()?i+1:o.r[0]}))};
  const drawB=()=>{
   $('b-tabs').innerHTML=['All','G','F','C'].map(p=>`<button type="button" data-p="${p}" aria-pressed="${p===pos}">${p==='All'?'All':p==='G'?'Guards':p==='F'?'Forwards':'Centers'}</button>`).join('');
   $('b-movers').setAttribute('aria-pressed',movers);
   document.querySelectorAll('#b-head th').forEach(t=>t.removeAttribute('aria-sort'));
-  const kk=movers?18:k;const th=document.querySelector(`#b-head button[data-k="${kk===18?17:kk}"]`);if(th)th.parentElement.setAttribute('aria-sort','descending');
-  let L=R.filter(r=>(pos==='All'||r[3]===pos)&&(!bq||(r[1]+' '+r[2]).toLowerCase().includes(bq)));
-  if(movers)L=L.filter(r=>r[18]!=null).sort((a,b)=>Math.abs(b[18])-Math.abs(a[18]));
-  else if(k===17)L=L.slice().sort((a,b)=>((b[17]??b[0])-b[0])-((a[17]??a[0])-a[0]));
-  else L=L.slice().sort((a,b)=>(k===11?a[k]-b[k]:b[k]-a[k]));
-  if(hid!=null&&bn===25){const ix=L.findIndex(r=>r[16]===hid);if(ix>=bn)bn=ix+10}
-  $('b-rows').innerHTML=L.length?L.slice(0,bn).map(r=>{const mv=r[17]==null?'':(r[17]-r[0]>0?`<span class="mv up">▲${r[17]-r[0]}</span>`:r[17]-r[0]<0?`<span class="mv dn">▼${r[0]-r[17]}</span>`:'<span class="mv">–</span>');
-   const o=bopen===r[16];
-   return `<tr class="pr${r[16]===hid?' hl':''}" id="p-${r[16]}" data-a="${r[16]}" tabindex="0" aria-expanded="${o}"><td class="rk">${r[0]}</td><td class="pl"><b>${esc(r[1])}</b><span>${esc(r[2])}${r[3]?', '+esc(r[3]):''}${r[14]<0.8?', '+Math.round(r[14]*100)+'% to play':''}</span></td><td class="n"><b>${f1(r[4])}</b></td><td class="n hide">${mv}</td><td class="n">${f1(r[5])}</td>${[6,7,8,9,10,11].map(c=>`<td class="n hide">${f1(r[c])}</td>`).join('')}</tr>`+(o?`<tr class="det"><td colspan="11"><div class="det-grid"><div><b>${f1(r[6])} / ${f1(r[7])} / ${f1(r[8])}</b>Pts / Reb / Ast</div><div><b>${f1(r[9])} / ${f1(r[10])} / ${f1(r[11])}</b>Stl / Blk / TO</div><div><b>${f1(r[12])}</b>Season FP/G, ${r[13]} games</div><div><b>${Math.round(r[14]*100)}%</b>Chance he plays next game</div>${r[15]?`<div><b>${esc(r[15])}</b>Today: opponent and projection</div>`:''}</div><p class="note" style="margin:8px 0 0">${r[19]?'<b>Why he moved:</b> '+esc(r[19])+(r[18]!=null?' (value '+(r[18]>0?'+':'')+r[18].toFixed(1)+' since '+dayLbl(B.prev_as_of)+')':'')+'.':'Movement explanations start with the next daily update.'} <a href="#p-${r[16]}">Link to this player</a></p></td></tr>`:'');}).join(''):'<tr><td colspan="11" class="empty">'+(movers&&!hasPrev?'Movers appear after the next daily update.':'No match.')+'</td></tr>';
-  $('b-more').hidden=L.length<=bn;store.set({pos,k});
-  if(hid!=null){const el=document.getElementById('p-'+hid);if(el&&!drawB.done){drawB.done=1;el.scrollIntoView({block:'center'})}}};
- const bev=t=>{const tr=t.closest('tr.pr');if(!tr)return;const a=+tr.dataset.a;bopen=bopen===a?-1:a;drawB()};
+  const th=document.querySelector(`#b-head button[data-k="${movers?17:k}"]`);if(th)th.parentElement.setAttribute('aria-sort','descending');
+  let L=ranked().filter(({r})=>(pos==='All'||r[3]===pos)&&(!bq||(r[1]+' '+r[2]).toLowerCase().includes(bq)));
+  if(movers)L=L.filter(o=>o.r[18]!=null).sort((a,b)=>Math.abs(b.r[18])-Math.abs(a.r[18]));
+  else if(k===4)L.sort((a,b)=>b.v-a.v);
+  else if(k===17)L.sort((a,b)=>((b.r[17]??b.r[0])-b.r[0])-((a.r[17]??a.r[0])-a.r[0]));
+  else if(k===20)L.sort((a,b)=>ng(b.r)-ng(a.r)||b.v-a.v);
+  else L.sort((a,b)=>k===11?a.r[k]-b.r[k]:b.r[k]-a.r[k]);
+  if(hid!=null&&bn===25){const ix=L.findIndex(o=>o.r[16]===hid);if(ix>=bn)bn=ix+10}
+  $('b-rows').innerHTML=L.length?L.slice(0,bn).map(({r,v,rk})=>{const o=bopen===r[16];
+   return `<tr class="pr${r[16]===hid?' hl':''}" id="p-${r[16]}" data-a="${r[16]}" tabindex="0" aria-expanded="${o}"><td class="rk">${rk}</td><td class="pl"><b>${esc(r[1])}</b><span>${esc(r[2])}${r[3]?', '+esc(r[3]):''} ${avail(r[14])}</span></td><td class="n"><b>${f1(v)}</b></td><td class="hide">${mvLabel(r)}</td><td class="hide">${strip(r)}</td><td class="n">${f1(r[5])}</td>${[6,7,8,9,10,11].map(c=>`<td class="n hide">${f1(r[c])}</td>`).join('')}</tr>`+(o?`<tr class="det"><td colspan="12"><div class="det-grid"><div><b>${f1(r[6])} / ${f1(r[7])} / ${f1(r[8])}</b>Pts / Reb / Ast</div><div><b>${f1(r[9])} / ${f1(r[10])} / ${f1(r[11])}</b>Stl / Blk / TO</div><div><b>${f1(r[12])}</b>Season FP/G, ${r[13]} games</div><div><b>${Math.round(r[14]*100)}%</b>Chance he plays next game</div><div><b>${ng(r)}</b>Games in the next 7 days ${strip(r)}</div>${r[15]?`<div><b>${esc(r[15])}</b>Today: opponent and projection</div>`:''}</div><p class="note" style="margin:8px 0 0">${hasPrev?(r[17]==null?'<b>New</b> to the top 300 since '+dayLbl(B.prev_as_of)+'.':'<b>'+(r[17]>r[0]?'Up':r[17]<r[0]?'Down':'No change')+'</b>'+(r[17]!==r[0]?' '+Math.abs(r[17]-r[0])+' spots':'')+' since '+dayLbl(B.prev_as_of)+(r[19]?': '+esc(r[19])+'.':'.')):'Movement explanations start with the next daily update.'} <a href="#p-${r[16]}">Link to this player</a> · <a href="/methods/basketball/">How value is built</a></p></td></tr>`:'');}).join(''):'<tr><td colspan="12" class="empty">'+(!B?'The board could not be loaded.':movers&&!hasPrev?'Movers appear after the next daily update.':'No match.')+'</td></tr>';
+  $('b-more').hidden=L.length<=bn;ls.set('bb-view',{pos,k});
+  if(hid!=null&&!drawB.done){const el=document.getElementById('p-'+hid);if(el){drawB.done=1;el.scrollIntoView({block:'center'})}}};
+ const bev=t=>{const tr=t.closest('tr.pr');if(!tr)return;const a=+tr.dataset.a;bopen=bopen===a?-1:a;drawB();const el=document.getElementById('p-'+a);if(el)el.focus()};
  $('b-rows').addEventListener('click',e=>{if(e.target.closest('a'))return;bev(e.target)});$('b-rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bev(e.target)}});
  $('b-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;bn=25;drawB()});
  $('b-head').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;k=+b.dataset.k;movers=false;bn=25;drawB()});
  $('b-movers').addEventListener('click',()=>{movers=!movers;bn=25;drawB()});
  $('b-q').addEventListener('input',e=>{bq=e.target.value.trim().toLowerCase();bn=25;drawB()});
- $('b-more').addEventListener('click',()=>{bn+=100;drawB()});drawB();
- // ---- grades
+ $('b-more').addEventListener('click',()=>{bn+=100;drawB()});
+ $('b-csv').addEventListener('click',()=>{if(!R.length)return;csv('cbb-board-'+B.as_of+'.csv',['College basketball season board for '+B.as_of+' by Connor McEleney (comceleney.github.io)','Model: '+B.model+'. Refreshed '+B.updated+'. Games through '+(B.data_through||''),'Value: projection vs an average D-I opponent, neutral floor, league pace. Scoring: '+K.map(k=>k.toUpperCase()+' '+W[k]).join(', ')+(custom()?' (custom)':''),'Source: CollegeBasketballData.com. Estimates only, not betting advice.'],['rank','player','team','pos','value','minutes','pts','reb','ast','stl','blk','to','season_fpg','games','p_play','games_next_7','prev_rank','value_change','why_moved'],ranked().sort((a,b)=>b.v-a.v).map(({r,v},i)=>[i+1,r[1],r[2],r[3],f1(v),r[5],r[6],r[7],r[8],r[9],r[10],r[11],r[12],r[13],r[14],ng(r),r[17]??'',r[18]??'',r[19]??'']))});
+ const redraw=()=>{drawT();drawB()};window.__bbRedraw=redraw;
+ drawT();drawB();
+ // grades
  const gd=Object.entries(G).filter(([d,g])=>g.status==='graded').sort();
  if(gd.length){let n=0,m=0,b=0;for(const[,g]of gd){n+=g.played;m+=g.mae*g.played;b+=g.base_mae*g.played}
-  $('g-box').innerHTML=`<div class="stats" style="border-color:var(--line);margin-top:0"><div class="stat"><b style="color:var(--ink)">${(m/n).toFixed(2)}</b><span style="color:var(--muted)">model average miss</span></div><div class="stat"><b style="color:var(--ink)">${(b/n).toFixed(2)}</b><span style="color:var(--muted)">season averages</span></div><div class="stat"><b style="color:var(--ink)">${gd.length}</b><span style="color:var(--muted)">days, ${n.toLocaleString()} player-games</span></div></div><p class="note" style="margin-top:12px"><a href="/track-record/#cbb">Day-by-day grades and fingerprints</a> · <a href="/methods/basketball/">How the model works</a></p>`}
+  $('g-box').innerHTML=`<div class="stats" style="border-color:var(--line);margin-top:0"><div class="stat"><b style="color:var(--ink)">${(m/n).toFixed(2)}</b><span style="color:var(--muted)">model average miss</span></div><div class="stat"><b style="color:var(--ink)">${(b/n).toFixed(2)}</b><span style="color:var(--muted)">season averages</span></div><div class="stat"><b style="color:var(--ink)">${gd.length}</b><span style="color:var(--muted)">days, ${n.toLocaleString()} player-games</span></div></div><p class="note" style="margin-top:12px">Graded in site scoring. <a href="/track-record/#cbb">Day-by-day grades and fingerprints</a> · <a href="/methods/basketball/">How the model works</a></p>`}
 });
 }
 </script>
+<script>{const f=document.querySelector('form.bug');if(f)f.addEventListener('submit',e=>{e.preventDefault();const k=f.querySelector('#bug-kind').value,t=f.querySelector('#bug-what').value;location.href='mailto:comceleney@gmail.com?subject='+encodeURIComponent(f.dataset.where+': '+k)+'&body='+encodeURIComponent(t+'\n\nPage: '+location.href)})}</script>
 </body>
 </html>

@@ -106,7 +106,8 @@ if len(pg):
         slate.append(dict(aid=int(r.aid), name=lr["name"], team=lr["team"], pos=pos(lr["pos"]),
                           opp=("vs " if r.home else ("n " if r.neutral else "at ")) + str(r.opp), gameId=int(r.gameId),
                           tip=r.tip, p_play=round(float(r.p_play), 2), p_min=r1(r.p_min), proj=r1(r.p_fp),
-                          p10=r1(r.p10), p90=r1(r.p90), base=r1(season.fpg.get(r.aid)), gp=int(season.gp.get(r.aid, 0))))
+                          p10=r1(r.p10), p90=r1(r.p90), base=r1(season.fpg.get(r.aid)), gp=int(season.gp.get(r.aid, 0)),
+                          stats=[r1(getattr(r, 'p_' + k)) for k in ('pts', 'reb', 'ast', 'stl', 'blk', 'to')]))
 
 # ---------- seal today's slate (write once)
 seals = jload("seals.json", {})
@@ -200,7 +201,26 @@ for row in board:
     cur = dict(zip(cols, row))
     pr, dv, w = why(cur, pidx.get(cur["aid"])) if pidx else (None, None, None)
     row += [pr, dv, w]
+# ---- schedule strip (next 7 days, games per day by team) and data-quality checks
+days7 = [TODAY + pd.Timedelta(days=i) for i in range(7)]
+up = G[(G.date >= days7[0]) & (G.date <= days7[-1]) & (G.status.isin(["scheduled", "in_progress"]) | (G.date == TODAY))]
+cnt = pd.concat([up[["date", "homeTeamId"]].rename(columns={"homeTeamId": "t"}), up[["date", "awayTeamId"]].rename(columns={"awayTeamId": "t"})])
+cnt = cnt.groupby(["t", "date"]).size()
+tid = dict(zip(b.aid, b.teamId))
+for row in board:
+    t = tid.get(row[16])
+    row.append("".join(str(int(cnt.get((t, d), 0))) for d in days7))
+yday = TODAY - pd.Timedelta(days=1)
+fin_y = set(G[(G.date == yday) & (G.status == "final") & (G.homeTeamId.isin(D1PUB) | G.awayTeamId.isin(D1PUB))].id)
+box_y = set(L_all[L_all.date == yday].gameId) & fin_y
+warnings = []
+if fin_y and len(box_y) < 0.9 * len(fin_y):
+    warnings.append(f"Box scores are missing for {len(fin_y) - len(box_y)} of {len(fin_y)} games from {yday.strftime('%b. %-d')}. Some projections may not reflect the latest games.")
+done = L_all[L_all["min"] > 0].date.max()
 jdump("board.json", dict(updated=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), as_of=day, games_in_data=int(H.gameId.nunique()),
+                         data_through=done.strftime("%Y-%m-%d") if pd.notna(done) else None, warnings=warnings,
+                         sources=["CollegeBasketballData.com box scores, schedules and team stats"],
+                         sched_start=day, scoring=dict(pts=1, reb=1.25, ast=1.5, stl=2, blk=2, to=-1),
                          prev_as_of=prev["as_of"] if pidx else None, model="cbb-fantasy v2",
-                         cols=cols + ["prev_rank", "d_value", "why"], rows=board))
+                         cols=cols + ["prev_rank", "d_value", "why", "sched7"], rows=board))
 print(f"{day}: board {len(board)}, slate {len(slate)} ({'sealed' if day in seals else 'none'}), graded {sum(1 for g in grades.values() if g.get('status') == 'graded')}")

@@ -19,12 +19,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=fae16a47af">
-
+<link rel="stylesheet" href="/style.css?v=0040d859d0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Weekly college fantasy football projections, 2026 season", "description": "Sealed weekly non-PPR projections with 80% ranges for college football players, with SHA-256 fingerprints and grades.", "url": "https://comceleney.github.io/football/", "creator": {"@type": "Person", "name": "Connor McEleney"}, "isAccessibleForFree": true, "temporalCoverage": "2026-11/2026-11", "keywords": ["college football", "fantasy football", "projections"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://comceleney.github.io/data/cfb/archive.json"}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top"><nav class="nav" aria-label="Main"><a class="me" href="/">Connor McEleney</a><a href="/football/" aria-current="page">Football</a><a href="/basketball/">Basketball</a><a href="/portal/">Portal</a><a href="/hockey/">Hockey</a><a href="/track-record/">Track record</a><a href="/methods/">Methods</a><a href="/faq/">FAQ</a></nav></header>
-<main id="top">
+<main id="main" tabindex="-1">
 
 <section class="hero band page"><div class="wrap"><span class="lbl">College football</span><h1>Weekly projections, with every sealed board kept</h1><p class="dek">Non-PPR fantasy points for a 10-team superflex Fantrax league, with an 80% range for every player. The 2026 regular season is complete; boards return for the 2027 season.</p><p class="updated" id="fb-upd"></p></div></section>
 <section class="band"><div class="wrap">
@@ -32,7 +33,7 @@
 <p class="note" id="fb-note" style="max-width:none"></p>
 <div class="feat" id="fb-feat"></div>
 <div class="tabs" role="group" aria-label="Position" id="fb-tabs"></div>
-<div class="find"><input id="fb-q" type="search" placeholder="Find a player or team" aria-label="Search players"><span class="note">Tap a player for why he's projected where he is.</span></div>
+<div class="find"><input id="fb-q" type="search" placeholder="Find a player or team" aria-label="Search players"><button type="button" class="sel" id="fb-csv">Download CSV</button><span class="note">Tap a player for why he's projected where he is.</span></div>
 <div class="scroll"><table>
 <thead><tr><th>#</th><th>Player</th><th class="n" aria-sort="descending"><button type="button" data-k="3">Proj.</button></th><th>80% range</th><th class="n hide"><button type="button" data-k="5">Ceiling</button></th><th class="n hide"><button type="button" data-k="8">VOR</button></th></tr></thead>
 <tbody id="fb-rows"></tbody></table></div>
@@ -42,9 +43,19 @@
 <section class="band why"><div class="wrap grid2"><div><span class="lbl">How to read it</span><h2>Opportunity times efficiency, then the matchup</h2></div>
 <div><p>Each projection is a base, the player's expected opportunity times his efficiency, multiplied by a matchup and market factor from the betting line. A factor above 1.00 means a favorable spot. Tap any player to see both pieces.</p>
 <p style="margin:0"><a href="/methods/football/">How the football model works</a> and <a href="/track-record/#cfb">how each week graded</a>.</p></div></div></section>
+<section class="band why" id="feedback"><div class="wrap grid2">
+<div><span class="lbl">Feedback</span><h2>Was this page useful?</h2>
+<div class="cta" style="margin-top:14px"><a class="btn ghost fbk" style="color:var(--ink)!important" href="mailto:comceleney@gmail.com?subject=Football board%3A%20useful">Yes</a><a class="btn ghost fbk" style="color:var(--ink)!important" href="mailto:comceleney@gmail.com?subject=Football board%3A%20not%20useful">No</a></div>
+<p class="note">Both open an email to me with the page filled in. Nothing is recorded on this site.</p></div>
+<form class="bug" data-where="Football board"><label for="bug-what">Report a problem</label>
+<select id="bug-kind" aria-label="Kind of problem" class="sel"><option>Wrong or missing data</option><option>Page looks broken</option><option>Something is confusing</option><option>Other</option></select>
+<textarea id="bug-what" rows="3" placeholder="What happened, and which player or number?"></textarea>
+<button type="submit" class="btn">Email the report</button>
+<p class="note" style="margin:6px 0 0">Opens your email app with the details filled in. If nothing opens, write to comceleney@gmail.com.</p></form>
+</div></section>
 </main>
 <footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
-<div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a><a href="/legal/">Privacy, terms and sources</a></div>
 <div>Spot an error or have a question? <a href="mailto:comceleney@gmail.com">comceleney@gmail.com</a>. This site uses no analytics and no cookies.</div>
 <div>Connor McEleney</div>
 </div></footer>
@@ -77,17 +88,22 @@ const draw=()=>{
  $('fb-more').hidden=R.length<=lim;
  store.set({cur,pos,k});
 };
-const ev=t=>{const tr=t.closest('tr.pr');if(!tr)return;const i=+tr.dataset.i;open=open===i?-1:i;draw()};
+const ev=t=>{const tr=t.closest('tr.pr');if(!tr)return;const i=+tr.dataset.i;open=open===i?-1:i;draw();const el=document.querySelector('#fb-rows tr.pr[data-i="'+i+'"]');if(el)el.focus()};
 $('fb-rows').addEventListener('click',e=>ev(e.target));
 $('fb-rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ev(e.target)}});
 $('fb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;open=-1;lim=15;draw();history.replaceState(null,'','#'+cur+'-'+pos.toLowerCase())});
 $('fb-week').addEventListener('change',e=>{cur=e.target.value;open=-1;lim=15;draw();history.replaceState(null,'','#'+cur+'-'+pos.toLowerCase())});
 $('fb-q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();open=-1;lim=15;draw()});
 $('fb-more').addEventListener('click',()=>{lim+=25;draw()});
+$('fb-csv').addEventListener('click',()=>{const v=A.variants.find(x=>x.id===cur),q=x=>{x=String(x??'');return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x};
+ const meta=['College football projections, week '+v.week+(v.variant?' ('+v.variant+')':'')+', '+pos+', by Connor McEleney (comceleney.github.io)','Model '+v.model+'. Sealed '+v.published+'. SHA-256 of full file: '+v.sha,'Scoring: non-PPR, 10-team superflex Fantrax league. Top 40 at the position; full file: '+v.csv,'Estimates only, not betting advice.'];
+ const rows=[['rank','player','team','matchup','proj','floor_p10','ceiling_p90','base','matchup_factor','vor','opp_def_rank'],...A.rows[cur][pos].map((r,i)=>[i+1,r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9]])];
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([meta.map(m=>'# '+m).join('\n')+'\n'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='cfb-'+cur+'-'+pos.toLowerCase()+'.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}});
 document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;k=+b.dataset.k;draw()});
 fetch('/data/cfb/archive.json').then(r=>r.json()).then(d=>{A=d;const s=store.get();if(s.cur&&A.rows[s.cur])cur=s.cur;if(s.pos)pos=s.pos;if(s.k)k=s.k;fromHash();draw()}).catch(()=>{$('fb-rows').innerHTML='<tr><td colspan="7" class="empty">The archive could not be loaded.</td></tr>'});
 addEventListener('hashchange',()=>{fromHash();draw()});
 }
 </script>
+<script>{const f=document.querySelector('form.bug');if(f)f.addEventListener('submit',e=>{e.preventDefault();const k=f.querySelector('#bug-kind').value,t=f.querySelector('#bug-what').value;location.href='mailto:comceleney@gmail.com?subject='+encodeURIComponent(f.dataset.where+': '+k)+'&body='+encodeURIComponent(t+'\n\nPage: '+location.href)})}</script>
 </body>
 </html>
