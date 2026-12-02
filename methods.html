@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model methods</title>
+<meta name="description" content="How Connor McEleney's football, basketball, transfer portal and NHL models work, their limits, and the football changelog.">
+<meta property="og:title" content="Model methods">
+<meta property="og:description" content="How Connor McEleney's football, basketball, transfer portal and NHL models work, their limits, and the football changelog.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3fcf'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="nav" aria-label="Main"><a class="me" href="index.html">Connor McEleney</a><a href="track-record.html">Track record</a><a href="rankings.html">Rankings</a><a href="methods.html" aria-current="page">Methods</a><a href="portal.html">Portal</a><a href="index.html#contact">Contact</a></nav></header>
+<main id="top">
+<style>
+.toc{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:24px;font:600 20px "Barlow Condensed",sans-serif}
+.toc a{text-decoration:none;border-bottom:2px solid rgba(255,255,255,.5)}
+.adj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.adj div{border-top:3px solid var(--accent);padding-top:12px}
+.adj h3{font-size:24px;margin-bottom:6px}.adj p{font-size:16px;margin:0}
+@media(max-width:600px){.adj{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero band">
+<div class="wrap">
+<span class="lbl">Methods</span>
+<h1>How each model works, and where it falls short</h1>
+<p class="dek">Short versions of the method write-ups in the repo. Every model documents its limits next to its results, and anything that didn't hold up statistically is labeled that way rather than left out.</p>
+<nav class="toc" aria-label="On this page"><a href="#cfb">Football</a><a href="#cbb">Basketball</a><a href="#portal">Portal</a><a href="#nhl">Hockey</a><a href="#log">Changelog</a></nav>
+</div>
+</section>
+
+<section class="band" id="cfb">
+<div class="wrap">
+<div class="sec-head">
+<div><span class="lbl">College football, v2</span><h2>Opportunity first, then points, then the betting market</h2></div>
+<p>A player starts from his carries, targets and pass attempts per game. His efficiency is shrunk toward position averages, then his real points update that estimate: a quarterback's own scoring takes over after about two games, a running back's after nine. The team's implied total from the betting line scales the result, and an 80% range goes around it.</p>
+</div>
+<div class="adj">
+<div><h3>True Rush</h3><p>Box scores count a sack as a quarterback run for negative yards. Stripping sacks out holds yards per carry steady at 6.15 to 5.52 from the least- to most-sacked quarterbacks, where the raw number falls from 5.25 to 1.65.</p></div>
+<div><h3>Usage Spike</h3><p>When a player's last three games run at least 1.4 times his season workload, the model projects from the recent games. On held-out seasons it cut bias on flagged players from -2.17 points to +0.25. Its interval still crosses zero, so it stays on probation.</p></div>
+<div><h3>Blowout Discount</h3><p>A higher implied total helps a team's players, up to 25% above its usual scoring. Past that, the effect turns negative, because heavy favorites pull their starters.</p></div>
+<div><h3>Worst Offense Rule</h3><p>For defenses, a team's own season average predicts its next score at r = 0.065. Its opponent's offensive rank predicts it at r = 0.370. The streaming board picks whoever faces the worst offense.</p></div>
+</div>
+<p class="note" style="margin-top:22px">Known limits: 80% ranges run narrow, tight end is the weakest position, the kicker model has little predictive power, and the model can't project a player with no games yet this season. Full detail in <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/README.md">cfb/README.md</a> and <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/AUDIT.md">cfb/AUDIT.md</a>.</p>
+</div>
+</section>
+
+<section class="band why" id="cbb">
+<div class="wrap grid2">
+<div><span class="lbl">College basketball</span><h2>Minutes, rates per possession, then the matchup</h2></div>
+<div>
+<p>Minutes come from recent games, adjusted for blowouts: starters lose about 0.16 minutes per point of final margin, and the next game's expected margin is applied going forward. Rebounds, assists, steals, blocks, turnovers and shooting are rates per possession, deflated for the opponents and venues already faced, then shrunk toward priors by position and minutes tier.</p>
+<p>Opponent defense, both teams' pace and home court come from ratings refit on every run. A separate estimate gives each player's chance of playing. Every input is fit only on games before the date being projected.</p>
+<p class="note" style="margin:0">Held out: average miss 6.29 vs. 6.81 for season averages over 4,990 player-games, ranges covering 80.1%. Projections run about 0.6 points low while league scoring is still rising early in the season. <a href="https://github.com/comceleney/fantasy-models/blob/main/cbb-fantasy/BACKTEST.md">cbb-fantasy/BACKTEST.md</a></p>
+</div>
+</div>
+</section>
+
+<section class="band" id="portal">
+<div class="wrap grid2">
+<div><span class="lbl">Transfer portal</span><h2>What a player's production looks like at a new level</h2></div>
+<div>
+<p>Box impact puts each player's production in points per 100 possessions, fit to team results and graded against players of the same height, so a 6'9" forward is compared with 6'9" players. Translation then predicts next season's rates, impact and minutes from this season's numbers, the change in competition and teammates, experience and size.</p>
+<p class="note" style="margin:0">Held-out transfer classes: 20 to 24% lower error on box impact than the better of two simple baselines. Box-score defense is its weakest piece. <a href="portal.html">More on the portal page.</a></p>
+</div>
+</div>
+</section>
+
+<section class="band why" id="nhl">
+<div class="wrap grid2">
+<div><span class="lbl">NHL dynasty</span><h2>How fast each stat becomes signal</h2></div>
+<div>
+<p>Every number blends this season's evidence with a prior, and each blend weight is measured out of sample. Time on ice reaches half signal in 1.5 games and faceoffs in 3. Goals take 99 games and blocks 148. Finishing, goals minus expected goals, takes 550 shots, so a hot streak barely moves a projection.</p>
+<p>Value is a player's worth in a format's categories against replacement level at his own position, with aging curves fit by comparing the same players across seasons.</p>
+<p class="note" style="margin:0">Limits: league-level checks rest on 10 teams, so they're reported with wide intervals; no quality-of-competition adjustment; ranks are point estimates. <a href="https://github.com/comceleney/fantasy-models/blob/main/nhl/METHOD.md">nhl/METHOD.md</a></p>
+</div>
+</div>
+</section>
+
+<section class="band" id="log">
+<div class="wrap grid2">
+<div>
+<span class="lbl">Changelog</span>
+<h2>Football model, 2026 season</h2>
+<p style="margin-top:18px">Mid-week re-runs stay in the log next to the originals, and both get graded.</p>
+<p class="note">The code is written with Claude Code, an AI coding assistant, under my direction: I choose the questions, the methods and the validation standards, review the results, and decide what ships.</p>
+</div>
+<ol class="log">
+<li><b>Oct. 26</b><p>Caught a quarterback volume rule that treated every missed snap as garbage time about to be reclaimed. Retuned it to 0.885 on 174 QB-weeks and shipped the fix as week 9, variant q.</p></li>
+<li class="hot"><b>Nov. 10 to 11: full audit, v2</b><p>Rebuilt 249,248 player-games for 2014 to 2025 and retested everything leave-one-season-out. Matchup terms were double counting and the top of the board ran hot. Withdrew the recency blend and the quarterback bump; over 7,120 QB-games the bump showed no effect. v2 beat v1 in all six held-out seasons. Also fixed two data bugs: doubled week 8 games and mislabeled snapshots.</p></li>
+<li><b>Nov. 11</b><p>Tested targets for receivers. They predicted catches no better than receptions per game, so they stayed out.</p></li>
+<li><b>Nov. 16: week 11 graded</b><p>v2 average miss 6.18 vs. 6.89 for v1 and 6.99 for season averages. Added the Usage Spike rule.</p></li>
+<li><b>Nov. 23: week 12 graded</b><p>Average miss 6.79 vs. 7.22. A Wednesday re-run on fresh lines was no better than Monday's. Second straight week of 80% ranges catching fewer than 80% of outcomes.</p></li>
+<li><b>Nov. 27</b><p>Week 13 re-run on Friday: fresh betting lines filtered to that week's slate, and two players marked doubtful.</p></li>
+<li class="hot"><b>Nov. 30: week 13 graded</b><p>Weeks 11 to 13: 9.8% less squared error than season averages, better every week and at every position. Range width and receiver bias carried into the off-season.</p></li>
+</ol>
+</div>
+</section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>Connor McEleney, Naperville, Illinois</span><span>Model code and sealed forecasts: <a href="https://github.com/comceleney/fantasy-models">github.com/comceleney/fantasy-models</a></span></div></footer>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 13 rankings</title>
+<meta name="description" content="A sealed week 13 college fantasy football board: top 15 at each position with 80% ranges.">
+<meta property="og:title" content="Week 13 rankings">
+<meta property="og:description" content="A sealed week 13 college fantasy football board: top 15 at each position with 80% ranges.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3fcf'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="nav" aria-label="Main"><a class="me" href="index.html">Connor McEleney</a><a href="track-record.html">Track record</a><a href="rankings.html" aria-current="page">Rankings</a><a href="methods.html">Methods</a><a href="portal.html">Portal</a><a href="index.html#contact">Contact</a></nav></header>
+<main id="top">
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 20px "Barlow Condensed",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rg{position:relative;height:18px;min-width:120px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:9px}
+.rg i{position:absolute;top:0;bottom:0;border-radius:9px;background:color-mix(in srgb,var(--blue) 35%,transparent)}
+.rg b{position:absolute;top:-3px;width:4px;height:24px;border-radius:2px;background:var(--accent);margin-left:-2px}
+td.rk{font:700 20px "Barlow Condensed",sans-serif;width:2.2em}
+td.pl b{font-weight:600;display:block}td.pl span{font-size:14px;color:var(--muted)}
+.seal{font-size:14px;color:#dfe6ff;margin-top:22px;max-width:none}
+.seal code{background:rgba(255,255,255,.12);padding:2px 6px;border-radius:4px}
+@media(max-width:600px){.hide{display:none}.rg{min-width:70px}}
+</style>
+<section class="hero band">
+<div class="wrap">
+<span class="lbl">Sample week</span>
+<h1>Week 13 board, exactly as sealed</h1>
+<p class="dek">The top 15 at each position from the forecast published Friday, Nov. 27, 2026, the final pre-kickoff version that week. Scoring is non-PPR for a 10-team superflex Fantrax league. The blue band is the 80% range; the orange tick is the projection.</p>
+<p class="seal">Fingerprint: <code>7e92d8add642cf0671a81fb9d672a476a7da4f20632176762fdb77a8f10dfb0d</code></p>
+</div>
+</section>
+<section class="band">
+<div class="wrap">
+<div class="tabs" role="group" aria-label="Position" id="tabs"></div>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Player</th><th class="hide">Matchup</th><th class="n">Proj.</th><th>80% range</th><th class="n hide">Floor</th><th class="n hide">Ceiling</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p class="note" style="margin-top:12px">From <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/forecasts/week13b.csv">cfb/forecasts/week13b.csv</a>, 4,867 players. The Friday re-run used fresh lines filtered to the week's slate and marked two players doubtful. Weekly boards, streaming picks and grades are on <a href="https://fantasi.substack.com/">Substack</a>.</p>
+</div>
+</section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>Connor McEleney, Naperville, Illinois</span><span>Model code and sealed forecasts: <a href="https://github.com/comceleney/fantasy-models">github.com/comceleney/fantasy-models</a></span></div></footer>
+<script>
+{
+const D={"QB": [["Jackson Gutierrez", "Navy", "at UNCC", 31.1, 17.0, 47.0], ["Devon Dampier", "Utah", "vs WVU", 27.8, 14.2, 43.1], ["Marcus Stokes", "Mem", "vs Tem", 25.8, 12.6, 40.8], ["Bear Bachmeier", "BYU", "vs Cin", 24.3, 11.3, 39.0], ["Caden Creel", "JacSt", "at UD", 23.1, 10.3, 37.6], ["Giovanni Lopez", "Wake", "vs Duke", 22.8, 10.1, 37.3], ["Mason Heintschel", "Pitt", "at Cal", 22.7, 9.9, 37.1], ["Aidan Chiles", "NW", "vs Ill", 22.3, 9.7, 36.7], ["Kevin Jennings", "SMU", "at Stan", 22.2, 9.5, 36.5], ["Noah Fifita", "Ariz", "vs AzSt", 22.2, 9.5, 36.5], ["Brad Jackson", "TxSt", "at UtSt", 22.2, 9.5, 36.5], ["Drew Mestemaker", "OkSt", "vs Kan", 22.2, 9.5, 36.5], ["Cale Hellums", "Army", "at Rice", 22.0, 9.4, 36.3], ["Conner Weigman", "Hou", "vs Bayl", 22.0, 9.3, 36.2], ["Hauss Hejny", "ColSt", "vs Boise", 21.9, 9.3, 36.2]], "RB": [["Aiden Flora", "IASt", "vs K St", 24.2, 10.2, 42.9], ["Dylan Riley", "Boise", "at ColSt", 21.5, 8.7, 38.6], ["Jaylin Carter", "Mem", "vs Tem", 20.9, 8.3, 37.7], ["Nate Sheppard", "Duke", "at Wake", 20.4, 8.0, 37.0], ["Caleb Hawkins", "OkSt", "vs Kan", 19.4, 7.5, 35.4], ["Micah Ford", "Stan", "vs SMU", 18.3, 6.8, 33.7], ["Cole Tabb", "Cin", "at BYU", 17.9, 6.6, 33.0], ["Jahiem White", "NorTx", "vs UAB", 16.9, 6.0, 31.5], ["Nate Frazier", "UGA", "vs GATec", 16.7, 5.9, 31.1], ["DeSean Bishop", "Tenn", "at Vand", 16.5, 5.7, 30.8], ["Jadan Baugh", "Fla", "at FlaSt", 16.2, 5.6, 30.4], ["Wayshawn Parker", "Utah", "vs WVU", 16.0, 5.5, 30.1], ["Kendrick Raphael", "SMU", "at Stan", 15.6, 5.2, 29.4], ["Jalen Buckley", "WestMI", "vs MiaOH", 15.3, 5.1, 28.9], ["George Pettaway", "JMU", "vs CoCar", 14.9, 4.8, 28.3]], "WR": [["Malachi Toney", "MiaFL", "vs BC", 15.7, 5.5, 29.9], ["Charlie Becker", "Ind", "vs Pur", 13.9, 4.6, 26.8], ["Jeremiah Smith", "OSU", "vs Mich", 13.7, 4.5, 26.4], ["Jesse Legree", "OreSt", "at Fres", 13.4, 4.3, 25.9], ["Easton Messer", "FlAtl", "at ECU", 13.2, 4.2, 25.6], ["Rasean Jones", "Boise", "at ColSt", 13.0, 4.1, 25.2], ["Collin Dixon", "Ill", "at NW", 12.2, 3.7, 24.0], ["Joseph Williams", "Colo", "vs UCF", 11.9, 3.6, 23.5], ["DeAree Rogers", "NIU", "vs UTEP", 11.3, 3.3, 22.5], ["KJ Duff", "Rut", "vs MSU", 11.3, 3.3, 22.4], ["Reed Harris", "AzSt", "at Ariz", 11.2, 3.2, 22.3], ["Carlos Hernandez", "Wake", "vs Duke", 11.1, 3.1, 22.0], ["Isaiah Mizell", "Ariz", "vs AzSt", 10.8, 3.0, 21.7], ["Nick Marsh", "Ind", "vs Pur", 10.8, 3.0, 21.7], ["Legend Glasker", "BYU", "vs Cin", 10.8, 3.0, 21.6]], "TE": [["Kari Ashley", "TCU", "at TxTch", 8.0, 2.0, 17.3], ["Jelani Thurman", "UNC", "vs NCSt", 7.8, 1.9, 16.7], ["Trey'Dez Green", "LSU", "at Ark", 7.6, 1.8, 16.5], ["Hunter Tipton", "Mem", "vs Tem", 7.1, 1.6, 15.4], ["Patrick Overmyer", "Hou", "vs Bayl", 7.1, 1.6, 15.4], ["Luke Reynolds", "VaTec", "vs UVA", 6.8, 1.5, 14.8], ["Eli Finley", "LT", "at GaSo", 6.5, 1.4, 14.4], ["Matt Wagner", "Boise", "at ColSt", 6.5, 1.3, 14.2], ["Willie Rodriguez", "KY", "vs Lou", 6.2, 1.2, 13.7], ["Luke Dehnicke", "NW", "vs Ill", 6.1, 1.2, 13.6], ["Jamari Johnson", "Oreg", "vs Wash", 6.1, 1.2, 13.5], ["Rocky Beers", "Okla", "at Mizzou", 5.9, 1.1, 13.1], ["Caleb Odom", "Miss", "vs MissSt", 5.8, 1.1, 13.0], ["Walker Lyons", "BYU", "vs Cin", 5.7, 1.0, 12.7], ["Leon Haughton", "OD", "vs SMiss", 5.6, 1.0, 12.6]]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const tabs=document.getElementById('tabs'),rows=document.getElementById('rows');
+const P=['QB','RB','WR','TE'];
+let cur='QB';
+try{const h=location.hash.slice(1).toUpperCase();if(P.includes(h))cur=h}catch(e){}
+const draw=()=>{
+tabs.innerHTML=P.map(p=>`<button type="button" id="t-${p}" aria-pressed="${p===cur}">${p}</button>`).join('');
+const L=D[cur],mx=Math.max(...L.map(r=>r[5]));
+rows.innerHTML=L.map((r,i)=>`<tr><td class="rk">${i+1}</td><td class="pl"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></td><td class="hide">${esc(r[2])}</td><td class="n"><b>${r[3].toFixed(1)}</b></td><td><div class="rg" aria-label="${r[4]} to ${r[5]}"><i style="left:${r[4]/mx*100}%;width:${(r[5]-r[4])/mx*100}%"></i><b style="left:${r[3]/mx*100}%"></b></div></td><td class="n hide">${r[4].toFixed(1)}</td><td class="n hide">${r[5].toFixed(1)}</td></tr>`).join('');
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.id.slice(2);draw();try{history.replaceState(null,'','#'+cur.toLowerCase())}catch(err){}});
+draw();
+}
+</script>
+</body>
+</html>

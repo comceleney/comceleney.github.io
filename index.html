@@ -4,164 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connor McEleney</title>
-<meta name="description" content="Connor McEleney builds projection models for college fantasy sports and edits Catholic Forester magazine.">
+<meta name="description" content="Connor McEleney builds college fantasy projection models, seals every forecast before kickoff, and edits Catholic Forester magazine.">
 <meta property="og:title" content="Connor McEleney">
-<meta property="og:description" content="Projection models for college fantasy sports, plus magazine editing and digital marketing.">
+<meta property="og:description" content="Connor McEleney builds college fantasy projection models, seals every forecast before kickoff, and edits Catholic Forester magazine.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3fcf'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="nav" aria-label="Main"><a class="me" href="index.html">Connor McEleney</a><a href="track-record.html">Track record</a><a href="rankings.html">Rankings</a><a href="methods.html">Methods</a><a href="portal.html">Portal</a><a href="index.html#contact">Contact</a></nav></header>
+<main id="top">
 <style>
-/* VOICE everyday-personal: a working analyst's site with an editor's restraint
-   IDEA a printed game-day stat sheet: bold condensed numerals, ruled rows, one colour band
-   PICTURE the model's pipeline as a route of stations across the cobalt band, Fantrax export to Substack
-   COLOUR white ground, ink, cobalt field, signal orange-red accent for the one number that matters
-   TYPE Barlow Condensed (jersey/scoreboard lettering) + Source Serif 4 (the editor's half)
-   LAYOUT laptop: title across the top of the band, pipeline full width beneath; phone: title, vertical pipeline */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1016);--ink:light-dark(#0f1420,#eef1f6);--muted:light-dark(#4a5263,#a9b1c0);--line:light-dark(#dde2ea,#283040);--panel:light-dark(#f2f4f9,#151a24);--field:light-dark(#1d3fcf,#14298a);--field2:light-dark(#1734ad,#0f2070);--on:#ffffff;--accent:#ff5a36}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Serif 4",Georgia,serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3,.nav,.lbl,.btn,.stat b,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif}
-h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
-h2{font-size:clamp(32px,4.4vw,46px);font-weight:700;max-width:22ch}
-h3{font-size:26px;font-weight:600}
-p{margin:0 0 1em;max-width:66ch}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.top{position:sticky;top:0;z-index:5;background:var(--field2);color:var(--on)}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px);font-size:19px;font-weight:600;max-width:1240px;margin:0 auto}
-.nav .me{margin-right:auto;font-size:22px;font-weight:700;text-decoration:none}
-.nav a{text-decoration:none;padding:6px 0}
-.nav a:not(.me):hover,.nav a:focus-visible{box-shadow:inset 0 -3px 0 var(--accent);outline:none}
-.hero{background:var(--field);color:var(--on)}
-.hero h1{font-size:clamp(40px,6vw,68px);font-weight:700;max-width:17ch}
-.hero .dek{font-size:19px;max-width:58ch;margin-top:18px;color:#dfe6ff}
-.route{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
-.route::before{content:"";position:absolute;left:8%;right:8%;top:27px;height:6px;border-radius:3px;background:linear-gradient(90deg,#8fa4ff,#fff)}
+.route{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:25px;height:6px;border-radius:3px;background:linear-gradient(90deg,#8fa4ff,#fff)}
 .route li{position:relative;padding:0 8px;text-align:center}
-.dot{width:60px;height:60px;margin:0 auto 14px;border-radius:50%;background:#fff;color:var(--field);display:grid;place-items:center;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.dot svg{width:30px;height:30px}
+.route .dot{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:#fff;color:var(--field);display:grid;place-items:center;position:relative;font:700 26px "Barlow Condensed",sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.18)}
 .route li.hot .dot{background:var(--accent);color:#fff}
-.route b{display:block;font:600 21px/1.1 "Barlow Condensed",sans-serif}
-.route span{display:block;font-size:15px;line-height:1.4;color:#dfe6ff;margin-top:6px}
-.route li.hot span{color:#fff}
-.token{position:absolute;top:22px;left:8%;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,90,54,.35);animation:run 7s ease-in-out infinite}
-@keyframes run{0%{left:8%}85%,100%{left:calc(92% - 16px)}}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.35)}
-.stat{padding:16px 16px 0 0}
-.stat b{display:block;font-size:clamp(34px,4vw,46px);font-weight:700;line-height:1;white-space:nowrap}
-.stat span{font-size:15px;color:#dfe6ff}
-.lbl{font-size:18px;font-weight:600;color:var(--field);margin-bottom:10px;display:block}
-:root[data-theme=dark] .lbl{color:#9db0ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lbl{color:#9db0ff}}
-.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:36px}
-.sec-head p{margin:0;color:var(--muted)}
-.models{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column}
-.card h3{margin-bottom:6px}
-.tag{font:600 16px "Barlow Condensed",sans-serif;align-self:flex-start;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor;margin-bottom:14px;white-space:nowrap}
-.tag.live{color:var(--accent)}
-.tag.dev{color:var(--muted)}
-.card p{font-size:16px}
-.card ul{margin:auto 0 0;padding:14px 0 0;list-style:none;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
-.card li{padding:3px 0}
-.card code{font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
-.case{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
-.chart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px}
-.chart h3{font-size:24px;margin-bottom:4px}
-.chart .sub{font-size:15px;color:var(--muted);margin-bottom:22px}
-.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4em;gap:12px;align-items:center;margin-bottom:16px;font-size:16px}
-.track{height:34px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:4px;position:relative}
-.bar{height:100%;border-radius:4px;background:var(--muted);width:0;transition:width 1.1s ease-out}
-.bar.fix{background:var(--accent)}
-.row .num{font-size:24px;font-weight:700;text-align:right;white-space:nowrap}
-.axis{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4em;gap:12px;font-size:14px;color:var(--muted)}
-.axis div{display:flex;justify-content:space-between}
-.gap{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:16px}
-.gap b{font-family:"Barlow Condensed",sans-serif;font-size:22px;color:var(--accent)}
-.rule{font-size:20px;line-height:1.45;border-left:4px solid var(--accent);padding-left:18px;margin-top:24px}
-.letter{background:var(--field);color:var(--on)}
-.letter .lbl{color:#cdd8ff!important}
-.letter .inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
-.letter p{color:#e3e9ff}
-.issue{background:#fff;color:#0f1420;border-radius:8px;padding:22px 24px;box-shadow:0 10px 0 rgba(0,0,0,.2);transform:rotate(-1.2deg)}
-.issue .mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #0f1420;padding-bottom:8px;margin-bottom:12px;font-family:"Barlow Condensed",sans-serif}
-.issue .mast b{font-size:28px}
-.issue .mast span{font-size:16px;color:#4a5263}
-.issue .ln{display:grid;grid-template-columns:2.2em minmax(0,1fr) 4.5em;gap:10px;padding:7px 0;border-bottom:1px solid #dde2ea;font-size:15px;align-items:center}
-.issue .ln i{font-style:normal;font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700}
-.issue .ln em{font-style:normal;height:12px;border-radius:2px;background:#dde2ea}
-.issue .ln s{text-decoration:none;text-align:right;font-family:"Barlow Condensed",sans-serif;font-size:18px;color:#4a5263}
-.issue small{display:block;margin-top:10px;color:#4a5263;font-size:13px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-size:21px;font-weight:600;text-decoration:none;background:var(--accent);color:#fff;margin-top:8px}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.btn.ghost{background:transparent;border:2px solid currentColor;color:var(--ink)}
-.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px}
+.route b{display:block;font:600 22px/1.1 "Barlow Condensed",sans-serif}
+.route .d{display:block;font-size:15px;line-height:1.4;color:#dfe6ff;margin-top:6px}
+@media(max-width:720px){.route{grid-template-columns:minmax(0,1fr);gap:16px}.route::before{left:25px;right:auto;top:28px;bottom:28px;width:6px;height:auto;background:linear-gradient(180deg,#8fa4ff,#fff)}.route li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px;text-align:left;padding:0;align-items:center}.route .dot{margin:0;grid-row:span 2}.route .d{margin-top:2px}}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.work div{border-top:1px solid var(--line);padding:18px 0}
+.work .big{font:700 clamp(32px,4vw,42px)/1 "Barlow Condensed",sans-serif;color:var(--blue);white-space:nowrap}
+.work h3{font-size:24px;margin:6px 0}
+.work p{font-size:16px;margin:0;color:var(--muted)}
 .role{border-top:4px solid var(--ink);padding-top:16px}
 .role .t{font:700 28px/1.1 "Barlow Condensed",sans-serif}
 .role dl{margin:16px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;font-size:16px}
-.role dt{color:var(--muted)}
-.role dd{margin:0}
-.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
-.work div{border-top:1px solid var(--line);padding:18px 0}
-.work .big{font:700 clamp(34px,4vw,44px)/1 "Barlow Condensed",sans-serif;color:var(--field);white-space:nowrap}
-:root[data-theme=dark] .work .big{color:#9db0ff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .work .big{color:#9db0ff}}
-.work h3{font-size:24px;margin:6px 0}
-.work p{font-size:16px;margin:0;color:var(--muted)}
-.why{background:var(--panel);border-block:1px solid var(--line)}
-.why .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
-.why p{font-size:19px}
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end}
-.links{display:grid;gap:0}
-.links a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;font:600 24px "Barlow Condensed",sans-serif;min-height:44px}
-.links a span{font:16px "Source Serif 4",serif;color:var(--muted);overflow-wrap:anywhere;text-align:right}
-.links a:hover{color:var(--accent)}
-.note{font-size:14px;color:var(--muted);margin-top:12px}
-footer{background:var(--field2);color:#dfe6ff;font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
-@media(max-width:1000px){.models{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:820px){.case,.letter .inner,.ed,.why .inner,.contact,.sec-head{grid-template-columns:minmax(0,1fr)}.case{gap:28px}.issue{transform:none}}
-@media(max-width:720px){
-.route{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:32px}
-.route::before{left:27px;right:auto;top:30px;bottom:30px;width:6px;height:auto;background:linear-gradient(180deg,#8fa4ff,#fff)}
-.route li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 16px;text-align:left;padding:0;align-items:center}
-.dot{margin:0;grid-row:span 2}
-.route span{margin-top:2px}
-.token{display:none}
-.nav{font-size:17px;gap:4px 16px}
-}
-@media(max-width:600px){.models,.work{grid-template-columns:minmax(0,1fr)}.row,.axis{grid-template-columns:6.5em minmax(0,1fr) 3.4em;gap:8px}.row{font-size:15px}.nav .me{width:100%}}
-@media(prefers-reduced-motion:reduce){.token{animation:none;display:none}.bar{transition:none}html{scroll-behavior:auto}}
+.role dt{color:var(--muted)}.role dd{margin:0}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px}
+@media(max-width:820px){.ed{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.work{grid-template-columns:minmax(0,1fr)}}
 </style>
-</head>
-<body>
-<header class="top">
-<nav class="nav" aria-label="Main">
-<a class="me" href="#top">Connor McEleney</a>
-<a href="#models">Models</a>
-<a href="#method">Method</a>
-<a href="#newsletter">Newsletter</a>
-<a href="#editorial">Editorial</a>
-<a href="#contact">Contact</a>
-</nav>
-</header>
-
-<main id="top">
 <section class="hero band">
 <div class="wrap">
 <h1>I build projection models for college fantasy sports.</h1>
-<p class="dek">By day I edit two magazines and run digital marketing for the Catholic Order of Foresters. The rest of my time goes into the numbers: usage, efficiency, and the weekly rankings that come out the other end.</p>
-<ol class="route" id="route" aria-label="How the football model works"></ol>
+<p class="dek">Every football forecast is sealed before kickoff and graded after, bad weeks included. By day I edit two magazines and run digital marketing for the Catholic Order of Foresters.</p>
+<ol class="route" aria-label="How a weekly football forecast is built"><li class=""><span class="dot">1</span><b>Data</b><span class="d">Fantrax exports, CFBD game logs, betting lines</span></li><li class=""><span class="dot">2</span><b>Opportunity</b><span class="d">Carries, targets and pass attempts per game</span></li><li class=""><span class="dot">3</span><b>Efficiency</b><span class="d">Shrunk toward position averages, then updated by real points</span></li><li class=""><span class="dot">4</span><b>Market</b><span class="d">Implied team total, capped by the Blowout Discount</span></li><li class="hot"><span class="dot">5</span><b>Sealed</b><span class="d">SHA-256 fingerprint before kickoff</span></li><li class=""><span class="dot">6</span><b>Graded</b><span class="d">Scored against actual points, misses kept</span></li></ol>
 <div class="stats">
-<div class="stat"><b>3</b><span>models in the shop</span></div>
-<div class="stat"><b>174</b><span>QB-weeks behind one fix</span></div>
-<div class="stat"><b>Weekly</b><span>football rankings</span></div>
-<div class="stat"><b>~50,000</b><span>circulation of the magazine I edit</span></div>
+<div class="stat"><b>9.8%</b><span>less squared error than season averages, weeks 11 to 13</span></div>
+<div class="stat"><b>780</b><span>sealed player-games graded so far</span></div>
+<div class="stat"><b>7.6%</b><span>lower error, college basketball backtest</span></div>
+<div class="stat"><b>64%</b><span>of the portal model's top 25 signed with power programs</span></div>
 </div>
 </div>
 </section>
@@ -169,46 +55,47 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <section class="band" id="models">
 <div class="wrap">
 <div class="sec-head">
-<div><span class="lbl">The models</span><h2>Three sports, one way of building</h2></div>
-<p>Each model projects how much a player will be used before it projects what he'll do with it. Volume is the most stable thing in fantasy, so it carries the most weight.</p>
+<div><span class="lbl">The models</span><h2>Four models, each tested on data it never saw</h2></div>
+<p>Every headline number below comes from held-out games, held-out seasons, or forecasts sealed in advance. None of it is an in-sample fit.</p>
 </div>
-<div class="models" id="cards"></div>
+<div class="cards">
+<article class="card"><span class="lbl">College football</span><div class="big">9.8%</div><div class="cap">less squared error than season points per game, 780 sealed player-games</div><p>Weekly projections with 80% ranges for a non-PPR superflex Fantrax league. Built from opportunity, adjusted by the betting market.</p><a class="more" href="track-record.html">See the grades</a></article>
+<article class="card"><span class="lbl">College basketball</span><div class="big">6.29</div><div class="cap">average miss in fantasy points, vs. 6.81 for season averages, 4,990 held-out games</div><p>Game-level projections with opponent, pace, venue, blowout-minutes and availability adjustments. Ranges covered 80.1% against an 80% target.</p><a class="more" href="methods.html#cbb">How it works</a></article>
+<article class="card"><span class="lbl">Transfer portal</span><div class="big">20 to 24%</div><div class="cap">lower error on box impact than the better of two baselines</div><p>Translates a transfer's production to a new level of competition. Built for college staffs, with no fantasy scoring anywhere in it.</p><a class="more" href="portal.html">For coaches</a></article>
+<article class="card"><span class="lbl">NHL dynasty</span><div class="big">5</div><div class="cap">category formats valued from one projection</div><p>Dynasty value for skaters and goalies on MoneyPuck data, with every blend weight fit leave-one-out and its limits written down.</p><a class="more" href="methods.html#nhl">How it works</a></article>
+</div>
 </div>
 </section>
 
-<section class="band" id="method" style="padding-top:0">
-<div class="wrap case">
+<section class="band tight" id="method">
+<div class="wrap grid2" style="align-items:center">
 <div>
 <span class="lbl">Method, with a real example</span>
-<h2>Every assumption gets checked against the data</h2>
-<p style="margin-top:18px">Around week 9 of the football season, nearly every starting quarterback on my board was creeping up. The cause was a rule I'd written myself. It nudged a starter's dropback share toward 1.00, which treated every snap he missed as garbage time he was about to win back.</p>
-<p>So I measured it. Across 174 QB-weeks, a quarterback who took 70 to 95% of his team's dropbacks averaged a share of 0.885 the following week. The target is now 0.885, and the fix shipped as week 9, variant q.</p>
-<p class="rule">Now any rule that scales a player's volume toward a round number gets tested before it's trusted.</p>
+<h2>I audited my own model and took back two claims</h2>
+<p style="margin-top:18px">In November I rebuilt 249,248 player-games from play-by-play for 2014 to 2025 and retested every piece of the original football model on seasons it had never seen. Its best projections ran about five points hot. Its matchup adjustments counted the opponent twice, once directly and once through the betting line.</p>
+<p>Two effects I had published as significant didn't hold up over eleven seasons: a recency blend, and a quarterback volume bump I had tuned myself. Both came out. The rebuilt model beat the original in all six held-out seasons and in 84 of 86 held-out weeks.</p>
+<p class="rule">One season of data can make almost anything look significant. Now every rule has to survive eleven.</p>
+<a class="btn ghost" href="methods.html#log" style="color:var(--ink)!important">Read the changelog</a>
 </div>
-<figure class="chart" style="margin:0">
-<h3>Starters don't get every dropback back</h3>
-<div class="sub">Next-week dropback share for QBs at 70 to 95% share, 174 QB-weeks</div>
-<div id="bars"></div>
-<div class="axis"><span></span><div><span>0.70</span><span>0.85</span><span>1.00</span></div><span></span></div>
-<div class="gap">Old rule overstated starter volume by <b>11.5 points</b> of dropback share every week.</div>
+<figure class="panel" style="margin:0">
+<h3>The original model's stars ran hot</h3>
+<div class="sub">Top 12 at each position each week, held-out 2015 to 2025 seasons. How far the projection missed actual points per game.</div>
+<div class="key"><span><i style="background:var(--muted)"></i>v1, the original model</span><span><i style="background:var(--accent)"></i>v2, after the audit</span></div><div style="margin-bottom:14px"><div class="row" style="margin-bottom:4px"><span>QB</span><div class="track"><div class="bar" style="width:92%"></div></div><span class="num">5.5</span></div><div class="row"><span></span><div class="track"><div class="bar hot" style="width:6.7%"></div></div><span class="num">0.4</span></div></div><div style="margin-bottom:14px"><div class="row" style="margin-bottom:4px"><span>RB</span><div class="track"><div class="bar" style="width:58%"></div></div><span class="num">3.5</span></div><div class="row"><span></span><div class="track"><div class="bar hot" style="width:15.0%"></div></div><span class="num">0.9</span></div></div><div style="margin-bottom:14px"><div class="row" style="margin-bottom:4px"><span>WR</span><div class="track"><div class="bar" style="width:82%"></div></div><span class="num">4.9</span></div><div class="row"><span></span><div class="track"><div class="bar hot" style="width:1.7%"></div></div><span class="num">0.1</span></div></div><div style="margin-bottom:14px"><div class="row" style="margin-bottom:4px"><span>TE</span><div class="track"><div class="bar" style="width:42%"></div></div><span class="num">2.5</span></div><div class="row"><span></span><div class="track"><div class="bar hot" style="width:3.3%"></div></div><span class="num">0.2</span></div></div>
+<p class="note" style="margin:6px 0 0">Gap between projected and actual points per game. v2 misses by under a point everywhere. Source: <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/AUDIT.md">cfb/AUDIT.md</a>.</p>
 </figure>
 </div>
 </section>
 
 <section class="letter band" id="newsletter">
-<div class="wrap inner">
+<div class="wrap grid2" style="align-items:center">
 <div>
 <span class="lbl">The newsletter</span>
-<h2>Weekly college fantasy rankings, free on Substack</h2>
-<p style="margin-top:18px">Every week of the season: projections and rankings from the football model, built for the small, obsessive crowd that plays college fantasy. Tables are sortable Datawrapper charts, so you can slice by position and find your own sleepers.</p>
-<p>Hockey dynasty rankings join once that model is finished.</p>
-<a class="btn" href="#contact">Subscribe on Substack</a>
+<h2>College fantasy football analytics, free on Substack</h2>
+<p style="margin-top:18px">Every week of the season: the full board of projections with 80% ranges, streaming picks for defense and kickers, and the grades from the week before. Tables run as sortable Datawrapper charts.</p>
+<a class="btn" href="https://fantasi.substack.com/">Read it on Substack</a>
+<a class="btn ghost" href="rankings.html">See a sample week</a>
 </div>
-<div class="issue" aria-hidden="true">
-<div class="mast"><b>QB rankings</b><span>Week 9</span></div>
-<div id="issue"></div>
-<small>Layout preview of a weekly table; real rankings live in the newsletter.</small>
-</div>
+<div class="sub-embed"><iframe src="https://fantasi.substack.com/embed" title="Subscribe to the newsletter" loading="lazy" scrolling="no"></iframe></div>
 </div>
 </section>
 
@@ -228,84 +115,48 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 <dt>Education</dt><dd>BA, Journalism, DePaul University, 2019</dd>
 <dt>Based in</dt><dd>Naperville, Illinois</dd>
 </dl>
+<a class="btn ghost" href="https://www.catholicforester.org/magazine/" style="color:var(--ink)!important;margin-top:20px">Read the magazine</a>
 </div>
-<div class="work" id="work"></div>
+<div class="work">
+<div><div class="big">~50K</div><h3>Catholic Forester</h3><p>Editor of the quarterly member magazine, mailed and online.</p></div>
+<div><div class="big">2/yr</div><h3>Catholic Agent &amp; Advisor</h3><p>Launched and edit COF's biannual magazine for its agents.</p></div>
+<div><div class="big">Email</div><h3>Member email program</h3><p>Plan, write and send the organization's member emails.</p></div>
+<div><div class="big">Web</div><h3>Website and social</h3><p>Run COF's website and social channels.</p></div>
+</div>
 </div>
 </div>
 </section>
 
 <section class="why band">
-<div class="wrap inner">
+<div class="wrap grid2">
 <h2>Why the two halves fit</h2>
 <div>
-<p>An editor's job is deciding what matters and cutting the rest. A projection does the same thing to a box score. Both have to be right before they're interesting, and both are better when someone checks the work.</p>
-<p style="margin:0">I'm a fantasy player first, in football, basketball, hockey and baseball leagues, so the models are built for decisions I actually have to make on a Saturday.</p>
+<p style="font-size:19px">An editor's job is deciding what matters and cutting the rest. A projection does the same thing to a box score. Both have to be right before they're interesting, and both get better when someone checks the work.</p>
+<p style="font-size:19px;margin:0">I'm a fantasy player first, in football, basketball, hockey and baseball leagues, so the models are built for decisions I actually have to make.</p>
 </div>
 </div>
 </section>
 
 <section class="band" id="contact">
-<div class="wrap contact">
+<div class="wrap grid2" style="align-items:end">
 <div>
 <span class="lbl">Contact</span>
 <h2>Talk models, magazines, or the transfer portal</h2>
-<p style="margin-top:18px">I'm open to editorial, marketing and sports analytics work in the Chicago area, and to player evaluation projects with college programs.</p>
+<p style="margin-top:18px">I'm open to editorial, marketing and sports analytics work in the Chicago area, and to player evaluation projects with college programs. Resume on request.</p>
 </div>
 <div>
 <div class="links">
 <a href="mailto:hello@connormceleney.com">Email <span>hello@connormceleney.com</span></a>
 <a href="https://www.linkedin.com/">LinkedIn <span>linkedin.com/in/connormceleney</span></a>
-<a href="https://substack.com/">Substack <span>Weekly rankings</span></a>
+<a href="https://fantasi.substack.com/">Substack <span>fantasi.substack.com</span></a>
+<a href="https://github.com/comceleney/fantasy-models">GitHub <span>comceleney/fantasy-models</span></a>
 </div>
-<p class="note">Contact links are placeholders until the domain and profiles are set.</p>
+<p class="note" style="margin-top:12px">Email and LinkedIn are placeholders until they're set.</p>
 </div>
 </div>
 </section>
 </main>
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>Connor McEleney, Naperville, Illinois</span><span>Model code and sealed forecasts: <a href="https://github.com/comceleney/fantasy-models">github.com/comceleney/fantasy-models</a></span></div></footer>
 
-<footer class="band" style="padding-block:24px">
-<div class="wrap"><span>Connor McEleney, Naperville, Illinois</span><span>Rankings published weekly during the college football season</span></div>
-</footer>
-
-<script>
-{
-const ic={
-csv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
-vol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V12M10 20V7M15 20v-5M20 20V4"/></svg>',
-run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 18c4-1 6-5 8-9s4-5 8-5"/><path d="M16 4h4v4"/></svg>',
-proj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>',
-tbl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>',
-mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>'};
-const stations=[
-['csv','Fantrax export','Player stats and usage, every week'],
-['vol','Volume','Snap and dropback shares, QB target 0.885',true],
-['run','Rushing split','Sacks stripped: DesRush = RU-ATT − Sk'],
-['proj','Projection','Usage times efficiency, per player'],
-['tbl','Rankings','Datawrapper tables by position'],
-['mail','Substack','Free weekly newsletter']];
-document.getElementById('route').innerHTML='<i class="token" aria-hidden="true"></i>'+stations.map(s=>`<li class="${s[3]?'hot':''}"><div class="dot">${ic[s[0]]}</div><b>${s[1]}</b><span>${s[2]}</span></li>`).join('');
-
-const cards=[
-['College football projections','live','Live, weekly','Week-by-week projections for Fantrax college leagues. Starts from each player\'s share of his team\'s plays, then layers on efficiency.',['QB dropback target: <code>0.885</code>','Sacks removed from QB rushing','Known gap: scrambles and designed runs are counted together, since the export doesn\'t split them']],
-['NHL dynasty value','dev','In development','A general dynasty model that works for any league, not tuned to one. It publishes a single ranking: present value.',['One number per player','Built for long-horizon roster decisions','Planned for a fantasy hockey Substack']],
-['College basketball projections','dev','In development','The football framework rebuilt for hoops: minutes and usage first, then points, rebounds, assists, steals, blocks and turnovers.',['Category projections from Fantrax data','Same usage-first structure as football','Validated the same way']],
-['Transfer portal evaluation','dev','In development','A separate, non-fantasy model for college programs: which players in the portal are likely to produce at the next level.',['Built for coaches and GMs','Player shortlists by role','Independent of the fantasy models']]];
-document.getElementById('cards').innerHTML=cards.map(c=>`<article class="card"><span class="tag ${c[1]}">${c[2]}</span><h3>${c[0]}</h3><p>${c[3]}</p><ul>${c[4].map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
-
-const bars=[['Old rule',1.0,''],['Measured',0.885,'fix']];
-const lo=0.70,hi=1.00;
-document.getElementById('bars').innerHTML=bars.map(b=>`<div class="row"><span>${b[0]}</span><div class="track"><div class="bar ${b[2]}" data-w="${((b[1]-lo)/(hi-lo)*100).toFixed(1)}"></div></div><span class="num">${b[1].toFixed(3)}</span></div>`).join('');
-requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const el of document.querySelectorAll('.bar'))el.style.width=el.dataset.w+'%'}));
-
-document.getElementById('issue').innerHTML=[1,2,3,4,5,6].map((n,i)=>`<div class="ln"><i>${n}</i><em style="width:${[88,74,81,66,70,58][i]}%"></em><s>${['A','A','B','B','B','C'][i]} tier</s></div>`).join('');
-
-const work=[
-['~50K','Catholic Forester','Editor of the quarterly member magazine.'],
-['2/yr','Catholic Agent & Advisor','Launched and edit COF\'s biannual magazine for its agents.'],
-['Email','Member email program','Plan, write and send the organization\'s member emails.'],
-['Web','Website and social','Run COF\'s website and social channels.']];
-document.getElementById('work').innerHTML=work.map(w=>`<div><div class="big">${w[0]}</div><h3>${w[1].replace('&','&amp;')}</h3><p>${w[2]}</p></div>`).join('');
-}
-</script>
 </body>
 </html>

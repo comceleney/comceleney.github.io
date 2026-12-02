@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track record</title>
+<meta name="description" content="Sealed college fantasy football forecasts, graded against actual scores, plus backtests for the basketball and portal models.">
+<meta property="og:title" content="Track record">
+<meta property="og:description" content="Sealed college fantasy football forecasts, graded against actual scores, plus backtests for the basketball and portal models.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3fcf'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="nav" aria-label="Main"><a class="me" href="index.html">Connor McEleney</a><a href="track-record.html" aria-current="page">Track record</a><a href="rankings.html">Rankings</a><a href="methods.html">Methods</a><a href="portal.html">Portal</a><a href="index.html#contact">Contact</a></nav></header>
+<main id="top">
+
+<section class="hero band">
+<div class="wrap">
+<span class="lbl">Track record</span>
+<h1>Sealed before kickoff, graded after</h1>
+<p class="dek">Each football forecast gets a SHA-256 fingerprint before the games start. If anyone, me included, edits the file afterward, the fingerprint breaks and the week can't be scored. Every grade below comes from those sealed files.</p>
+<div class="stats">
+<div class="stat"><b>6.53</b><span>average miss per player-game, v2, weeks 11 to 13</span></div>
+<div class="stat"><b>7.06</b><span>average miss using season points per game</span></div>
+<div class="stat"><b>3 of 3</b><span>weeks the model beat that baseline</span></div>
+<div class="stat"><b>4 of 4</b><span>positions it beat it at</span></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap grid2">
+<div>
+<span class="lbl">Football, live season</span>
+<h2>Better than season averages every week</h2>
+<p style="margin-top:18px">The comparison is the number every fantasy player already has: a player's season points per game. Same 260 player-games each week, chosen before kickoff so selection can't see the outcome.</p>
+<p><b>MAE</b> (mean absolute error) is the average number of fantasy points a projection missed by. <b>RMSE</b> (root mean squared error) punishes big misses more, so a model that blows a few projections badly scores worse on it.</p>
+<p class="note">Weeks 1 to 10 of the sealed record were lost, so the live sample is three weeks. The six-season backtest below carries most of the evidence.</p>
+</div>
+<figure class="panel" style="margin:0">
+<h3>Average miss, fantasy points per player-game</h3>
+<div class="sub">Lower is better. v2 against season points per game.</div>
+<div class="key"><span><i style="background:var(--muted)"></i>Season FP/G</span><span><i style="background:var(--accent)"></i>v2 model</span></div>
+<div style="margin-bottom:14px"><div class="row"><span>Week 11</span><div class="track"><div class="bar " style="width:87.4%"></div></div><span class="num">6.99</span></div><div class="row"><span></span><div class="track"><div class="bar hot" style="width:77.2%"></div></div><span class="num">6.18</span></div></div>
+<div style="margin-bottom:14px"><div class="row"><span>Week 12</span><div class="track"><div class="bar " style="width:90.2%"></div></div><span class="num">7.22</span></div><div class="row"><span></span><div class="track"><div class="bar hot" style="width:84.9%"></div></div><span class="num">6.79</span></div></div>
+<div><div class="row"><span>Weeks 11-13</span><div class="track"><div class="bar " style="width:88.2%"></div></div><span class="num">7.06</span></div><div class="row"><span></span><div class="track"><div class="bar hot" style="width:81.6%"></div></div><span class="num">6.53</span></div></div>
+</figure>
+</div>
+</section>
+
+<section class="band tight">
+<div class="wrap">
+<div class="scroll"><table>
+<thead><tr><th>Sealed forecasts</th><th class="n">Player-games</th><th class="n">MAE</th><th class="n">RMSE</th><th class="n">Corr.</th><th class="n">80% range hit</th></tr></thead>
+<tbody>
+<tr><td>Week 11, season FP/G</td><td class="n">260</td><td class="n">6.99</td><td class="n">8.77</td><td class="n">0.463</td><td class="n"></td></tr>
+<tr class="win"><td>Week 11, v2</td><td class="n">260</td><td class="n">6.18</td><td class="n">8.03</td><td class="n">0.489</td><td class="n">76.5%</td></tr>
+<tr><td>Week 12, season FP/G</td><td class="n">260</td><td class="n">7.22</td><td class="n">8.78</td><td class="n">0.523</td><td class="n"></td></tr>
+<tr class="win"><td>Week 12, v2</td><td class="n">260</td><td class="n">6.79</td><td class="n">8.50</td><td class="n">0.562</td><td class="n">71.5%</td></tr>
+<tr><td>Weeks 11 to 13, season FP/G</td><td class="n">780</td><td class="n">7.06</td><td class="n">8.77</td><td class="n">0.50</td><td class="n"></td></tr>
+<tr class="win"><td>Weeks 11 to 13, v2</td><td class="n">780</td><td class="n">6.53</td><td class="n">8.33</td><td class="n">0.54</td><td class="n">73.8%</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:10px">Squared error 9.8% lower than season FP/G over the three weeks, with a 95% interval that stays clear of zero. Week 13 is graded inside the three-week total. Source: <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/AUDIT.md">cfb/AUDIT.md</a>; any week can be regraded with <code>grade_week.py</code>.</p>
+</div>
+</section>
+
+<section class="band why">
+<div class="wrap grid2">
+<div>
+<span class="lbl">Where it misses</span>
+<h2>The weak spots, in the open</h2>
+<p style="margin-top:18px">The 80% ranges are too narrow. They caught 73.8% of outcomes, with misses split evenly above and below, so they need widening rather than shifting. That's the first off-season fix.</p>
+<p>The best players run a little cold: the top 30 each week were projected for 22.1 and scored 23.5. Receivers are under-projected by 1.3 points a game.</p>
+</div>
+<figure class="panel" style="margin:0">
+<h3>Bias by position, weeks 11 to 13</h3>
+<div class="sub">Projected minus actual points per game. Zero is perfect; negative means too low.</div>
+<div class="key"><span><i style="background:var(--blue)"></i>Under-projected</span><span><i style="background:var(--accent)"></i>Over-projected</span></div>
+<div class="row"><span>QB</span><div class="track"><div class="bar hot" style="width:7%"></div></div><span class="num">+0.1</span></div><div class="row"><span>RB</span><div class="track"><div class="bar blue" style="width:20%"></div></div><span class="num">-0.3</span></div><div class="row"><span>WR</span><div class="track"><div class="bar blue" style="width:87%"></div></div><span class="num">-1.3</span></div><div class="row"><span>TE</span><div class="track"><div class="bar blue" style="width:47%"></div></div><span class="num">-0.7</span></div>
+</figure>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<div class="sec-head">
+<div><span class="lbl">Backtests</span><h2>The longer record, on seasons the models never saw</h2></div>
+<p>Live grades take years to pile up. These tests fit each model on some seasons or dates and score it on others it never touched.</p>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Model and test</th><th class="n">Sample</th><th class="n">Baseline</th><th class="n">Model</th><th>Range check</th></tr></thead>
+<tbody>
+<tr><td>Football v2 vs. original model, held-out 2020 to 2025</td><td class="n">20,456 games</td><td class="n">MAE 6.092</td><td class="n">MAE 5.950</td><td>80% ranges hit 79.9%</td></tr>
+<tr><td>Football v2, 2026 weeks 2 to 10, untouched by any fit</td><td class="n">2,340 games</td><td class="n">MAE 7.407</td><td class="n">MAE 5.893</td><td>80% ranges hit 79.9%</td></tr>
+<tr><td>College basketball, walk-forward, held-out Nov. 15 to 19</td><td class="n">4,990 games</td><td class="n">MAE 6.81</td><td class="n">MAE 6.29</td><td>80% ranges hit 80.1%</td></tr>
+<tr><td>Portal, box impact, 2024-25 transfer class</td><td class="n">Held-out class</td><td class="n">Better of two baselines</td><td class="n">24% lower error</td><td></td></tr>
+<tr><td>Portal, box impact, 2025-26 transfer class</td><td class="n">Held-out class</td><td class="n">Better of two baselines</td><td class="n">20% lower error</td><td></td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:10px">Football baselines: the original model (first row) and season points per game (second row). Basketball baseline: season-average fantasy points per game. Details in <a href="methods.html">Methods</a>.</p>
+</div>
+</section>
+</main>
+<footer class="band" style="padding-block:24px"><div class="wrap"><span>Connor McEleney, Naperville, Illinois</span><span>Model code and sealed forecasts: <a href="https://github.com/comceleney/fantasy-models">github.com/comceleney/fantasy-models</a></span></div></footer>
+
+</body>
+</html>
