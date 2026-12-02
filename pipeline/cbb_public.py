@@ -160,13 +160,47 @@ b = b.join(season, on="aid").join(last[["name", "team", "pos"]], on="aid")
 b["p_play"] = b.aid.map(av.drop_duplicates("aid", keep="last").set_index("aid").p_play)
 b = b[(b.gp >= 3) & (b.mpg >= 10) & b.teamId.isin(D1PUB)].sort_values("val", ascending=False).head(BOARD_N)
 today_proj = {r["aid"]: r for r in slate}
+# ---- movement since the last day's board: keep a snapshot of the most recent earlier day
+bpath, ppath = os.path.join(OUT, "board.json"), os.path.join(OUT, "board_prev.json")
+old = jload("board.json", None)
+if old and old.get("as_of", day) < day and "aid" in old.get("cols", []):
+    jdump("board_prev.json", old)
+prev = jload("board_prev.json", None)
+pidx = {}
+if prev and prev.get("as_of", day) < day:
+    c = prev["cols"]
+    for row in prev["rows"]:
+        r = dict(zip(c, row)); pidx[r["aid"]] = r
+W8 = dict(pts=1.0, reb=1.25, ast=1.5, stl=2.0, blk=2.0, to=-1.0)
+NAMES = dict(pts="points", reb="rebounds", ast="assists", stl="steals", blk="blocks", to="turnovers", min="minutes")
+
+
+def why(cur, old):
+    if old is None:
+        return None, None, "New to the top 300"
+    dv = cur["value"] - old["value"]
+    parts = sorted(((abs(W8[k] * (cur[k] - old[k])), k, cur[k] - old[k]) for k in W8), reverse=True)
+    bits = []
+    if abs(cur["min"] - old["min"]) >= 1.5:
+        bits.append(f"minutes {'up' if cur['min'] > old['min'] else 'down'} {abs(cur['min'] - old['min']):.1f}")
+    for size, k, d in parts[:2]:
+        if size >= 0.4:
+            bits.append(f"{NAMES[k]} {'+' if d > 0 else '-'}{abs(d):.1f}")
+    return old["rank"], round(dv, 1), ("; ".join(bits) if bits else "small changes across the line")
+
+
 board = []
 for i, r in enumerate(b.itertuples(), 1):
     t = today_proj.get(int(r.aid))
     board.append([i, r.name, r.team, pos(r.pos), r1(r.val), r1(r.mins), r1(r.pts), r1(r.reb),
                   r1(r.ast), r1(r.stl), r1(r.blk), r1(r.to), r1(r.fpg), int(r.gp), round(float(r.p_play), 2),
-                  (t["opp"] + " · " + str(t["proj"])) if t else ""])
+                  (t["opp"] + " · " + str(t["proj"])) if t else "", int(r.aid)])
+cols = "rank name team pos value min pts reb ast stl blk to season_fpg gp p_play today aid".split()
+for row in board:
+    cur = dict(zip(cols, row))
+    pr, dv, w = why(cur, pidx.get(cur["aid"])) if pidx else (None, None, None)
+    row += [pr, dv, w]
 jdump("board.json", dict(updated=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), as_of=day, games_in_data=int(H.gameId.nunique()),
-                         cols="rank name team pos value min pts reb ast stl blk to season_fpg gp p_play today".split(),
-                         rows=board))
+                         prev_as_of=prev["as_of"] if pidx else None, model="cbb-fantasy v2",
+                         cols=cols + ["prev_rank", "d_value", "why"], rows=board))
 print(f"{day}: board {len(board)}, slate {len(slate)} ({'sealed' if day in seals else 'none'}), graded {sum(1 for g in grades.values() if g.get('status') == 'graded')}")

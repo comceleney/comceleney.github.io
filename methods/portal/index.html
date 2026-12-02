@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal model: how it works | Connor McEleney</title>
+<meta name="description" content="How the transfer portal translation model works, its held-out validation and its limits.">
+<link rel="canonical" href="https://comceleney.github.io/methods/portal/">
+<meta property="og:title" content="Portal model: how it works | Connor McEleney">
+<meta property="og:description" content="How the transfer portal translation model works, its held-out validation and its limits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://comceleney.github.io/methods/portal/">
+<meta property="og:image" content="https://comceleney.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Connor McEleney: projection models for college fantasy sports">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3fcf'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<header class="top"><nav class="nav" aria-label="Main"><a class="me" href="/">Connor McEleney</a><a href="/football/">Football</a><a href="/basketball/">Basketball</a><a href="/portal/">Portal</a><a href="/hockey/">Hockey</a><a href="/track-record/">Track record</a><a href="/methods/" aria-current="page">Methods</a><a href="/faq/">FAQ</a></nav></header>
+<main id="top">
+<section class="hero band"><div class="wrap"><div class="crumb"><a href="/methods/">Methods</a></div><span class="lbl">Method</span><h1>Transfer portal: how it works</h1><p class="dek">Refreshed each March. Validated on the 2024-25 and 2025-26 transfer classes.</p><nav class="toc" aria-label="On this page" style="display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font:600 20px 'Barlow Condensed',sans-serif"><a href="#how">How it works</a><a href="#validation">Validation</a><a href="#limits">Limits</a><a href="#sources">Sources</a></nav></div></section><section class="band" id="how"><div class="wrap"><div class="grid2"><div><span class="lbl">The model</span><h2>What a player's production looks like at a new level</h2></div><div><p>Box impact puts each player's production in points per 100 possessions, fit to team results and graded against players of the same height. Translation then predicts next season's rates, impact and minutes from this season's numbers, the change in competition and teammates, experience and size. Destination context uses only what a staff knows in April.</p></div></div></div></section><section class="band why" id="validation"><div class="wrap"><span class="lbl">Validation</span><h2 style="margin-bottom:18px">Held-out transfer classes</h2><div class="scroll"><table><thead><tr><th>Test</th><th>Type</th><th>Dates</th><th class="n">Sample</th><th class="n">Baseline</th><th class="n">Model</th></tr></thead><tbody><tr><td>Box impact</td><td><span class="tag2 ret">Retrospective</span></td><td>2024-25 class</td><td class="n">Held-out class</td><td class="n">Best of two baselines</td><td class="n">24% lower error</td></tr><tr><td>Box impact</td><td><span class="tag2 ret">Retrospective</span></td><td>2025-26 class</td><td class="n">Held-out class</td><td class="n">Best of two baselines</td><td class="n">20% lower error</td></tr><tr><td>Minutes share</td><td><span class="tag2 ret">Retrospective</span></td><td>Both classes</td><td class="n">Held-out classes</td><td class="n">Best of two baselines</td><td class="n">20% lower error</td></tr><tr><td>True shooting</td><td><span class="tag2 ret">Retrospective</span></td><td>2024-25 / 2025-26</td><td class="n">Held-out classes</td><td class="n">Best of two baselines</td><td class="n">21% / 22% lower</td></tr><tr><td>Box impact vs. team results</td><td><span class="tag2 ret">Retrospective</span></td><td>Held-out seasons</td><td class="n">Six seasons</td><td class="n">Within-conference net rating</td><td class="n">r = 0.79 to 0.84</td></tr><tr><td>Market check</td><td><span class="tag2 ret">Retrospective</span></td><td>2025-26 candidates</td><td class="n">1,072 players</td><td class="n">14% of all signed up</td><td class="n">Top 25: 64% signed up</td></tr></tbody></table></div><p class="note" style="margin-top:10px">Baselines: last season's number as-is, and last season plus the average transfer change. Data: every D-I player-season since 2020-21, about 4,000 transfers with 200 or more minutes at both stops.</p></div></section><section class="band" id="limits"><div class="wrap"><div class="grid2"><div><span class="lbl">Limits</span><h2>What it can't see</h2></div><div><p>Box-score defense is the weakest piece everywhere (offense r = 0.90 to 0.93, defense r = 0.51 to 0.56). Minutes share misses by about 17 points of share on average. For the 2025-26 class the model was about 0.3 points per 100 too pessimistic on big step-ups. It knows nothing about injuries, eligibility, academics, NIL asks or character.</p></div></div></div></section><section class="band why" id="sources"><div class="wrap"><div class="grid2"><div><span class="lbl">Sources and data</span><h2>Where the numbers come from</h2></div><div><p>CollegeBasketballData.com player seasons, team totals, adjusted ratings and rosters with heights. Method: <a href="https://github.com/comceleney/fantasy-models/blob/main/cbb-portal/METHOD.md">cbb-portal/METHOD.md</a>.</p></div></div></div></section>
+</main>
+<footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a></div>
+<div>Spot an error or have a question? <a href="mailto:comceleney@gmail.com">comceleney@gmail.com</a>. This site uses no analytics and no cookies.</div>
+<div>Connor McEleney</div>
+</div></footer>
+
+</body>
+</html>

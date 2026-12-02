@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track record | Connor McEleney</title>
+<meta name="description" content="Sealed college fantasy forecasts graded against actual scores, a full forecast archive, and labeled backtests for every model.">
+<link rel="canonical" href="https://comceleney.github.io/track-record/">
+<meta property="og:title" content="Track record | Connor McEleney">
+<meta property="og:description" content="Sealed college fantasy forecasts graded against actual scores, a full forecast archive, and labeled backtests for every model.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://comceleney.github.io/track-record/">
+<meta property="og:image" content="https://comceleney.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Connor McEleney: projection models for college fantasy sports">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3fcf'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<header class="top"><nav class="nav" aria-label="Main"><a class="me" href="/">Connor McEleney</a><a href="/football/">Football</a><a href="/basketball/">Basketball</a><a href="/portal/">Portal</a><a href="/hockey/">Hockey</a><a href="/track-record/" aria-current="page">Track record</a><a href="/methods/">Methods</a><a href="/faq/">FAQ</a></nav></header>
+<main id="top">
+
+<section class="hero band"><div class="wrap"><span class="lbl">Track record</span><h1>Sealed before the games, graded after</h1><p class="dek">Each forecast gets a SHA-256 fingerprint before the games start. If anyone edits the file afterward, the fingerprint breaks and the forecast can't be scored. Everything below is either a sealed forecast or a clearly labeled retrospective test.</p><div class="cta"><a class="btn" href="#cfb">Football</a><a class="btn ghost" href="#cbb">Basketball</a><a class="btn ghost" href="#backtests">Backtests</a></div></div></section>
+<section class="band" id="cfb"><div class="wrap grid2">
+<div><span class="lbl">Football, 2026 live season</span><h2>Better than season averages every week</h2>
+<p style="margin-top:18px">The baseline is each player's season points per game, the number every fantasy player already has. Same 260 player-games each week, chosen before kickoff so the selection can't see the outcome.</p>
+<p><b>MAE</b> (mean absolute error) is the average number of points a projection missed by. <b>RMSE</b> (root mean squared error) punishes big misses more.</p>
+<p class="note">Weeks 1 to 10 of the sealed record were lost, so the live sample is three weeks. The six-season backtest below carries most of the evidence.</p></div>
+<figure class="panel" style="margin:0"><h3>Average miss, points per player-game</h3><div class="sub">Lower is better.</div>
+<div class="key"><span><i style="background:var(--muted)"></i>Season FP/G</span><span><i style="background:var(--accent)"></i>v2 model</span></div>
+<div style="margin-bottom:14px"><div class="row"><span>Week 11</span><div class="track"><div class="bar " style="width:87.4%"></div></div><span class="num">6.99</span></div><div class="row"><span></span><div class="track"><div class="bar hot" style="width:77.2%"></div></div><span class="num">6.18</span></div></div>
+<div style="margin-bottom:14px"><div class="row"><span>Week 12</span><div class="track"><div class="bar " style="width:90.2%"></div></div><span class="num">7.22</span></div><div class="row"><span></span><div class="track"><div class="bar hot" style="width:84.9%"></div></div><span class="num">6.79</span></div></div>
+<div><div class="row"><span>Weeks 11-13</span><div class="track"><div class="bar " style="width:88.2%"></div></div><span class="num">7.06</span></div><div class="row"><span></span><div class="track"><div class="bar hot" style="width:81.6%"></div></div><span class="num">6.53</span></div></div></figure>
+</div>
+<div class="wrap" style="margin-top:32px"><div class="scroll"><table>
+<thead><tr><th>Sealed forecasts</th><th class="n">Player-games</th><th class="n">MAE</th><th class="n">RMSE</th><th class="n">Corr.</th><th class="n">80% range hit</th></tr></thead><tbody>
+<tr><td>Week 11, season FP/G</td><td class="n">260</td><td class="n">6.99</td><td class="n">8.77</td><td class="n">0.463</td><td class="n"></td></tr>
+<tr class="win"><td>Week 11, v2</td><td class="n">260</td><td class="n">6.18</td><td class="n">8.03</td><td class="n">0.489</td><td class="n">76.5%</td></tr>
+<tr><td>Week 12, season FP/G</td><td class="n">260</td><td class="n">7.22</td><td class="n">8.78</td><td class="n">0.523</td><td class="n"></td></tr>
+<tr class="win"><td>Week 12, v2</td><td class="n">260</td><td class="n">6.79</td><td class="n">8.50</td><td class="n">0.562</td><td class="n">71.5%</td></tr>
+<tr><td>Weeks 11 to 13, season FP/G</td><td class="n">780</td><td class="n">7.06</td><td class="n">8.77</td><td class="n">0.50</td><td class="n"></td></tr>
+<tr class="win"><td>Weeks 11 to 13, v2</td><td class="n">780</td><td class="n">6.53</td><td class="n">8.33</td><td class="n">0.54</td><td class="n">73.8%</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:10px">Squared error 9.8% lower than season FP/G over the three weeks, with a 95% interval clear of zero. The ranges caught 73.8% of outcomes against an 80% target, split evenly above and below, so they need widening. By position, receivers ran 1.3 points a game low and tight ends 0.7 low. Source: <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/AUDIT.md">cfb/AUDIT.md</a>.</p>
+<h3 style="margin:36px 0 12px">Forecast archive</h3>
+<p class="note">Every football forecast file, including superseded and shadow runs. Re-runs stay in the record next to the originals.</p>
+<div class="scroll"><table><thead><tr><th>Forecast</th><th>Status</th><th>Sealed</th><th>Model</th><th>Fingerprint</th><th></th></tr></thead><tbody><tr><td>Week 13 (b)</td><td><span class="pill done">Final pre-kickoff</span></td><td>Nov. 27, 2026, 1:29 PM CT</td><td>v2</td><td><code>7e92d8add642…</code></td><td><a href="/football/#week13b-qb">Board</a> · <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/forecasts/week13b.csv">File</a></td></tr><tr><td>Week 13</td><td><span class="pill done">Published</span></td><td>Nov. 23, 2026, 9:34 AM CT</td><td>v2</td><td><code>37375d898297…</code></td><td><a href="/football/#week13-qb">Board</a> · <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/forecasts/week13.csv">File</a></td></tr><tr><td>Week 12 (b)</td><td><span class="pill off">Wednesday re-run</span></td><td>Nov. 18, 2026, 9:51 AM CT</td><td>v2</td><td><code>8bd77e74d0a7…</code></td><td><a href="/football/#week12b-qb">Board</a> · <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/forecasts/week12b.csv">File</a></td></tr><tr><td>Week 12</td><td><span class="pill done">Published</span></td><td>Nov. 16, 2026, 9:11 AM CT</td><td>v2</td><td><code>94e4de646fa2…</code></td><td><a href="/football/#week12-qb">Board</a> · <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/forecasts/week12.csv">File</a></td></tr><tr><td>Week 11 (c)</td><td><span class="pill off">Shadow run, v2</span></td><td>Nov. 11, 2026, 8:43 AM CT</td><td>v2</td><td><code>1a5d6f2baee7…</code></td><td><a href="/football/#week11c-qb">Board</a> · <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/forecasts/week11c.csv">File</a></td></tr><tr><td>Week 11 (b)</td><td><span class="pill done">Published, v1</span></td><td>Nov. 9, 2026, 11:05 AM CT</td><td>v1</td><td><code>c3bda63270bd…</code></td><td><a href="/football/#week11b-qb">Board</a> · <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/forecasts/week11b.csv">File</a></td></tr><tr><td>Week 11</td><td><span class="pill off">Superseded</span></td><td>Nov. 9, 2026, 10:36 AM CT</td><td>v1</td><td><code>26bc5bd1be7e…</code></td><td><a href="/football/#week11-qb">Board</a> · <a href="https://github.com/comceleney/fantasy-models/blob/main/cfb/forecasts/week11.csv">File</a></td></tr></tbody></table></div>
+</div></section>
+<section class="band why" id="cbb"><div class="wrap">
+<div class="sec-head"><div><span class="lbl">Basketball, live daily</span><h2>Every sealed day, graded the next morning</h2></div>
+<p>A slate is scored once all of its games are final. Players who didn't play are counted, then left out of the error averages. A fingerprint that no longer matches its file marks the day as broken. The <a href="https://github.com/comceleney/comceleney.github.io/commits/main/data/cbb">commit history</a> timestamps every seal.</p></div>
+<p class="updated" id="cbb-upd"></p>
+<div class="scroll"><table><thead><tr><th>Day</th><th>Sealed (CT)</th><th class="n">Players</th><th class="n">Played</th><th class="n">Model MAE</th><th class="n">Season FP/G</th><th class="n">80% hit</th><th>Fingerprint</th></tr></thead><tbody id="cbb-rows"><tr><td colspan="8" class="loading">Loading</td></tr></tbody></table></div>
+</div></section>
+<section class="band" id="backtests"><div class="wrap">
+<div class="sec-head"><div><span class="lbl">Backtests</span><h2>The longer record, on data the models never saw</h2></div>
+<p>Retrospective tests fit a model on some seasons or dates and score it on others it never touched. They are not live forecasts, and they're labeled that way everywhere on this site.</p></div>
+<div class="scroll"><table><thead><tr><th>Test</th><th>Type</th><th>Dates</th><th class="n">Sample</th><th class="n">Baseline</th><th class="n">Model</th></tr></thead><tbody><tr><td>Football v2 vs. original model, held-out seasons</td><td><span class="tag2 ret">Retrospective</span></td><td>2020 to 2025</td><td class="n">20,456 games</td><td class="n">MAE 6.092</td><td class="n">MAE 5.950; 80% range 79.9%</td></tr><tr><td>Football v2, untouched by any fit</td><td><span class="tag2 ret">Retrospective</span></td><td>2026 weeks 2 to 10</td><td class="n">2,340 games</td><td class="n">MAE 7.407</td><td class="n">MAE 5.893; 80% range 79.9%</td></tr><tr><td>Basketball, walk-forward</td><td><span class="tag2 ret">Retrospective</span></td><td>Nov. 15 to 19, 2026</td><td class="n">4,990 games</td><td class="n">MAE 6.81</td><td class="n">MAE 6.29; 80% range 80.1%</td></tr><tr><td>Portal, box impact</td><td><span class="tag2 ret">Retrospective</span></td><td>2024-25 transfer class</td><td class="n">Held-out class</td><td class="n">Best of two baselines</td><td class="n">24% lower error</td></tr><tr><td>Portal, box impact</td><td><span class="tag2 ret">Retrospective</span></td><td>2025-26 transfer class</td><td class="n">Held-out class</td><td class="n">Best of two baselines</td><td class="n">20% lower error</td></tr><tr><td>Portal, market check</td><td><span class="tag2 ret">Retrospective</span></td><td>2025-26 candidates</td><td class="n">1,072 players</td><td class="n">All candidates: 14% signed up</td><td class="n">Top 25: 64%</td></tr></tbody></table></div>
+<p class="disc">Baselines: football's first row is the original model, its second is season points per game. Basketball's baseline is season-average fantasy points per game. Details on each <a href="/methods/">method page</a>.</p>
+</div></section>
+</main>
+<footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a></div>
+<div>Spot an error or have a question? <a href="mailto:comceleney@gmail.com">comceleney@gmail.com</a>. This site uses no analytics and no cookies.</div>
+<div>Connor McEleney</div>
+</div></footer>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const ct=t=>{try{return new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})}catch(e){return ''}};
+const get=p=>fetch(p,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+Promise.all([get('/data/cbb/seals.json'),get('/data/cbb/grades.json'),get('/data/cbb/board.json')]).then(([S,G,B])=>{
+ document.getElementById('cbb-upd').textContent=B.updated?'Last refreshed '+ct(B.updated)+' CT.':'';
+ const D=Object.keys(S).sort().reverse();
+ document.getElementById('cbb-rows').innerHTML=D.length?D.map(d=>{const s=S[d],g=G[d]||{};const gr=g.status==='graded';
+  return `<tr class="${gr&&g.mae<g.base_mae?'win':''}"><td><a href="/data/cbb/slates/${esc(d)}.json">${esc(d)}</a></td><td>${esc(ct(s.sealed_at))}</td><td class="n">${s.n}</td><td class="n">${gr?g.played:''}</td><td class="n">${gr?g.mae.toFixed(2):(g.status?esc(g.status):'Pending')}</td><td class="n">${gr?g.base_mae.toFixed(2):''}</td><td class="n">${gr?(g.cover*100).toFixed(1)+'%':''}</td><td><code>${esc(s.sha256.slice(0,12))}…</code></td></tr>`}).join(''):'<tr><td colspan="8" class="empty">No sealed days yet.</td></tr>';
+});
+}
+</script>
+</body>
+</html>

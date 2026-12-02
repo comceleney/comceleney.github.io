@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods | Connor McEleney</title>
+<meta name="description" content="How the football, basketball, transfer portal and NHL models work, how each was validated, and their limits.">
+<link rel="canonical" href="https://comceleney.github.io/methods/">
+<meta property="og:title" content="Methods | Connor McEleney">
+<meta property="og:description" content="How the football, basketball, transfer portal and NHL models work, how each was validated, and their limits.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://comceleney.github.io/methods/">
+<meta property="og:image" content="https://comceleney.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Connor McEleney: projection models for college fantasy sports">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3fcf'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<header class="top"><nav class="nav" aria-label="Main"><a class="me" href="/">Connor McEleney</a><a href="/football/">Football</a><a href="/basketball/">Basketball</a><a href="/portal/">Portal</a><a href="/hockey/">Hockey</a><a href="/track-record/">Track record</a><a href="/methods/" aria-current="page">Methods</a><a href="/faq/">FAQ</a></nav></header>
+<main id="top">
+
+<section class="hero band"><div class="wrap"><span class="lbl">Methods</span><h1>How each model works, and how it was tested</h1><p class="dek">Each model has its own page with its method, validation (baselines, sample sizes and date ranges), limits, version history and data sources. Sealed forecasts and retrospective backtests are labeled separately everywhere.</p></div></section>
+<section class="band"><div class="wrap">
+<div class="dash">
+<article class="dcard"><div class="top-row"><h3>College football</h3><span class="pill done">v2</span></div><p class="meta">Weekly, sealed. 780 live player-games graded; six held-out seasons.</p><div class="acts"><a href="/methods/football/">How it works</a><a href="/football/">Projections</a></div></article>
+<article class="dcard"><div class="top-row"><h3>College basketball</h3><span class="pill live">v2, daily</span></div><p class="meta">Daily, sealed. 4,990-game walk-forward backtest; live grades from Dec. 2, 2026.</p><div class="acts"><a href="/methods/basketball/">How it works</a><a href="/basketball/">Projections</a></div></article>
+<article class="dcard"><div class="top-row"><h3>Transfer portal</h3><span class="pill done">Each March</span></div><p class="meta">Two held-out transfer classes and a market check on 1,072 candidates.</p><div class="acts"><a href="/methods/portal/">How it works</a><a href="/portal/">For staffs</a></div></article>
+<article class="dcard"><div class="top-row"><h3>NHL dynasty</h3><span class="pill off">Private</span></div><p class="meta">Leave-one-out blend weights; method published, rankings not public.</p><div class="acts"><a href="/methods/hockey/">How it works</a><a href="/hockey/">About</a></div></article>
+</div>
+<div class="grid2" style="margin-top:40px"><div><span class="lbl">Two kinds of evidence</span><h2>Forecast or retrospective</h2></div>
+<div><p><span class="tag2">Forecast</span> A projection sealed with a fingerprint before the games, then graded. It can't be adjusted after the fact.</p><p><span class="tag2 ret">Retrospective</span> A backtest: the model is fit on some seasons or dates and scored on others it never saw. Useful for longer samples, but it isn't a live forecast.</p></div></div>
+</div></section>
+</main>
+<footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
+<div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a></div>
+<div>Spot an error or have a question? <a href="mailto:comceleney@gmail.com">comceleney@gmail.com</a>. This site uses no analytics and no cookies.</div>
+<div>Connor McEleney</div>
+</div></footer>
+
+</body>
+</html>
