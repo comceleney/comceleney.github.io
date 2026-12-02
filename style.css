@@ -31,7 +31,7 @@ p{margin:0 0 1em;max-width:66ch}
 .hero .lbl{color:#cdd8ff}
 .hero a{color:#fff}
 .lbl{font:600 18px "Barlow Condensed",sans-serif;color:var(--blue);margin-bottom:10px;display:block}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));margin-top:40px;border-top:1px solid rgba(255,255,255,.35)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));margin-top:40px;border-top:1px solid rgba(255,255,255,.35)}
 .stat{padding:16px 18px 0 0}
 .stat b{display:block;font-size:clamp(34px,4vw,46px);font-weight:700;line-height:1;white-space:nowrap}
 .stat span{font-size:15px;color:#dfe6ff;display:block;margin-top:4px}
