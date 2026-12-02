@@ -26,7 +26,7 @@
 <header class="top"><nav class="nav" aria-label="Main"><a class="me" href="/">Connor McEleney</a><a href="/football/">Football</a><a href="/basketball/" aria-current="page">Basketball</a><a href="/portal/">Portal</a><a href="/hockey/">Hockey</a><a href="/track-record/">Track record</a><a href="/methods/">Methods</a><a href="/faq/">FAQ</a></nav></header>
 <main id="top">
 
-<section class="hero band"><div class="wrap"><span class="lbl">College basketball</span><h1>Every D-I game, projected each morning</h1><p class="dek">Fantasy points for every D-I player with a game today, with an 80% range, plus a season board ranked by per-game value. Projections are sealed before the first tip and graded the next morning.</p><p class="updated" id="bb-upd">Loading</p></div></section>
+<section class="hero band page"><div class="wrap"><span class="lbl">College basketball</span><h1>Every D-I game, projected each morning</h1><p class="dek">Fantasy points for every D-I player with a game today, with an 80% range, plus a season board ranked by per-game value. Projections are sealed before the first tip and graded the next morning.</p><p class="updated" id="bb-upd">Loading</p></div></section>
 <section class="band" id="today"><div class="wrap">
 <div class="sec-head"><div><span class="lbl">Today</span><h2 id="t-h">Today's top projections</h2></div>
 <p>Scoring: PTS 1, REB 1.25, AST 1.5, STL 2, BLK 2, TO -1. Players expected to play at least 15 minutes, chosen before tipoff. Tap a player for minutes, availability and his season baseline.</p></div>
@@ -72,7 +72,7 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
  const slate=day&&S[day]?await get('/data/cbb/slates/'+day+'.json'):null;
  $('bb-upd').innerHTML=B?'Board refreshed '+esc(ct(B.updated,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' CT. '+(slate?'Today\'s slate sealed '+esc(tip(S[day].sealed_at))+' CT, fingerprint <code>'+esc(S[day].sha256.slice(0,16))+'…</code>':'No games left to seal today.')+' Model '+esc(B.model||'v2')+'.':'The board could not be loaded.';
  // ---- today
- let tq='',tn=40,topen=-1;const P=slate?slate.players:[];
+ let tq='',tn=20,topen=-1;const P=slate?slate.players:[];
  if(slate)$('t-h').textContent=dayLbl(day)+': top projections';
  $('t-feat').innerHTML=P.slice(0,3).map(r=>`<div class="fc"><div class="n">${f1(r.proj)}</div><b>${esc(r.name)}</b><span>${esc(r.team)} ${esc(r.opp)}, ${esc(tip(r.tip))}</span></div>`).join('');
  const drawT=()=>{const L=P.map((r,i)=>({r,i})).filter(o=>!tq||(o.r.name+' '+o.r.team+' '+o.r.opp).toLowerCase().includes(tq));
@@ -81,10 +81,10 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
   $('t-more').hidden=L.length<=tn};
  const tev=t=>{const tr=t.closest('tr.pr');if(!tr)return;const i=+tr.dataset.i;topen=topen===i?-1:i;drawT()};
  $('t-rows').addEventListener('click',e=>tev(e.target));$('t-rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tev(e.target)}});
- $('t-q').addEventListener('input',e=>{tq=e.target.value.trim().toLowerCase();tn=40;drawT()});
- $('t-more').addEventListener('click',()=>{tn+=60;drawT()});drawT();
+ $('t-q').addEventListener('input',e=>{tq=e.target.value.trim().toLowerCase();tn=20;drawT()});
+ $('t-more').addEventListener('click',()=>{tn+=40;drawT()});drawT();
  // ---- board
- const R=B?B.rows:[];const sv=store.get();let pos=sv.pos||'All',bq='',bn=50,k=sv.k||4,movers=false,bopen=-1;
+ const R=B?B.rows:[];const sv=store.get();let pos=sv.pos||'All',bq='',bn=25,k=sv.k||4,movers=false,bopen=-1;
  const hasPrev=!!(B&&B.prev_as_of);
  $('b-upd').textContent=B?(hasPrev?'Moves compare with '+dayLbl(B.prev_as_of)+'.':'Moves start with the next daily update.'):'';
  const hl=location.hash.match(/^#p-(\d+)$/);const hid=hl?+hl[1]:null;
@@ -97,7 +97,7 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
   if(movers)L=L.filter(r=>r[18]!=null).sort((a,b)=>Math.abs(b[18])-Math.abs(a[18]));
   else if(k===17)L=L.slice().sort((a,b)=>((b[17]??b[0])-b[0])-((a[17]??a[0])-a[0]));
   else L=L.slice().sort((a,b)=>(k===11?a[k]-b[k]:b[k]-a[k]));
-  if(hid!=null&&bn===50){const ix=L.findIndex(r=>r[16]===hid);if(ix>=bn)bn=ix+10}
+  if(hid!=null&&bn===25){const ix=L.findIndex(r=>r[16]===hid);if(ix>=bn)bn=ix+10}
   $('b-rows').innerHTML=L.length?L.slice(0,bn).map(r=>{const mv=r[17]==null?'':(r[17]-r[0]>0?`<span class="mv up">▲${r[17]-r[0]}</span>`:r[17]-r[0]<0?`<span class="mv dn">▼${r[0]-r[17]}</span>`:'<span class="mv">–</span>');
    const o=bopen===r[16];
    return `<tr class="pr${r[16]===hid?' hl':''}" id="p-${r[16]}" data-a="${r[16]}" tabindex="0" aria-expanded="${o}"><td class="rk">${r[0]}</td><td class="pl"><b>${esc(r[1])}</b><span>${esc(r[2])}${r[3]?', '+esc(r[3]):''}${r[14]<0.8?', '+Math.round(r[14]*100)+'% to play':''}</span></td><td class="n"><b>${f1(r[4])}</b></td><td class="n hide">${mv}</td><td class="n">${f1(r[5])}</td>${[6,7,8,9,10,11].map(c=>`<td class="n hide">${f1(r[c])}</td>`).join('')}</tr>`+(o?`<tr class="det"><td colspan="11"><div class="det-grid"><div><b>${f1(r[6])} / ${f1(r[7])} / ${f1(r[8])}</b>Pts / Reb / Ast</div><div><b>${f1(r[9])} / ${f1(r[10])} / ${f1(r[11])}</b>Stl / Blk / TO</div><div><b>${f1(r[12])}</b>Season FP/G, ${r[13]} games</div><div><b>${Math.round(r[14]*100)}%</b>Chance he plays next game</div>${r[15]?`<div><b>${esc(r[15])}</b>Today: opponent and projection</div>`:''}</div><p class="note" style="margin:8px 0 0">${r[19]?'<b>Why he moved:</b> '+esc(r[19])+(r[18]!=null?' (value '+(r[18]>0?'+':'')+r[18].toFixed(1)+' since '+dayLbl(B.prev_as_of)+')':'')+'.':'Movement explanations start with the next daily update.'} <a href="#p-${r[16]}">Link to this player</a></p></td></tr>`:'');}).join(''):'<tr><td colspan="11" class="empty">'+(movers&&!hasPrev?'Movers appear after the next daily update.':'No match.')+'</td></tr>';
@@ -105,10 +105,10 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
   if(hid!=null){const el=document.getElementById('p-'+hid);if(el&&!drawB.done){drawB.done=1;el.scrollIntoView({block:'center'})}}};
  const bev=t=>{const tr=t.closest('tr.pr');if(!tr)return;const a=+tr.dataset.a;bopen=bopen===a?-1:a;drawB()};
  $('b-rows').addEventListener('click',e=>{if(e.target.closest('a'))return;bev(e.target)});$('b-rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bev(e.target)}});
- $('b-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;bn=50;drawB()});
- $('b-head').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;k=+b.dataset.k;movers=false;bn=50;drawB()});
- $('b-movers').addEventListener('click',()=>{movers=!movers;bn=50;drawB()});
- $('b-q').addEventListener('input',e=>{bq=e.target.value.trim().toLowerCase();bn=50;drawB()});
+ $('b-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;bn=25;drawB()});
+ $('b-head').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;k=+b.dataset.k;movers=false;bn=25;drawB()});
+ $('b-movers').addEventListener('click',()=>{movers=!movers;bn=25;drawB()});
+ $('b-q').addEventListener('input',e=>{bq=e.target.value.trim().toLowerCase();bn=25;drawB()});
  $('b-more').addEventListener('click',()=>{bn+=100;drawB()});drawB();
  // ---- grades
  const gd=Object.entries(G).filter(([d,g])=>g.status==='graded').sort();

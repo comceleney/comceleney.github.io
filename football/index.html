@@ -26,7 +26,7 @@
 <header class="top"><nav class="nav" aria-label="Main"><a class="me" href="/">Connor McEleney</a><a href="/football/" aria-current="page">Football</a><a href="/basketball/">Basketball</a><a href="/portal/">Portal</a><a href="/hockey/">Hockey</a><a href="/track-record/">Track record</a><a href="/methods/">Methods</a><a href="/faq/">FAQ</a></nav></header>
 <main id="top">
 
-<section class="hero band"><div class="wrap"><span class="lbl">College football</span><h1>Weekly projections, with every sealed board kept</h1><p class="dek">Non-PPR fantasy points for a 10-team superflex Fantrax league, with an 80% range for every player. The 2026 regular season is complete; boards return for the 2027 season.</p><p class="updated" id="fb-upd"></p></div></section>
+<section class="hero band page"><div class="wrap"><span class="lbl">College football</span><h1>Weekly projections, with every sealed board kept</h1><p class="dek">Non-PPR fantasy points for a 10-team superflex Fantrax league, with an 80% range for every player. The 2026 regular season is complete; boards return for the 2027 season.</p><p class="updated" id="fb-upd"></p></div></section>
 <section class="band"><div class="wrap">
 <div class="find"><label for="fb-week" class="lbl" style="margin:0">Forecast</label><select id="fb-week" class="sel"></select><span class="pill" id="fb-status"></span></div>
 <p class="note" id="fb-note" style="max-width:none"></p>
@@ -34,8 +34,9 @@
 <div class="tabs" role="group" aria-label="Position" id="fb-tabs"></div>
 <div class="find"><input id="fb-q" type="search" placeholder="Find a player or team" aria-label="Search players"><span class="note">Tap a player for why he's projected where he is.</span></div>
 <div class="scroll"><table>
-<thead><tr><th>#</th><th>Player</th><th class="hide">Matchup</th><th class="n" aria-sort="descending"><button type="button" data-k="3">Proj.</button></th><th>80% range</th><th class="n hide"><button type="button" data-k="5">Ceiling</button></th><th class="n hide"><button type="button" data-k="8">VOR</button></th></tr></thead>
+<thead><tr><th>#</th><th>Player</th><th class="n" aria-sort="descending"><button type="button" data-k="3">Proj.</button></th><th>80% range</th><th class="n hide"><button type="button" data-k="5">Ceiling</button></th><th class="n hide"><button type="button" data-k="8">VOR</button></th></tr></thead>
 <tbody id="fb-rows"></tbody></table></div>
+<button type="button" class="more-btn" id="fb-more" style="margin-top:14px">Show more</button>
 <p class="disc">VOR is value over replacement: points above the best player likely to be on waivers at the position. Source: sealed forecast files in <a href="https://github.com/comceleney/fantasy-models/tree/main/cfb/forecasts">cfb/forecasts</a>; each file's SHA-256 fingerprint is listed above it. Projections are estimates with stated uncertainty, built for fantasy decisions. They are not betting advice and guarantee nothing about any game. <a href="/faq/#estimates">More on this</a>.</p>
 </div></section>
 <section class="band why"><div class="wrap grid2"><div><span class="lbl">How to read it</span><h2>Opportunity times efficiency, then the matchup</h2></div>
@@ -52,7 +53,7 @@
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const f1=x=>x==null?'':Number(x).toFixed(1);
-let A,cur='week13b',pos='QB',q='',k=3,open=-1;
+let A,cur='week13b',pos='QB',q='',k=3,open=-1,lim=15;
 const store={get(){try{return JSON.parse(localStorage.getItem('fb-view')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('fb-view',JSON.stringify(v))}catch(e){}}};
 const P=['QB','RB','WR','TE'];
 const fromHash=()=>{const h=location.hash.slice(1).toLowerCase(),m=h.match(/^(week\d+[a-z]?)(?:-(qb|rb|wr|te))?$/);if(m&&A.rows[m[1]]){cur=m[1];if(m[2])pos=m[2].toUpperCase()}};
@@ -61,7 +62,7 @@ const draw=()=>{
  $('fb-week').innerHTML=A.variants.slice().reverse().map(x=>`<option value="${x.id}"${x.id===cur?' selected':''}>Week ${x.week}${x.variant?' ('+x.variant+')':''}: ${esc(x.status)}</option>`).join('');
  $('fb-status').textContent=v.status;$('fb-status').className='pill '+v.cls;
  $('fb-upd').innerHTML='Sealed '+esc(v.published_ct)+'. Model '+esc(v.model)+'. Fingerprint <code>'+esc(v.sha.slice(0,16))+'…</code> <a href="'+esc(v.csv)+'">full file</a>';
- $('fb-note').innerHTML=(v.note?'<b>Note:</b> '+esc(v.note)+' ':'')+(v.grade?'<b>'+esc(v.grade)+'</b>':'');
+ $('fb-note').innerHTML=(v.grade?'<b>'+esc(v.grade)+'</b><br>':'')+(v.note?'Note: '+esc(v.note):'');
  $('fb-tabs').innerHTML=P.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p===pos}">${p}</button>`).join('');
  const R=A.rows[cur][pos].map((r,i)=>({r,i})).filter(o=>!q||(o.r[0]+' '+o.r[1]+' '+o.r[2]).toLowerCase().includes(q)).sort((a,b)=>(b.r[k]??-1e9)-(a.r[k]??-1e9));
  $('fb-feat').innerHTML=A.rows[cur][pos].slice(0,3).map(r=>`<div class="fc"><div class="n">${f1(r[3])}</div><b>${esc(r[0])}</b><span>${esc(r[1])} ${esc(r[2])}${r[4]!=null?', range '+f1(r[4])+' to '+f1(r[5]):''}</span></div>`).join('');
@@ -69,18 +70,20 @@ const draw=()=>{
  document.querySelectorAll('#fb-rows').forEach(()=>{});
  document.querySelectorAll('th[aria-sort]').forEach(t=>t.removeAttribute('aria-sort'));
  const th=document.querySelector(`th button[data-k="${k}"]`);if(th)th.parentElement.setAttribute('aria-sort','descending');
- $('fb-rows').innerHTML=R.length?R.map((o,j)=>{const r=o.r;const rg=r[4]!=null?`<div class="rg" aria-label="${f1(r[4])} to ${f1(r[5])}"><i style="left:${r[4]/mx*100}%;width:${(r[5]-r[4])/mx*100}%"></i><b style="left:${r[3]/mx*100}%"></b></div>`:'<span class="note">No range (v1)</span>';
-  const row=`<tr class="pr" data-i="${o.i}" tabindex="0" aria-expanded="${open===o.i}"><td class="rk">${o.i+1}</td><td class="pl"><b>${esc(r[0])}</b><span>${esc(r[1])} ${esc(r[2])}</span></td><td class="hide">${esc(r[2])}</td><td class="n"><b>${f1(r[3])}</b></td><td>${rg}</td><td class="n hide">${f1(r[5])}</td><td class="n hide">${f1(r[8])}</td></tr>`;
-  const det=open===o.i?`<tr class="det"><td colspan="7"><div class="det-grid"><div><b>${r[6]!=null?f1(r[6]):'n/a'}</b>Base: opportunity × efficiency</div><div><b>${r[7]!=null?'×'+Number(r[7]).toFixed(2):'n/a'}</b>Matchup and market factor</div><div><b>${r[9]??'n/a'}</b>Opponent defense rank vs. ${pos}</div><div><b>${f1(r[8])}</b>Value over replacement</div></div><p class="note" style="margin:8px 0 0">${r[7]!=null?(r[7]>=1.05?'A favorable matchup lifts him above his base.':r[7]<=0.95?'A tough matchup pulls him below his base.':'His matchup is close to neutral, so his base drives the projection.'):'The v1 model did not publish the base and matchup split.'}</p></td></tr>`:'';
-  return row+det}).join(''):'<tr><td colspan="7" class="empty">No match.</td></tr>';
+ $('fb-rows').innerHTML=R.length?R.slice(0,lim).map((o,j)=>{const r=o.r;const rg=r[4]!=null?`<div class="rg" aria-label="${f1(r[4])} to ${f1(r[5])}"><i style="left:${r[4]/mx*100}%;width:${(r[5]-r[4])/mx*100}%"></i><b style="left:${r[3]/mx*100}%"></b></div>`:'<span class="note">No range (v1)</span>';
+  const row=`<tr class="pr" data-i="${o.i}" tabindex="0" aria-expanded="${open===o.i}"><td class="rk">${o.i+1}</td><td class="pl"><b>${esc(r[0])}</b><span>${esc(r[1])} ${esc(r[2])}</span></td><td class="n"><b>${f1(r[3])}</b></td><td>${rg}</td><td class="n hide">${f1(r[5])}</td><td class="n hide">${f1(r[8])}</td></tr>`;
+  const det=open===o.i?`<tr class="det"><td colspan="6"><div class="det-grid"><div><b>${r[6]!=null?f1(r[6]):'n/a'}</b>Base: opportunity × efficiency</div><div><b>${r[7]!=null?'×'+Number(r[7]).toFixed(2):'n/a'}</b>Matchup and market factor</div><div><b>${r[9]??'n/a'}</b>Opponent defense rank vs. ${pos}</div><div><b>${f1(r[8])}</b>Value over replacement</div></div><p class="note" style="margin:8px 0 0">${r[7]!=null?(r[7]>=1.05?'A favorable matchup lifts him above his base.':r[7]<=0.95?'A tough matchup pulls him below his base.':'His matchup is close to neutral, so his base drives the projection.'):'The v1 model did not publish the base and matchup split.'}</p></td></tr>`:'';
+  return row+det}).join(''):'<tr><td colspan="6" class="empty">No match.</td></tr>';
+ $('fb-more').hidden=R.length<=lim;
  store.set({cur,pos,k});
 };
 const ev=t=>{const tr=t.closest('tr.pr');if(!tr)return;const i=+tr.dataset.i;open=open===i?-1:i;draw()};
 $('fb-rows').addEventListener('click',e=>ev(e.target));
 $('fb-rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ev(e.target)}});
-$('fb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;open=-1;draw();history.replaceState(null,'','#'+cur+'-'+pos.toLowerCase())});
-$('fb-week').addEventListener('change',e=>{cur=e.target.value;open=-1;draw();history.replaceState(null,'','#'+cur+'-'+pos.toLowerCase())});
-$('fb-q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();open=-1;draw()});
+$('fb-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;open=-1;lim=15;draw();history.replaceState(null,'','#'+cur+'-'+pos.toLowerCase())});
+$('fb-week').addEventListener('change',e=>{cur=e.target.value;open=-1;lim=15;draw();history.replaceState(null,'','#'+cur+'-'+pos.toLowerCase())});
+$('fb-q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();open=-1;lim=15;draw()});
+$('fb-more').addEventListener('click',()=>{lim+=25;draw()});
 document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;k=+b.dataset.k;draw()});
 fetch('/data/cfb/archive.json').then(r=>r.json()).then(d=>{A=d;const s=store.get();if(s.cur&&A.rows[s.cur])cur=s.cur;if(s.pos)pos=s.pos;if(s.k)k=s.k;fromHash();draw()}).catch(()=>{$('fb-rows').innerHTML='<tr><td colspan="7" class="empty">The archive could not be loaded.</td></tr>'});
 addEventListener('hashchange',()=>{fromHash();draw()});

@@ -148,3 +148,14 @@ tr.det td{background:var(--panel);font-size:15px;padding:12px 14px}
 .crumb{font-size:15px;margin-bottom:10px}.crumb a{color:#cdd8ff}
 @media(max-width:820px){.dash,.feat{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.hide{display:none}.rg{min-width:60px}}
+/* v3.1 layout fixes */
+.hero.page{padding-block:clamp(28px,4vw,52px)}
+.hero.page h1{font-size:clamp(34px,4.4vw,52px);max-width:26ch}
+.hero .dek{max-width:72ch}
+.hero.page .dek{margin-top:12px}
+.updated{font-size:15px;line-height:1.6;margin-top:16px}
+.updated code{white-space:nowrap}
+.note,.disc{max-width:90ch}
+.feat .fc span{display:block;margin-top:2px}
+td.pl{min-width:9em}
+@media(max-width:600px){.feat{display:none}.hero.page h1{font-size:32px}.cta .btn{font-size:19px}}
