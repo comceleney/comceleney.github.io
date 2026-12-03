@@ -686,3 +686,15 @@ td.pl span{color:var(--muted)}
 .rg{background:light-dark(color-mix(in srgb,var(--line) 70%,transparent),#2b3447)}
 .rg i{background:light-dark(color-mix(in srgb,var(--blue) 35%,transparent),color-mix(in srgb,var(--blue) 55%,transparent))}
 .gl-tbl td[style]{background-clip:padding-box}
+/* player snapshot: stat percentiles */
+.pct{margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--line);display:grid;gap:7px}
+.pct-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.pct-h b{font:700 condensed 20px "Roboto",system-ui,sans-serif}
+.pct-seg button{min-height:32px;padding:0 10px;font-size:14px}
+.pct-r{display:grid;grid-template-columns:6.6em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px}
+.pct-r>span:first-child{color:var(--muted)}
+.pct-bar{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden}
+.pct-bar i{display:block;height:100%;border-radius:4px}
+.pct-r b{justify-self:end;min-width:2.1em;text-align:center;font:700 condensed 15px/22px "Roboto",system-ui,sans-serif;color:#fff;border-radius:999px}
+.pct-note{font-size:12.5px;color:var(--muted);margin:6px 0 0;max-width:none;line-height:1.45}
+:root{--pct-mid:light-dark(#b3bac6,#6b7486)}
