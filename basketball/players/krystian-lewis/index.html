@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=024637f69c">
+<link rel="stylesheet" href="/style.css?v=56a55e179c">
 
 </head>
 <body>
@@ -164,7 +164,7 @@ Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/his
   if(H2)cards.push(rc('High school recruit',`Class of ${esc(H2.year)}${H2.school?' · '+esc(H2.school):''}`,[['Stars',star(H2.stars)],['Rating',H2.rating!=null?(+H2.rating).toFixed(4):null],['National rank',H2.rank?'No. '+H2.rank:null],['Committed to',H2.committed?esc(H2.committed):null]]));
   PT.forEach(t=>cards.push(rc('Transfer portal',`${esc(t.year)}: ${esc(t.frm||'?')} → ${esc(t.to||'?')}`,[['Stars',star(t.stars)],['Rating',t.rating!=null?(+t.rating).toFixed(4):null],['Portal rank',t.rank?`No. ${t.rank} of ${t.of} rated transfers`:null],['Eligibility',t.elig?esc(t.elig):null],['Years left',t.left!=null?esc(t.left):null]])));
   $('pp-rec').innerHTML=cards.length?`<h3 class="rec-h">Recruiting</h3><div class="rec-grid">${cards.join('')}</div>`:'<h3 class="rec-h">Recruiting</h3><p class="note">No high school or transfer portal rating on record for him.</p>';
-  const hl=H2&&H2.stars?`${H2.stars}★ recruit${H2.rank?' (No. '+H2.rank+')':''}`:null;const tl=PT.length&&PT[0].stars?`${PT[0].stars}★ transfer`:null;
+  const hl=H2&&H2.stars?`${H2.stars}<span class="gold">★</span> recruit${H2.rank?' (No. '+H2.rank+')':''}`:null;const tl=PT.length&&PT[0].stars?`${PT[0].stars}<span class="gold">★</span> transfer`:null;
   const line=document.querySelector('.pp-bio-line');if(line&&(hl||tl))line.insertAdjacentHTML('beforeend',' · '+[hl,tl].filter(Boolean).join(' · '));
  }else $('pp-bio').innerHTML=`<div><dt>Roster details</dt><dd class="note">Not listed on his team’s roster in the data yet.</dd></div>`;
  const hp=H&&H.p&&H.p[String(AID)]||[];

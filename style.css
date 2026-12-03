@@ -664,3 +664,6 @@ tr.det-t .det-today{border-top:1px solid var(--line);padding-top:var(--space-4)}
 .rec-card dt{font:600 15px "Barlow Condensed",sans-serif;color:var(--muted)}
 .rec-card dd{margin:0;font-size:15px}
 .stars{color:var(--acc-ink);letter-spacing:1px;font-size:16px}.stars span{color:var(--line)}
+:root{--gold:light-dark(#b8860b,#f5c542)}
+.stars{color:var(--gold)}
+.gold{color:#f5c542}
