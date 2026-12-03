@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=0040d859d0">
+<link rel="stylesheet" href="/style.css?v=fb970376e9">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Connor McEleney", "url": "https://comceleney.github.io/", "description": "Projection models for college fantasy sports, locked before kickoff and graded after.", "email": "mailto:comceleney@gmail.com", "knowsAbout": ["Sports analytics", "Fantasy sports projections"], "sameAs": ["https://www.linkedin.com/in/connor-mceleney/", "https://github.com/comceleney", "https://fantasi.substack.com/"]}</script>
 </head>
 <body>
@@ -36,11 +36,19 @@
 .route .d{display:block;font-size:15px;line-height:1.4;color:var(--muted);margin-top:6px}
 @media(max-width:720px){.route{grid-template-columns:minmax(0,1fr);gap:16px}.route::before{left:25px;right:auto;top:28px;bottom:28px;width:6px;height:auto}.route li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px;text-align:left;padding:0;align-items:center}.route .dot{margin:0;grid-row:span 2}}
 </style>
-<section class="hero band"><div class="wrap">
+<section class="hero band"><div class="wrap hero-grid"><div>
 <h1>Projection models for college fantasy sports</h1>
 <p class="dek">Weekly college football and daily college basketball fantasy projections, each with an 80% range, locked before kickoff and graded against what actually happened.</p>
 <div class="cta"><a class="btn" href="/basketball/">Today's basketball board</a><a class="btn ghost" href="/football/">Football projections</a><a class="btn ghost" href="/methods/">How the models work</a></div>
-<p class="cred">Tested on seasons the models never saw. In three sealed weeks, football's projections missed by 6.53 points a player-game against 7.06 for season averages; basketball's held-out test came in at 6.29 against 6.81. The live record is still short, and football's ranges run narrow. <a href="/track-record/">Every grade, good and bad</a>.</p>
+<p class="cred">Tested on seasons the models never saw. In three sealed weeks, football's projections missed by 6.53 points a player-game against 7.06 for season averages; basketball's walk-forward test came in at 9.51 against 10.25 in its points-league scoring. The live record is still short, and football's ranges run narrow. <a href="/track-record/">Every grade, good and bad</a>.</p>
+</div>
+<aside class="t10" aria-labelledby="t10-h">
+<div class="t10-top"><h2 id="t10-h">Today's top 10</h2><a href="/basketball/">Full board</a></div>
+<p class="t10-meta" id="t10-meta">Loading today's college basketball slate</p>
+<div class="t10-tabs" role="group" aria-label="Position" id="t10-tabs"></div>
+<ol class="t10-list" id="t10-list"></ol>
+<p class="t10-foot">Projected fantasy points with 80% range. Points-league scoring; <a href="/basketball/#scoring">set your own</a>.</p>
+</aside>
 </div></section>
 
 <section class="band" id="dashboard"><div class="wrap">
@@ -118,6 +126,22 @@ Promise.all([fetch('/data/cbb/board.json',{cache:'no-cache'}).then(r=>r.ok?r.jso
  const s=S[B.as_of];
  m.textContent='Board refreshed '+ct(B.updated)+'. '+(s?s.n.toLocaleString()+' player-games sealed for today at '+ct(s.sealed_at)+'.':'No games left to seal today.');
  o.innerHTML=B.rows.slice(0,3).map(r=>`<li><span>${esc(r[1])}, ${esc(r[2])}</span><b>${Number(r[4]).toFixed(1)}</b></li>`).join('');
+ // today's top 10
+ const day=B.as_of,key=B.slate_key||(S[day+'b']?day+'b':(S[day]?day:null));
+ const meta=document.getElementById('t10-meta'),list=document.getElementById('t10-list'),tabs=document.getElementById('t10-tabs');
+ if(!key){meta.textContent='No D-I games left to project today. The next slate posts tomorrow morning.';return}
+ fetch('/data/cbb/slates/'+key+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(sl=>{
+  if(!sl||!sl.players.length){meta.textContent='Today\'s slate could not be loaded.';return}
+  const tm=t=>{try{return new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})}catch(e){return ''}};
+  const [y,m,d]=day.split('-').map(Number);
+  meta.textContent=new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+': '+sl.players.length+' players projected, sealed '+tm(sl.sealed_at)+' CT';
+  let pos='All';
+  const draw=()=>{tabs.innerHTML=['All','G','F','C'].map(p=>`<button type="button" aria-pressed="${p===pos}" data-p="${p}">${p==='All'?'All':p==='G'?'Guards':p==='F'?'Forwards':'Centers'}</button>`).join('');
+   const L=sl.players.filter(r=>pos==='All'||r.pos===pos).slice(0,10),mx=Math.max(1,...L.map(r=>r.p90));
+   list.innerHTML=L.map((r,i)=>`<li><span class="rk">${i+1}</span><span class="who"><a href="/basketball/#today"><b>${esc(r.name)}</b></a><small>${esc(r.team)} ${esc(r.opp)}, ${esc(tm(r.tip))}</small></span><span class="pj">${Number(r.proj).toFixed(1)}<span class="rg" role="img" aria-label="80% range ${r.p10} to ${r.p90}"><i style="left:${r.p10/mx*100}%;width:${(r.p90-r.p10)/mx*100}%"></i><b style="left:${r.proj/mx*100}%"></b></span></span></li>`).join('')||'<li class="none">No players at this position today.</li>'};
+  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;draw()});
+  draw();
+ });
 });
 }
 </script>
