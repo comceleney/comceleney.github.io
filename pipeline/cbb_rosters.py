@@ -4,7 +4,9 @@ Roster details for the player pages: jersey, position, height, weight, hometown,
 CBBD_KEY=... python3 -I pipeline/cbb_rosters.py <site data/cbb dir>
 
 Pulls /teams/roster for the current season once a day and writes data/cbb/roster.json keyed by
-athlete id, the same id the box scores use. A failed pull leaves yesterday's file in place.
+athlete id, the same id the box scores use, then copies each player's entry into his own
+data/cbb/players/<id>.json as "bio", so a player page loads only its own few hundred bytes.
+A failed pull leaves yesterday's roster.json in place, and the bios are still copied from it.
 """
 import json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -37,14 +39,12 @@ def pick(d, *keys):
     return None
 
 
-if not KEY:
-    sys.exit("roster pull skipped: no CBBD_KEY")
-teams = get("teams/roster", season=SEASON)
+teams = get("teams/roster", season=SEASON) if KEY else None
 if not teams:
-    sys.exit("roster pull returned nothing; keeping the previous roster.json")
+    print("roster pull skipped or empty; using the previous roster.json")
 
 out = {}
-for t in teams:
+for t in teams or []:
     for p in t.get("players") or []:
         aid = pick(p, "id", "athleteId")
         if aid is None:
@@ -58,12 +58,27 @@ for t in teams:
             dob=pick(p, "dateOfBirth", "date_of_birth"), start=pick(p, "startSeason", "start_season"),
             end=pick(p, "endSeason", "end_season"), team=t.get("team"))
 
-with open(os.path.join(OUT, "roster.json"), "w") as f:
-    json.dump(dict(season=SEASON, players=out), f, separators=(",", ":"), sort_keys=True)
-idx_p = os.path.join(OUT, "players", "index.json")
-if os.path.exists(idx_p):
-    idx = json.load(open(idx_p))
-    hit = sum(1 for a in idx if a in out)
-    print(f"roster: {len(out)} players from {len(teams)} teams; {hit} of {len(idx)} player pages matched")
-else:
-    print(f"roster: {len(out)} players from {len(teams)} teams")
+rp = os.path.join(OUT, "roster.json")
+if out:
+    with open(rp, "w") as f:
+        json.dump(dict(season=SEASON, players=out), f, separators=(",", ":"), sort_keys=True)
+elif os.path.exists(rp):
+    out = json.load(open(rp))["players"]
+
+pdir = os.path.join(OUT, "players")
+hit = n = 0
+for fn in os.listdir(pdir) if os.path.isdir(pdir) else []:
+    if not fn[:-5].isdigit() or not fn.endswith(".json"):
+        continue
+    n += 1
+    fp = os.path.join(pdir, fn)
+    d = json.load(open(fp))
+    b = out.get(fn[:-5])
+    if b:
+        hit += 1
+        d["bio"] = {k: v for k, v in b.items() if v is not None}
+    else:
+        d.pop("bio", None)
+    with open(fp, "w") as f:
+        json.dump(d, f, separators=(",", ":"), sort_keys=True)
+print(f"roster: {len(out)} players{f' from {len(teams)} teams' if teams else ' (previous file)'}; bios added to {hit} of {n} player files")
