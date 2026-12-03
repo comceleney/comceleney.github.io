@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=b3ff172314">
+<link rel="stylesheet" href="/style.css?v=39b5468c25">
 
 </head>
 <body>
@@ -51,8 +51,14 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Shooting per game (scrolls sideways)" style="margin-top:16px"><table><thead><tr><th class="n">FGM-FGA</th><th class="n">FG%</th><th class="n">3PM</th><th class="n">FTM-FTA</th><th class="n">FT%</th><th class="n">Games</th></tr></thead><tbody id="pp-shoot"></tbody></table></div>
 <p class="note" id="pp-trend" style="margin-top:16px"></p></div></div></section>
 <section class="band tight" id="log"><div class="wrap">
-<div class="sec-head"><div><span class="lbl">Game by game</span><h2>Game log</h2></div><p>Every game this season, newest first, with fantasy points in site scoring. Where the model sealed a projection for that game, it sits next to the result.</p></div>
-<div class="scroll" tabindex="0" role="region" aria-label="Game log (scrolls sideways)"><table class="gl-tbl"><thead><tr><th>Date</th><th>Opponent</th><th>Result</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">STL</th><th class="n">BLK</th><th class="n">TO</th><th class="n">FG</th><th class="n">3PM</th><th class="n">FT</th><th class="n">FP</th><th class="n">Proj.</th></tr></thead><tbody id="pp-log"><tr><td colspan="15" class="note">Loading</td></tr></tbody></table></div></div></section>
+<div class="sec-head"><div><span class="lbl">Game by game</span><h2>Game log</h2></div><p>Every game this season with fantasy points in site scoring. Colors show how each number compares: blue for good, orange for bad, stronger the further from the mark. Tap a column to sort.</p></div>
+<div class="gl-chart" id="pp-chart" aria-hidden="true"></div>
+<div class="gl-ctl"><div class="seg" role="group" aria-label="Which games" id="gl-range"><button type="button" data-r="all" aria-pressed="true">All games</button><button type="button" data-r="10" aria-pressed="false">Last 10</button><button type="button" data-r="5" aria-pressed="false">Last 5</button></div>
+<div class="seg" role="group" aria-label="Color the log against" id="gl-heat"><button type="button" data-h="self" aria-pressed="true">vs his average</button><button type="button" data-h="top" aria-pressed="false">vs top 100</button><button type="button" data-h="off" aria-pressed="false">No color</button></div>
+<span class="gl-key" aria-hidden="true"><span>Worse</span><i></i><span>Better</span></span></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Game log (scrolls sideways)"><table class="gl-tbl"><thead><tr id="gl-head"></tr></thead><tbody id="pp-log"><tr><td colspan="15" class="note">Loading</td></tr></tbody></table></div>
+<p class="note" id="gl-sum" style="margin-top:10px"></p></div></section>
+<section class="band tight" id="bio"><div class="wrap"><div class="sec-head"><div><span class="lbl">Profile</span><h2>Bio</h2></div><p>From the team roster, updated every morning.</p></div><dl class="bio-grid" id="pp-bio"><div><dt>Roster details</dt><dd>Loading</dd></div></dl></div></section>
 <section class="band tight"><div class="wrap"><p class="disc">Projections are educational and unpaid. <a href="/methods/basketball/">How the model works</a> · <a href="/track-record/">Every sealed forecast and its grade</a> · <a href="/basketball/">Back to today's board</a></p></div></section>
 </main>
 <footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
@@ -67,7 +73,7 @@ const tip=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-di
 const day=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd,12)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})};
 const J=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const LS=$('live-status')||{};
-Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/history.json'),J('/data/cbb/teams.json'),J('/data/cbb/players/'+AID+'.json'),J('/data/cbb/players/index.json')]).then(async([B,WK,H,TM,GL,PX])=>{
+Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/history.json'),J('/data/cbb/teams.json'),J('/data/cbb/players/'+AID+'.json'),J('/data/cbb/players/index.json'),J('/data/cbb/roster.json')]).then(async([B,WK,H,TM,GL,PX,RS])=>{
  if(!B){$('pp-upd').textContent='The board could not be loaded right now.';LS.textContent='Player data could not be loaded.';return}
  const R=B.rows,lg2=(GL&&GL.log)||[],me=(PX||{})[String(AID)]||{};let r=R.find(x=>x[16]===AID);const off=!r;
  if(off&&lg2.length){const n=lg2.length,m=i=>lg2.reduce((a,g)=>a+g[i],0)/n;r=[null,me.name||'',me.team||'',me.pos||'',null,m(3),m(4),m(5),m(6),m(7),m(8),m(9),m(15),n,null,'',AID,null,null,null,'',m(12),m(10),m(11),m(13),m(14)]}
@@ -102,7 +108,46 @@ Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/his
  const pct=(m,a)=>a>0?Math.round(m/a*1000)/10+'%':'n/a';
  $('pp-shoot').innerHTML=`<tr><td class="n">${f1(r[22])}-${f1(r[23])}</td><td class="n">${pct(r[22],r[23])}</td><td class="n">${f1(r[21])}</td><td class="n">${f1(r[24])}-${f1(r[25])}</td><td class="n">${pct(r[24],r[25])}</td><td class="n">${r[13]}</td></tr>`;
  }
- if(lg2.length||!off)$('pp-log').innerHTML=lg2&&lg2.length?lg2.slice().reverse().map(g=>{const pj=g[16]!=null?`<td class="n">${f1(g[16])}<small class="${g[15]>=g[17]&&g[15]<=g[18]?'':'miss'}">${f1(g[17])}–${f1(g[18])}</small></td>`:'<td class="n note">–</td>';return `<tr><td>${esc(day(g[0]))}</td><td>${esc(g[1])}</td><td>${esc(g[2])}</td><td class="n">${f1(g[3])}</td><td class="n">${g[4]}</td><td class="n">${g[5]}</td><td class="n">${g[6]}</td><td class="n">${g[7]}</td><td class="n">${g[8]}</td><td class="n">${g[9]}</td><td class="n">${g[10]}-${g[11]}</td><td class="n">${g[12]}</td><td class="n">${g[13]}-${g[14]}</td><td class="n"><b>${f1(g[15])}</b></td>${pj}</tr>`}).join(''):`<tr><td colspan="15" class="note">${'No games logged yet.'}</td></tr>`;
+ // ---- interactive game log
+ const T100=R.slice(0,100);const tavg=i=>T100.reduce((a,x)=>a+(+x[i]||0),0)/T100.length;
+ const COLS=[['d','Date',g=>g[0],null],['o','Opponent',g=>g[1],null],['r','Result',g=>g[2],null],['min','MIN',g=>g[3],1,5],['pts','PTS',g=>g[4],1,6],['reb','REB',g=>g[5],1,7],['ast','AST',g=>g[6],1,8],['stl','STL',g=>g[7],1,9],['blk','BLK',g=>g[8],1,10],['to','TO',g=>g[9],-1,11],['fg','FG',g=>g[11]?g[10]/g[11]:null,1,null],['3pm','3PM',g=>g[12],1,21],['ft','FT',g=>g[14]?g[13]/g[14]:null,1,null],['fp','FP',g=>g[15],1,12],['pj','Proj.',g=>g[16],null]];
+ const refT={fg:(()=>{const m=tavg(22),a=tavg(23);return a?m/a:null})(),ft:(()=>{const m=tavg(24),a=tavg(25);return a?m/a:null})()};
+ let gsort={k:'d',dir:-1},grange='all',gheat='self';
+ const stat=(rows,f)=>{const v=rows.map(f).filter(x=>x!=null);const m=v.reduce((a,b)=>a+b,0)/(v.length||1);const sd=Math.sqrt(v.reduce((a,b)=>a+(b-m)*(b-m),0)/(v.length||1));return{m,sd}};
+ const heat=(c,v,ref)=>{if(gheat==='off'||c[3]==null||v==null||!ref)return '';const sc=Math.max(ref.sd,c[0]==='fg'||c[0]==='ft'?0.08:1);const z=c[3]*(v-ref.m)/sc;const a=Math.min(Math.abs(z)/2,1);if(a<0.12)return '';return ` style="background:color-mix(in srgb,${z>0?'var(--good)':'var(--bad)'} ${Math.round(a*58)}%,transparent)"`};
+ const fmt=(c,g)=>{switch(c[0]){case 'd':return esc(day(g[0]));case 'o':return esc(g[1]);case 'r':return esc(g[2]);case 'min':return f1(g[3]);case 'fg':return g[10]+'-'+g[11];case 'ft':return g[13]+'-'+g[14];case 'fp':return '<b>'+f1(g[15])+'</b>';case 'pj':return g[16]!=null?`${f1(g[16])}<small class="${g[15]>=g[17]&&g[15]<=g[18]?'':'miss'}">${f1(g[17])}–${f1(g[18])}</small>`:'–';default:return c[2](g)}};
+ const drawLog=()=>{
+  if(!lg2.length){$('pp-log').innerHTML='<tr><td colspan="15" class="note">No games logged yet.</td></tr>';$('gl-head').innerHTML=COLS.map(c=>`<th${c[3]!=null||c[0]==='pj'?' class="n"':''}>${c[1]}</th>`).join('');return}
+  let rows=lg2.slice();if(grange!=='all')rows=rows.slice(-(+grange));
+  const refs={};COLS.forEach(c=>{if(c[3]==null)return;const own=stat(lg2,c[2]);refs[c[0]]=gheat==='top'?{m:c[0]==='fg'||c[0]==='ft'?refT[c[0]]:c[0]==='fp'?tavg(12):tavg(c[4]),sd:own.sd}:own});
+  const c0=COLS.find(c=>c[0]===gsort.k);rows.sort((a,b)=>{const x=c0[2](a),y=c0[2](b);return (x==null)-(y==null)||(x<y?-1:x>y?1:0)*gsort.dir});
+  $('gl-head').innerHTML=COLS.map(c=>`<th${c[3]!=null||c[0]==='pj'?' class="n"':''} aria-sort="${gsort.k===c[0]?(gsort.dir>0?'ascending':'descending'):'none'}"><button type="button" data-k="${c[0]}">${c[1]}</button></th>`).join('');
+  $('pp-log').innerHTML=rows.map(g=>'<tr>'+COLS.map(c=>`<td${c[3]!=null||c[0]==='pj'?' class="n"':''}${heat(c,c[2](g),refs[c[0]])}>${fmt(c,g)}</td>`).join('')+'</tr>').join('');
+  const fp=rows.map(g=>g[15]),avg=fp.reduce((a,b)=>a+b,0)/fp.length,hi=rows.reduce((a,g)=>g[15]>a[15]?g:a),lo=rows.reduce((a,g)=>g[15]<a[15]?g:a);
+  $('gl-sum').textContent=`${rows.length} games: ${f1(avg)} fantasy points per game, best ${f1(hi[15])} ${hi[1]}, worst ${f1(lo[15])} ${lo[1]}.`;
+  // chart: one bar per game, oldest to newest, projection marked when sealed
+  const ch=lg2.slice(grange==='all'?0:-(+grange)),mx=Math.max(...ch.map(g=>Math.max(g[15],g[18]||0)),1),own=stat(lg2,g=>g[15]);
+  $('pp-chart').innerHTML=`<div class="glc-bars">${ch.map(g=>{const z=(g[15]-own.m)/Math.max(own.sd,1);return `<span class="glc-b" title="${esc(day(g[0]))} ${esc(g[1])}: ${f1(g[15])} FP${g[16]!=null?', projected '+f1(g[16]):''}"><i style="height:${Math.max(3,g[15]/mx*100)}%;background:${z>0.25?'var(--good)':z<-0.25?'var(--bad)':'var(--muted)'}"></i>${g[16]!=null?`<u style="bottom:${g[16]/mx*100}%"></u>`:''}<em>${f1(g[15])}</em></span>`}).join('')}</div><div class="glc-avg" style="bottom:${own.m/mx*100}%"><span>Avg ${f1(own.m)}</span></div>`;
+ };
+ $('gl-head').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;gsort=gsort.k===k?{k,dir:-gsort.dir}:{k,dir:k==='o'||k==='r'?1:-1};drawLog()});
+ const segs=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));set(b);drawLog()});
+ segs('gl-range',b=>grange=b.dataset.r);segs('gl-heat',b=>gheat=b.dataset.h);
+ drawLog();
+ // ---- bio from the team roster
+ const RO=(RS&&RS.players&&RS.players[String(AID)])||null;
+ const htF=i=>i?`${Math.floor(i/12)}'${Math.round(i%12)}"`:null;
+ const cls=(s,e2)=>{if(!s||!RS)return null;const y=RS.season-s+1;return ['Freshman','Sophomore','Junior','Senior','Fifth year','Sixth year'][y-1]||null};
+ const age=d=>{if(!d)return null;const b=new Date(d+'T12:00:00Z'),n=new Date();let a=n.getUTCFullYear()-b.getUTCFullYear();if(n.getUTCMonth()<b.getUTCMonth()||(n.getUTCMonth()===b.getUTCMonth()&&n.getUTCDate()<b.getUTCDate()))a--;return a};
+ const posW={G:'Guard',F:'Forward',C:'Center',PG:'Point guard',SG:'Shooting guard',SF:'Small forward',PF:'Power forward'};
+ if(RO){
+  const home=[RO.city,RO.state,RO.country&&RO.country!=='USA'&&RO.country!=='United States'?RO.country:null].filter(Boolean).join(', ');
+  const bits=[RO.jersey!=null?'#'+esc(RO.jersey):null,RO.ht?htF(RO.ht):null,RO.wt?Math.round(RO.wt)+' lb':null,cls(RO.start,RO.end),home?'From '+esc(home):null].filter(Boolean);
+  document.querySelector('.pp-hero h1').insertAdjacentHTML('afterend',`<p class="pp-bio-line">${bits.join(' · ')}</p>`);
+  const dob=RO.dob?new Date(RO.dob.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}):null;
+  const cell=(t,v)=>v!=null&&v!==''?`<div><dt>${t}</dt><dd>${v}</dd></div>`:'';
+  const map=RO.lat!=null&&RO.lon!=null?`<a href="https://www.openstreetmap.org/?mlat=${RO.lat}&mlon=${RO.lon}#map=10/${RO.lat}/${RO.lon}" rel="noopener">${(+RO.lat).toFixed(3)}, ${(+RO.lon).toFixed(3)}</a>`:null;
+  $('pp-bio').innerHTML=cell('Full name',esc(RO.name))+cell('First name',esc(RO.first))+cell('Last name',esc(RO.last))+cell('Jersey',RO.jersey!=null?'#'+esc(RO.jersey):null)+cell('Position',RO.pos?esc(posW[RO.pos]||RO.pos):null)+cell('Height',htF(RO.ht))+cell('Weight',RO.wt?Math.round(RO.wt)+' lb':null)+cell('Hometown',home?esc(home):null)+cell('Hometown coordinates',map)+cell('County code (FIPS)',RO.fips?esc(RO.fips):null)+cell('Date of birth',dob?dob+(age(RO.dob.slice(0,10))!=null?` (age ${age(RO.dob.slice(0,10))})`:''):null)+cell('Class',cls(RO.start,RO.end))+cell('First season',RO.start?`${RO.start-1}-${String(RO.start).slice(2)}`:null)+cell('Last season',RO.end?`${RO.end-1}-${String(RO.end).slice(2)}`:null);
+ }else $('pp-bio').innerHTML=`<div><dt>Roster details</dt><dd class="note">${RS?'Not listed on his team’s roster in the data yet.':'Added by the next morning update.'}</dd></div>`;
  const hp=H&&H.p&&H.p[String(AID)]||[];
  $('pp-trend').textContent=hp.length>1?`Season rank over the last ${hp.length} updates: ${hp.map(x=>'No. '+x[2]).join(', ')}.`:`His rank history starts ${hp.length?day(hp[0][0]):'with the next update'} and builds every morning.`;
  LS.textContent=off?`${r[1]||'Player'} loaded.`:`${r[1]} loaded: No. ${r[0]} on the season board.`;

@@ -51,6 +51,12 @@ jobs:
       - name: Build board, seal today, grade past slates
         run: python -I pipeline/cbb_public.py model/cbb-fantasy "$RUNNER_TEMP/pull/cbb_data" data/cbb
 
+      - name: Roster details
+        continue-on-error: true
+        env:
+          CBBD_KEY: ${{ secrets.CBBD_KEY }}
+        run: python -I pipeline/cbb_rosters.py data/cbb
+
       - name: Player pages
         run: python -I pipeline/player_pages.py "$GITHUB_WORKSPACE"
 
