@@ -11,10 +11,10 @@
 <meta property="og:description" content="Daily college fantasy basketball projections for every D-I game, sealed before tipoff and graded against the box scores. Custom scoring and CSV export.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://comceleney.github.io/basketball/">
-<meta property="og:image" content="https://comceleney.github.io/og.png">
+<meta property="og:image" content="https://comceleney.github.io/data/cbb/share/top5-wide.png">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Connor McEleney: projection models for college fantasy sports">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Today's top 5 college basketball fantasy projections">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3fcf'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=17868135bf">
+<link rel="stylesheet" href="/style.css?v=3279707b4b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Daily college fantasy basketball projections", "description": "Projected fantasy points with 80% ranges for every D-I men's college basketball player-game, sealed before tipoff and graded after.", "url": "https://comceleney.github.io/basketball/", "creator": {"@type": "Person", "name": "Connor McEleney"}, "isAccessibleForFree": true, "temporalCoverage": "2026-11-01/..", "keywords": ["college basketball", "fantasy basketball", "projections"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://comceleney.github.io/data/cbb/board.json"}]}</script>
 </head>
 <body>
@@ -169,11 +169,6 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
  const newStats=!!(slate&&slate.stat_order&&slate.stat_order.join()===K.join());
  $('bb-upd').innerHTML=B?'Board refreshed '+esc(ct(B.updated,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' CT, with games through '+esc(B.data_through?dayLbl(B.data_through):'yesterday')+'. '+(slate?'Today\'s slate sealed '+esc(tip(S[skey].sealed_at))+' CT, fingerprint <code>'+esc(S[skey].sha256.slice(0,16))+'…</code>. ':'No games left to seal today. ')+'Model '+esc(B.model||'v2')+'. Source: CollegeBasketballData.com.':'The board could not be loaded.';
  const P=slate?slate.players:[],R=B?B.rows:[];
- {const gs=new Set(P.map(r=>r.gameId)).size,ft=P.length?P.map(r=>r.tip).sort()[0]:null,lead=B&&B.rows&&B.rows[0];
-  const cell=(t,v,s)=>`<div><dt>${t}</dt><dd>${v}${s?`<small>${s}</small>`:''}</dd></div>`;
-  $('bb-glance').innerHTML=cell('Games today',P.length?gs:'0',P.length?'D-I games on the slate':'No games left today')+cell('Players projected',P.length.toLocaleString(),'15+ expected minutes')+cell('First tip',ft?esc(tip(ft)):'None',ft?'Central time':'')+cell('Season No. 1',lead?esc(lead[1]):'n/a',lead?esc(lead[2])+', '+f1(lead[4])+' per game':'');
-  const gl=Object.entries(G).filter(([,g])=>g.status==='graded').sort().pop();
-  $('gl-grade').innerHTML=gl?`<b>Last graded, ${esc(dayLbl(gl[0].slice(0,10)))}:</b> off by ${gl[1].mae.toFixed(2)} points per player, against ${gl[1].base_mae.toFixed(2)} for season averages. ${Math.round(gl[1].cover*100)}% landed inside the 80% range.${gl[1].scoring&&B&&gl[1].scoring===B.scoring_label?'':' Graded in that day\'s scoring.'}`:'The first grade posts the morning after the first sealed slate.'}
  // scoring form
  K.forEach(k=>{$('w-'+k).value=W[k]});
  const sumTxt=()=>{$('sc-sum').textContent=(custom()?'custom: ':'site default: ')+K.map(k=>LBL[k]+' '+W[k]).join(', ')};
@@ -247,7 +242,7 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
   return `<b>Why he ranks ${rk}:</b> mostly ${lead.map(o=>o.n).join(' and ')}. ${parts.map(cap).join('. ')}. ${base}`};
  const tp=r=>{const s=custom()&&newStats&&r.stats?score(r.stats):r.proj;const f=r.proj?s/r.proj:1;return{proj:s,p10:r.p10*f,p90:r.p90*f}};
  const drawT=()=>{const L=P.map((r,i)=>({r,i,v:tp(r)})).sort((a,b)=>b.v.proj-a.v.proj).map((o,j)=>Object.assign(o,{rk:j+1})).filter(o=>lgOK(o.r.name)&&(!tq||(o.r.name+' '+o.r.team+' '+o.r.opp).toLowerCase().includes(tq)));
-  $('t-feat').innerHTML=L.slice(0,3).map(({r,v})=>`<div class="fc"><div class="n">${f1(v.proj)}</div><b>${esc(r.name)}</b><span>${chip(r.team)}${esc(r.team)} ${esc(r.opp)}, ${esc(tip(r.tip))}</span></div>`).join('');
+  $('t-feat').innerHTML=L.slice(0,3).map(({r,v})=>`<div class="fc"><div class="n">${f1(v.proj)}</div><b>${esc(r.name)}</b><span>${chip(r.team)}${esc(r.team)} ${esc(r.opp)}, ${esc(tip(r.tip))}</span><div class="fc-act">${cmpBtn(r.aid)}</div></div>`).join('');
   const mx=Math.max(1,...L.slice(0,60).map(o=>o.v.p90));
   $('t-rows').innerHTML=L.length?L.slice(0,tn).map(({r,i,v,rk})=>`<tr class="pr" data-i="${i}" tabindex="0" aria-expanded="${topen===i}"><td class="rk">${rk}</td><td class="pl"><b>${esc(r.name)}</b><span>${chip(r.team)}${esc(r.team)}${r.pos?', '+esc(r.pos):''} ${avail(r.p_play)}${lgTag(r.name)}</span></td><td class="hide">${esc(r.opp)}<br><span class="note">${esc(tip(r.tip))}</span></td><td class="n"><b>${f1(v.proj)}</b></td><td><div class="rg" role="img" aria-label="80% range ${f1(v.p10)} to ${f1(v.p90)}"><i style="left:${Math.min(v.p10/mx,1)*100}%;width:${Math.max(0,Math.min(v.p90,mx)-v.p10)/mx*100}%"></i><b style="left:${Math.min(v.proj/mx,1)*100}%"></b></div></td><td class="n hide">${f1(r.base)}</td></tr>`+(topen===i?`<tr class="det"><td colspan="6">${newStats&&r.stats?`<p class="why">${why(r,v,rk)}</p>`:''}<div class="det-grid"><div><b>${f1(r.p_min)}</b>Projected minutes</div><div><b>${Math.round(r.p_play*100)}%</b>Chance he plays</div><div><b>${f1(v.p10)} to ${f1(v.p90)}</b>80% range</div>${newStats&&r.stats?`<div><b>${[0,6,7,8,9,10].map(i=>f1(r.stats[i])).join(' / ')}</b>Pts / Reb / Ast / Stl / Blk / TO</div><div><b>${f1(r.stats[2])}-${f1(r.stats[3])}, ${f1(r.stats[1])} 3PM, ${f1(r.stats[4])}-${f1(r.stats[5])} FT</b>FGM-FGA, threes, FTM-FTA</div>`:''}<div><b>${f1(r.base)}</b>Season FP/G, ${r.gp} games${custom()?' (site scoring)':''}</div><div><b>${esc(r.opp)}</b>${esc(tip(r.tip))} CT</div></div></td></tr>`:'')).join(''):'<tr><td colspan="6" class="empty">'+(P.length?'No match.':(B?'No D-I games left to project today.':'Today\'s slate could not be loaded.'))+'</td></tr>';
   $('t-more').hidden=L.length<=tn};
@@ -316,8 +311,14 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
   $('sh-btns').innerHTML=`<a class="btn" href="/data/cbb/share/${sh.files.wide+v}" download="top5-${sh.date}-wide.png">Download wide</a><a class="btn ghost" style="color:var(--ink)!important" href="/data/cbb/share/${sh.files.square+v}" download="top5-${sh.date}-square.png">Download square</a>`;
   $('sh-cap').value=sh.caption;
   $('sh-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sh.caption);$('sh-msg').textContent='Copied.'}catch(e){$('sh-cap').select();$('sh-msg').textContent='Press Ctrl+C or Cmd+C to copy.'}})});
- const redraw=()=>{drawT();drawB();drawW();drawC()};window.__bbRedraw=redraw;
- drawT();drawB();drawW();drawC();
+
+ const drawG=()=>{const gs=new Set(P.map(r=>r.gameId)).size,ft=P.length?P.map(r=>r.tip).sort()[0]:null,lead=R.length?R.reduce((a,r)=>val(r)>val(a)?r:a):null;
+  const cell=(t,v,s)=>`<div><dt>${t}</dt><dd>${v}${s?`<small>${s}</small>`:''}</dd></div>`;
+  $('bb-glance').innerHTML=cell('Games today',P.length?gs:'0',P.length?'D-I games on the slate':'No games left today')+cell('Players projected',P.length.toLocaleString(),'15+ expected minutes')+cell('First tip',ft?esc(tip(ft)):'None',ft?'Central time':'')+cell('Season No. 1',lead?esc(lead[1]):'n/a',lead?esc(lead[2])+', '+f1(val(lead))+' per game'+(custom()?', your scoring':''):'');
+  const gl=Object.entries(G).filter(([,g])=>g.status==='graded').sort().pop();
+  $('gl-grade').innerHTML=gl?`<b>Last graded, ${esc(dayLbl(gl[0].slice(0,10)))}:</b> off by ${gl[1].mae.toFixed(2)} points per player, against ${gl[1].base_mae.toFixed(2)} for season averages. ${Math.round(gl[1].cover*100)}% landed inside the 80% range.${gl[1].scoring&&B&&gl[1].scoring===B.scoring_label?'':' Graded in that day\'s scoring.'}`:'The first grade posts the morning after the first sealed slate.'};
+ const redraw=()=>{drawG();drawT();drawB();drawW();drawC()};window.__bbRedraw=redraw;
+ drawG();drawT();drawB();drawW();drawC();
  // grades
  const gd=Object.entries(G).filter(([d,g])=>g.status==='graded'&&g.scoring===(B&&B.scoring_label)).sort();
  if(!gd.length&&Object.keys(G).length)$('g-box').querySelector('.empty').textContent='Scoring changed on Dec. 3, 2026. The first grade under the current scoring posts Dec. 4; earlier days are graded in their original scoring on the track record page.';

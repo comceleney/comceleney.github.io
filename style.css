@@ -301,3 +301,10 @@ body{line-height:1.6}
 .bb-today{padding-top:var(--space-6)}
 @media(max-width:600px){.bb-controls{padding-block:var(--space-5) 0}.bb-today{padding-top:var(--space-6)}.glance{padding:18px var(--space-4)}.glance h2{font-size:25px}}
 #bb-upd{display:block;max-width:62ch;margin-top:var(--space-4)}
+/* quick wins */
+@media(max-width:600px){.top{position:static}html{scroll-padding-top:var(--space-3)}}
+.fc{display:flex;flex-direction:column}
+.fc-act{margin-top:auto;padding-top:var(--space-3)}
+.fc-act .sel{min-height:36px;font-size:15px;padding:0 12px}
+.nf .card{text-decoration:none;color:var(--ink)}
+.nf .card:hover h3{color:var(--blue)}
