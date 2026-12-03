@@ -27,13 +27,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=0a6d01710b">
+<link rel="stylesheet" href="/style.css?v=ea2b5016c4">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Daily college fantasy basketball projections", "description": "Projected fantasy points with 80% ranges for every D-I men's college basketball player-game, sealed before tipoff and graded after.", "url": "https://comceleney.github.io/basketball/", "creator": {"@type": "Person", "name": "Connor McEleney"}, "isAccessibleForFree": true, "temporalCoverage": "2026-11-01/..", "keywords": ["college basketball", "fantasy basketball", "projections"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://comceleney.github.io/data/cbb/board.json"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><nav class="nav" aria-label="Main"><a class="me" href="/">Connor McEleney</a><a href="/football/">Football</a><a href="/basketball/" aria-current="page">Basketball</a><a href="/portal/">Portal</a><a href="/hockey/">Hockey</a><a href="/track-record/">Track record</a><a href="/methods/">Methods</a><a href="/faq/">FAQ</a></nav></header>
 <main id="main" tabindex="-1">
+<p class="live-status" id="live-status" role="status" aria-live="polite"></p>
 
 <section class="hero band page"><div class="wrap hero-grid bb-hero"><div><span class="lbl">College basketball</span><h1>Every D-I game, projected each morning</h1><p class="dek">Fantasy points for every D-I player with a game today, with an 80% range, plus a season board ranked by per-game value. Projections are sealed before the first tip and graded the next morning.</p><p class="updated" id="bb-upd" role="status">Loading</p></div>
 <aside class="glance" aria-labelledby="gl-h"><h2 id="gl-h">At a glance</h2><dl class="gl-grid" id="bb-glance"><div><dt>Games today</dt><dd>…</dd></div><div><dt>Players projected</dt><dd>…</dd></div><div><dt>First tip</dt><dd>…</dd></div><div><dt>Season No. 1</dt><dd>…</dd></div></dl><p class="gl-grade" id="gl-grade"></p><div class="gl-links"><a href="#today">Today's slate</a><a href="#week">This week</a><a href="#board">Season board</a></div></aside></div></section>
@@ -76,7 +77,7 @@
 <p>Players expected to play at least 15 minutes, chosen before tipoff. Tap a player for minutes, availability, his stat line and his season baseline.</p></div>
 <div class="feat" id="t-feat"></div>
 <div class="find"><input id="t-q" type="search" placeholder="Find a player or team" aria-label="Search today's slate"><button type="button" class="sel" id="t-csv">Download CSV</button></div>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" aria-label="Today&#x27;s projections, ranked by projected fantasy points (scrollable table)"><table>
 <caption class="sr">Today's projections, ranked by projected fantasy points</caption>
 <thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="hide">Game (CT)</th><th scope="col" class="n">Proj.</th><th scope="col">80% range</th><th scope="col" class="n hide">Season</th></tr></thead>
 <tbody id="t-rows"><tr><td colspan="6" class="loading">Loading today's slate</td></tr></tbody></table></div>
@@ -88,7 +89,7 @@
 <div class="tabs" role="group" aria-label="Week" id="w-tabs"></div>
 <div class="tabs" role="group" aria-label="Position" id="w-pos"></div>
 <div class="find"><input id="w-q" type="search" placeholder="Find a player or team" aria-label="Search the week"><button type="button" class="sel" id="w-csv">Download CSV</button><span class="note" id="w-upd"></span></div>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" aria-label="Week planner: projected fantasy points for the fantasy week (scrollable table)"><table>
 <caption class="sr">Week planner: projected fantasy points for the fantasy week</caption>
 <thead><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="n">Games</th><th scope="col" class="hide">Schedule</th><th scope="col" class="n">Week</th><th scope="col">80% range</th></tr></thead>
 <tbody id="w-rows"><tr><td colspan="6" class="loading">Loading the week</td></tr></tbody></table></div>
@@ -99,7 +100,7 @@
 <p>Value is the projection against an average D-I opponent on a neutral floor at league pace. Minimum three games and 10 minutes a game. Sort by any column; the dots show games in the next seven days.</p></div>
 <div class="tabs" role="group" aria-label="Position" id="b-tabs"></div>
 <div class="find"><input id="b-q" type="search" placeholder="Find a player or team" aria-label="Search the board"><button type="button" class="sel" id="b-movers" aria-pressed="false">Biggest movers</button><button type="button" class="sel" id="b-csv">Download CSV</button><span class="note" id="b-upd"></span></div>
-<div class="scroll"><table>
+<div class="scroll" tabindex="0" aria-label="Season board: per-game value, movement, minutes, stat line and the next seven days of games (scrollable table)"><table>
 <caption class="sr">Season board: per-game value, movement, minutes, stat line and the next seven days of games</caption>
 <thead id="b-head"><tr><th scope="col">#</th><th scope="col">Player</th><th scope="col" class="n"><button type="button" data-k="4">Value</button></th><th scope="col" class="hide"><button type="button" data-k="17">Move</button></th><th scope="col" class="hide"><button type="button" data-k="20">Next 7 days</button></th><th scope="col" class="n"><button type="button" data-k="5">Min</button></th><th scope="col" class="n hide"><button type="button" data-k="6">Pts</button></th><th scope="col" class="n hide"><button type="button" data-k="7">Reb</button></th><th scope="col" class="n hide"><button type="button" data-k="8">Ast</button></th><th scope="col" class="n hide"><button type="button" data-k="9">Stl</button></th><th scope="col" class="n hide"><button type="button" data-k="10">Blk</button></th><th scope="col" class="n hide"><button type="button" data-k="11">TO</button></th></tr></thead>
 <tbody id="b-rows"></tbody></table></div>
@@ -151,7 +152,7 @@ const custom=()=>K.some(k=>Number(W[k])!==DEF[k]);
 const score=s=>s?K.reduce((a,k,i)=>a+(Number(W[k])||0)*(s[i]||0),0):null;
 const csv=(name,meta,head,rows)=>{const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const txt=meta.map(m=>'# '+m).join('\n')+'\n'+[head,...rows].map(r=>r.map(q).join(',')).join('\n');try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){alert('Download is not available in this browser.')}};
 const avail=p=>p<0.5?'<span class="tag2 warn">Unlikely to play</span>':p<0.8?'<span class="tag2 warn">Questionable</span>':'';
-Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/cbb/grades.json'),get('/data/cbb/week.json'),get('/data/cbb/history.json'),get('/data/cbb/teams.json')]).then(async([B,S,G,WK,HI,TM])=>{
+Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/cbb/grades.json'),get('/data/cbb/week.json'),get('/data/cbb/history.json'),get('/data/cbb/teams.json')]).then(async([B,S,G,WK,HI,TM])=>{document.getElementById("live-status").textContent="Projections loaded.";
  const TC=(TM&&TM.teams)||{};
  const chip=t=>{const c=TC[t];return c?`<span class="tc" style="background:${c[1]};color:${c[2]}" aria-hidden="true">${esc(c[0])}</span>`:''};
  S=S||{};G=G||{};

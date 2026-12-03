@@ -311,3 +311,63 @@ body{line-height:1.6}
 .fc-act .sel{min-height:36px;font-size:15px;padding:0 12px}
 .nf .card{text-decoration:none;color:var(--ink)}
 .nf .card:hover h3{color:var(--blue)}
+
+/* Status board mobile labels and layout */
+@media (max-width: 600px) {
+  .sb-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sb-m,
+  .sb-l,
+  .sb-r,
+  .sb-n {
+    grid-column: 1;
+  }
+
+  .sb-l,
+  .sb-n,
+  .sb-r {
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+
+  .sb-m {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .sb-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Keyboard and screen-reader support */
+.scroll:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.live-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
