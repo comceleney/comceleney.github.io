@@ -311,7 +311,6 @@ body{line-height:1.6}
 .fc-act .sel{min-height:36px;font-size:15px;padding:0 12px}
 .nf .card{text-decoration:none;color:var(--ink)}
 .nf .card:hover h3{color:var(--blue)}
-<<<<<<< Updated upstream
 
 /* Status board mobile labels and layout */
 @media (max-width: 600px) {
@@ -557,52 +556,4 @@ summary:focus-visible,
   html {
     scroll-behavior: auto;
   }
-=======
-/* Layout primitives, accessibility helpers and media modes (Dec. 3 pass).
-   Desktop layout and table styling are unchanged; see the existing rules above. */
-:root{--control-height:44px;--control-min-height:44px;--radius-control:8px;--radius-panel:12px;--radius-feature:24px}
-.stack{display:flex;flex-direction:column;gap:var(--space-4)}
-.cluster{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3)}
-.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:var(--space-5)}
-img,video,canvas{max-width:100%;height:auto}
-svg{max-width:100%}
-main,article,section,aside{min-width:0}
-h1,h2,h3,h4,p,li,td,th{overflow-wrap:break-word}
-h4{text-wrap:balance}
-/* keyboard-scrollable tables */
-.scroll:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-/* screen-reader-only text and live regions */
-.live-status,.sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important}
-/* opt-in state boxes for future use */
-[data-state="loading"],[data-state="empty"]{min-height:96px;border:1px solid var(--line);border-radius:var(--radius-panel);background:var(--panel);display:grid;place-items:center;padding:var(--space-5);text-align:center}
-.alert,[data-state="error"]{border:1px solid var(--accent);border-radius:var(--radius-panel);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:var(--space-4)}
-/* phones: status board stacked with dividers, controls that wrap */
-@media(max-width:600px){
- .sb-m,.sb-l,.sb-r,.sb-n{grid-column:1}
- .sb-l,.sb-n,.sb-r{border-top:1px solid var(--line);padding-top:10px}
- .sb-m{border-top:0}
- .find,.cta,.cmp-head,.dcard .top-row{flex-wrap:wrap}
- .find input{width:100%;max-width:none}
- .sc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:420px){.sc-grid{grid-template-columns:minmax(0,1fr)}}
-.sb-row.sb-head{clip:rect(0 0 0 0)}
-/* Windows high contrast */
-@media(forced-colors:active){
- .track,.rg,.strip i,.bar,.pill,.tag2,.tc{border:1px solid CanvasText}
- .rg i,.bar.hot,.strip i.on,.strip i.two{background:Highlight}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-/* print */
-@media print{
- :root{color-scheme:light}
- body{background:#fff;color:#000}
- .top,.nav,.cta,.tabs,.find,.more-btn,.btn-row,footer,.sub-embed,.skip,.fc-act,.gl-links{display:none!important}
- .band,.hero,main{padding:0!important}
- .wrap{max-width:none}
- .hero{background:none;color:#000}
- .panel,.card,.dcard,.t10,.glance,.fc,.cc{break-inside:avoid;box-shadow:none}
- a{color:#000!important;text-decoration:underline}
- a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px}
->>>>>>> Stashed changes
 }
