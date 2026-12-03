@@ -25,10 +25,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CBB Proj.">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=a2c8c71137">
+<link rel="preload" href="/fonts/roboto-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=2fc2cb6717">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Connor McEleney", "url": "https://comceleney.github.io/", "description": "Projection models for college fantasy sports, locked before kickoff and graded after.", "email": "mailto:comceleney@gmail.com", "knowsAbout": ["Sports analytics", "Fantasy sports projections"], "sameAs": ["https://www.linkedin.com/in/connor-mceleney/", "https://github.com/comceleney", "https://fantasi.substack.com/"]}</script>
 </head>
 <body>
@@ -40,9 +38,9 @@
 .route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
 .route::before{content:"";position:absolute;left:8%;right:8%;top:25px;height:6px;border-radius:3px;background:var(--line)}
 .route li{position:relative;padding:0 8px;text-align:center}
-.route .dot{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--field);color:#fff;display:grid;place-items:center;position:relative;font:700 26px "Barlow Condensed",sans-serif}
+.route .dot{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--field);color:#fff;display:grid;place-items:center;position:relative;font:700 condensed 26px "Roboto",system-ui,-apple-system,"Segoe UI",sans-serif}
 .route li.hot .dot{background:var(--accent)}
-.route b{display:block;font:600 22px/1.1 "Barlow Condensed",sans-serif}
+.route b{display:block;font:600 condensed 22px/1.1 "Roboto",system-ui,-apple-system,"Segoe UI",sans-serif}
 .route .d{display:block;font-size:15px;line-height:1.4;color:var(--muted);margin-top:6px}
 @media(max-width:720px){.route{grid-template-columns:minmax(0,1fr);gap:16px}.route::before{left:25px;right:auto;top:28px;bottom:28px;width:6px;height:auto}.route li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px;text-align:left;padding:0;align-items:center}.route .dot{margin:0;grid-row:span 2}}
 </style>
