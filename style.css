@@ -674,3 +674,15 @@ tr.det-t .det-today{border-top:1px solid var(--line);padding-top:var(--space-4)}
 .gold{color:#f5c542}
 .gl-tbl td[data-hs]{color:#fff;font-weight:600}
 .gl-tbl td[data-hs] b{color:#fff}
+/* data tables: lighter surface and clearer contrast in dark mode */
+:root{--muted:light-dark(#4a5263,#b9c1cf);--line:light-dark(#dde2ea,#323b4e);--tbl:light-dark(#ffffff,#161c27);--tbl-alt:light-dark(#f6f8fb,#1b2230);--tbl-head:light-dark(#f2f4f9,#1f2735)}
+.scroll>table{background:var(--tbl);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.scroll>table thead th{background:var(--tbl-head);color:var(--ink);border-bottom:1px solid var(--line);padding-top:11px;padding-bottom:11px}
+.scroll>table tbody tr:nth-child(even):not(.det) td{background:var(--tbl-alt)}
+.scroll>table td{border-bottom-color:var(--line)}
+.scroll>table tbody tr:last-child td{border-bottom:0}
+tr.pr:hover td,.scroll>table tbody tr.pr:nth-child(even):hover td{background:color-mix(in srgb,var(--blue) 14%,var(--tbl))}
+td.pl span{color:var(--muted)}
+.rg{background:light-dark(color-mix(in srgb,var(--line) 70%,transparent),#2b3447)}
+.rg i{background:light-dark(color-mix(in srgb,var(--blue) 35%,transparent),color-mix(in srgb,var(--blue) 55%,transparent))}
+.gl-tbl td[style]{background-clip:padding-box}
