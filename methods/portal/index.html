@@ -17,10 +17,17 @@
 <meta property="og:image:alt" content="Connor McEleney: projection models for college fantasy sports">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3fcf'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1734ad">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CBB Proj.">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=b3fae854eb">
+<link rel="stylesheet" href="/style.css?v=2482e131c1">
 
 </head>
 <body>
@@ -32,9 +39,11 @@
 <footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
 <div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a><a href="/legal/">Privacy, terms and sources</a></div>
 <div>Spot an error or have a question? <a href="mailto:comceleney@gmail.com">comceleney@gmail.com</a>. This site uses no analytics and no cookies.</div>
+<div><button type="button" class="sel" id="install" hidden>Install the app</button> <span id="install-ios" hidden>On iPhone: tap Share, then Add to Home Screen.</span></div>
 <div>Connor McEleney</div>
 </div></footer>
 
+<script>{if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));let dp=null;const ib=document.getElementById('install');addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false});ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.hidden=true});const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!(navigator.standalone);if(ios)document.getElementById('install-ios').hidden=false}</script>
 <script>{const f=document.querySelector('form.bug');if(f)f.addEventListener('submit',e=>{e.preventDefault();const k=f.querySelector('#bug-kind').value,t=f.querySelector('#bug-what').value;location.href='mailto:comceleney@gmail.com?subject='+encodeURIComponent(f.dataset.where+': '+k)+'&body='+encodeURIComponent(t+'\n\nPage: '+location.href)})}</script>
 </body>
 </html>

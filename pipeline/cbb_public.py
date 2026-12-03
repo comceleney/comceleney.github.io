@@ -252,4 +252,11 @@ for row in board:
     seq.append([day, row[4], row[0]])
     hist["p"][str(row[16])] = seq[-120:]
 jdump("history.json", hist)
+# ---------- daily share graphics from today's sealed slate
+try:
+    import share
+    if key in seals:
+        share.make(os.path.join(OUT, "slates", key + ".json"), os.path.join(OUT, "share"))
+except Exception as ex:          # a graphics failure must never block the board
+    print("share graphics skipped:", ex)
 print(f"{day}: board {len(board)}, slate {len(slate)} ({key + ' sealed' if key in seals else 'none'}), graded {sum(1 for g in grades.values() if g.get('status') == 'graded')}")

@@ -17,10 +17,17 @@
 <meta property="og:image:alt" content="Connor McEleney: projection models for college fantasy sports">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d3fcf'/%3E%3Ctext x='32' y='44' font-family='Arial Narrow,Arial' font-weight='700' font-size='30' fill='white' text-anchor='middle'%3ECM%3C/text%3E%3Ccircle cx='51' cy='15' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1734ad">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CBB Proj.">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=b3fae854eb">
+<link rel="stylesheet" href="/style.css?v=2482e131c1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Daily college fantasy basketball projections", "description": "Projected fantasy points with 80% ranges for every D-I men's college basketball player-game, sealed before tipoff and graded after.", "url": "https://comceleney.github.io/basketball/", "creator": {"@type": "Person", "name": "Connor McEleney"}, "isAccessibleForFree": true, "temporalCoverage": "2026-11-01/..", "keywords": ["college basketball", "fantasy basketball", "projections"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://comceleney.github.io/data/cbb/board.json"}]}</script>
 </head>
 <body>
@@ -98,6 +105,15 @@
 <button type="button" class="more-btn" id="b-more" style="margin-top:14px">Show more</button>
 <p class="disc" id="b-src">Source: CollegeBasketballData.com box scores, pulled each morning. The source can revise a box score after the fact; grades use the data available at grading time. About one player in six has no listed position and appears only under All. Projections are estimates with stated uncertainty, built for fantasy decisions. They are not betting advice and guarantee nothing about any game. <a href="/faq/#estimates">More on this</a>.</p>
 </div></section>
+<section class="band" id="share"><div class="wrap grid2" style="align-items:start">
+<div><span class="lbl">Share</span><h2>Today's top 5, ready to post</h2>
+<p style="margin-top:14px">Made fresh each morning from the sealed slate. Download the wide version for X or LinkedIn, or the square one for Instagram, and copy the caption.</p>
+<div class="cta" id="sh-btns"></div>
+<label class="lbl" for="sh-cap" style="margin:18px 0 6px">Caption</label>
+<textarea id="sh-cap" rows="9" readonly class="cap"></textarea>
+<button type="button" class="sel" id="sh-copy" style="margin-top:8px">Copy caption</button> <span class="note" id="sh-msg" role="status"></span></div>
+<figure style="margin:0"><img id="sh-img" alt="Today's top 5 college basketball projections graphic" style="width:100%;border-radius:10px;display:block" hidden><p class="note" id="sh-none">Today's graphic appears once the morning slate is sealed.</p></figure>
+</div></section>
 <section class="band"><div class="wrap grid2"><div><span class="lbl">Track record</span><h2>Graded every morning</h2></div>
 <div id="g-box"><div class="empty">The first sealed slate went out Dec. 2, 2026. Its grade posts the next morning.</div><p class="note" style="margin-top:12px"><a href="/track-record/#cbb">Every sealed day and its fingerprint</a> · <a href="/methods/basketball/">How the model works</a></p></div></div></section>
 <section class="band why" id="feedback"><div class="wrap grid2">
@@ -114,6 +130,7 @@
 <footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
 <div style="display:flex;flex-wrap:wrap;gap:6px 22px"><a href="/methods/">Methods</a><a href="/track-record/">Track record</a><a href="/faq/">FAQ</a><a href="/#contact">Contact</a><a href="https://fantasi.substack.com/">Newsletter</a><a href="https://github.com/comceleney/fantasy-models">Code and forecasts</a><a href="/legal/">Privacy, terms and sources</a></div>
 <div>Spot an error or have a question? <a href="mailto:comceleney@gmail.com">comceleney@gmail.com</a>. This site uses no analytics and no cookies.</div>
+<div><button type="button" class="sel" id="install" hidden>Install the app</button> <span id="install-ios" hidden>On iPhone: tap Share, then Add to Home Screen.</span></div>
 <div>Connor McEleney</div>
 </div></footer>
 <script>
@@ -271,6 +288,12 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
  const wev=t=>{const tr=t.closest('tr.pr');if(!tr)return;const a=+tr.dataset.a;wopen=wopen===a?-1:a;drawW();const el=document.querySelector('#w-rows tr.pr[data-a="'+a+'"]');if(el)el.focus()};
  $('w-rows').addEventListener('click',e=>{if(e.target.closest('a,button'))return;wev(e.target)});$('w-rows').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wev(e.target)}});
  $('w-csv').addEventListener('click',()=>{const w=wk(wi);if(!w)return;csv('cbb-week-'+w.start+'.csv',[w.label+' ('+w.start+' to '+w.end+') college basketball week planner by Connor McEleney (comceleney.github.io)','Model: '+WK.model+'. Updated '+WK.updated+'. Scoring: '+WK.scoring_label,WK.note,'Source: CollegeBasketballData.com. Estimates only, not betting advice.'],['rank','player','team','pos','games','week_total','p10','p90','expected','lowest_p_play','avg_minutes','schedule'],w.rows.filter(r=>lgOK(r[1])).map(r=>[r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[12],r[8],r[9],r[11].map(g=>g[0]+' '+g[1]+' '+g[2]).join('; ')]))});
+ // ---- share graphics
+ get('/data/cbb/share/share.json').then(sh=>{if(!sh)return;const v='?v='+encodeURIComponent(sh.sealed_at);
+  $('sh-img').src='/data/cbb/share/'+sh.files.wide+v;$('sh-img').hidden=false;$('sh-none').hidden=true;
+  $('sh-btns').innerHTML=`<a class="btn" href="/data/cbb/share/${sh.files.wide+v}" download="top5-${sh.date}-wide.png">Download wide</a><a class="btn ghost" style="color:var(--ink)!important" href="/data/cbb/share/${sh.files.square+v}" download="top5-${sh.date}-square.png">Download square</a>`;
+  $('sh-cap').value=sh.caption;
+  $('sh-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(sh.caption);$('sh-msg').textContent='Copied.'}catch(e){$('sh-cap').select();$('sh-msg').textContent='Press Ctrl+C or Cmd+C to copy.'}})});
  const redraw=()=>{drawT();drawB();drawW();drawC()};window.__bbRedraw=redraw;
  drawT();drawB();drawW();drawC();
  // grades
@@ -281,6 +304,7 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
 });
 }
 </script>
+<script>{if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));let dp=null;const ib=document.getElementById('install');addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false});ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.hidden=true});const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!(navigator.standalone);if(ios)document.getElementById('install-ios').hidden=false}</script>
 <script>{const f=document.querySelector('form.bug');if(f)f.addEventListener('submit',e=>{e.preventDefault();const k=f.querySelector('#bug-kind').value,t=f.querySelector('#bug-what').value;location.href='mailto:comceleney@gmail.com?subject='+encodeURIComponent(f.dataset.where+': '+k)+'&body='+encodeURIComponent(t+'\n\nPage: '+location.href)})}</script>
 </body>
 </html>

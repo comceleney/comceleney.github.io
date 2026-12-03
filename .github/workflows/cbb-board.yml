@@ -38,7 +38,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install
-        run: pip install "numpy>=2,<3" "pandas>=2.2,<4" "scipy>=1.13,<2"
+        run: pip install "numpy>=2,<3" "pandas>=2.2,<4" "scipy>=1.13,<2" "pillow>=10,<13"
 
       - name: Pull CollegeBasketballData
         env:

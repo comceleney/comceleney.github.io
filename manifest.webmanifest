@@ -1,0 +1,19 @@
+{
+  "name": "Connor McEleney: College Fantasy Projections",
+  "short_name": "CFB & CBB Proj.",
+  "description": "Daily college basketball and weekly college football fantasy projections with 80% ranges, sealed before kickoff and graded after.",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0d1016",
+  "theme_color": "#1734ad",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Today's basketball board", "url": "/basketball/", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Week planner", "url": "/basketball/#week", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
