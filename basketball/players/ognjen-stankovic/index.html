@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-title" content="CBB Proj.">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" href="/fonts/roboto-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=b951793dd0">
+<link rel="stylesheet" href="/style.css?v=e876f7043b">
 
 </head>
 <body>
@@ -39,10 +39,11 @@
 <span class="lbl" id="pp-lbl">Manhattan · Guard</span><h1>Ognjen Stankovic</h1>
 <p class="dek" id="pp-dek">Daily fantasy projection, season value and where his points come from, updated every morning.</p>
 <p class="updated" id="pp-upd">Loading</p></div>
-<aside class="glance" aria-labelledby="pp-gl-h"><h2 id="pp-gl-h">Season snapshot</h2><dl class="gl-grid" id="pp-glance"><div><dt>Season rank</dt><dd>…</dd></div><div><dt>Value per game</dt><dd>…</dd></div><div><dt>Fantasy points per game</dt><dd>…</dd></div><div><dt>Minutes</dt><dd>…</dd></div></dl><div class="pct" id="pp-pct"></div><p class="gl-grade" id="pp-league"></p></aside></div></section>
-<section class="band bb-today" id="next"><div class="wrap grid2 pp-up">
+<aside class="glance" aria-labelledby="pp-gl-h"><h2 id="pp-gl-h">Season snapshot</h2><dl class="gl-grid" id="pp-glance"><div><dt>Season rank</dt><dd>…</dd></div><div><dt>Value per game</dt><dd>…</dd></div><div><dt>Fantasy points per game</dt><dd>…</dd></div><div><dt>Minutes</dt><dd>…</dd></div></dl><p class="gl-grade" id="pp-league"></p></aside></div></section>
+<section class="band bb-today" id="next"><div class="wrap pp-up">
 <div><span class="lbl">Up next</span><h2>Next games</h2><p class="sub">Each game is projected on its own, with an 80% range. Today's line is sealed before the first tip and graded the next morning.</p><div id="pp-next" class="pp-next"></div></div>
 <div><span class="lbl">Recent form</span><h2>Last 5 games</h2><p class="sub">His last five games against his season, in site scoring.</p><div id="pp-form" class="pp-form"><p class="note">Loading</p></div></div>
+<div><span class="lbl">Against the board</span><h2>Percentiles</h2><p class="sub">His per-game averages ranked against the top 300. Red is good, blue is bad.</p><div class="pct" id="pp-pct"><p class="note">Loading</p></div></div>
 </div></section>
 <section class="band tight" id="mix"><div class="wrap grid2">
 <div><span class="lbl">Where his points come from</span><h2>Fantasy points by category</h2><p class="sub" id="pp-mix-sub">Per game, in site scoring, against the average of the top 100.</p><div id="pp-mix"></div></div>
@@ -98,7 +99,7 @@ Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/his
   const S=[['Fantasy pts',x=>x[12]],['Minutes',x=>x[5]],['Points',x=>x[6]],['Rebounds',x=>x[7]],['Assists',x=>x[8]],['Steals',x=>x[9]],['Blocks',x=>x[10]],['3-pointers',x=>x[21]],['FG%',x=>x[23]>0?x[22]/x[23]:null],['FT%',x=>x[25]>0?x[24]/x[25]:null],['Turnovers',x=>x[11],true]];
   let grp='all';
   const drawPct=()=>{const pool=R.filter(x=>grp==='all'||x[3]===r[3]);
-   $('pp-pct').innerHTML=`<div class="pct-h"><b>Percentiles</b><span class="seg pct-seg" role="group" aria-label="Compare against"><button type="button" data-g="all" aria-pressed="${grp==='all'}">Top 300</button><button type="button" data-g="pos" aria-pressed="${grp==='pos'}">${esc({G:'Guards',F:'Forwards',C:'Centers'}[r[3]]||'Position')}</button></span></div>`+S.map(([l,f,inv])=>{const v=f(r);if(v==null)return '';const vals=pool.map(f).filter(x=>x!=null);const below=vals.filter(x=>x<v).length,eq=vals.filter(x=>x===v).length;let p=Math.round((below+eq/2)/vals.length*100);if(inv)p=100-p;p=Math.max(1,Math.min(99,p));const a=Math.abs(p-50)/50;const col=p>=50?`color-mix(in srgb,var(--good) ${Math.round(35+a*65)}%,var(--pct-mid))`:`color-mix(in srgb,var(--bad) ${Math.round(35+a*65)}%,var(--pct-mid))`;const shown=l.endsWith('%')?(v*100).toFixed(1)+'%':f1(v);return `<div class="pct-r" title="${l}: ${shown} per game, better than ${p}% of ${grp==='all'?'the top 300':'top-300 '+({G:'guards',F:'forwards',C:'centers'}[r[3]]||'players')}"><span>${l}</span><span class="pct-bar"><i style="width:${p}%;background:${col}"></i></span><b style="background:${col}">${p}</b></div>`}).join('')+`<p class="pct-note">${off?'His season averages ranked against the 300 players on the board.':'Per-game averages ranked against the 300 players on the board.'} Turnovers are flipped, so fewer is higher.</p>`;
+   $('pp-pct').innerHTML=`<div class="pct-h"><span class="seg pct-seg" role="group" aria-label="Compare against"><button type="button" data-g="all" aria-pressed="${grp==='all'}">Top 300</button><button type="button" data-g="pos" aria-pressed="${grp==='pos'}">${esc({G:'Guards',F:'Forwards',C:'Centers'}[r[3]]||'Position')}</button></span></div>`+S.map(([l,f,inv])=>{const v=f(r);if(v==null)return '';const vals=pool.map(f).filter(x=>x!=null);const below=vals.filter(x=>x<v).length,eq=vals.filter(x=>x===v).length;let p=Math.round((below+eq/2)/vals.length*100);if(inv)p=100-p;p=Math.max(1,Math.min(99,p));const a=Math.abs(p-50)/50;const col=p>=50?`color-mix(in srgb,var(--good) ${Math.round(35+a*65)}%,var(--pct-mid))`:`color-mix(in srgb,var(--bad) ${Math.round(35+a*65)}%,var(--pct-mid))`;const shown=l.endsWith('%')?(v*100).toFixed(1)+'%':f1(v);return `<div class="pct-r" title="${l}: ${shown} per game, better than ${p}% of ${grp==='all'?'the top 300':'top-300 '+({G:'guards',F:'forwards',C:'centers'}[r[3]]||'players')}"><span>${l}</span><span class="pct-bar"><i style="width:${p}%;background:${col}"></i></span><b style="background:${col}">${p}</b></div>`}).join('')+`<p class="pct-note">Turnovers are flipped, so fewer is higher. Hover a row for his average.</p>`;
    $('pp-pct').querySelectorAll('.pct-seg button').forEach(b=>b.addEventListener('click',()=>{grp=b.dataset.g;drawPct()}))};
   drawPct();
  }
