@@ -549,3 +549,6 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  a{color:#000!important;text-decoration:underline}
  a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px}
 }
+/* player detail panel */
+.det .why{max-width:none;padding-bottom:var(--space-3);margin-bottom:var(--space-3);border-bottom:1px solid var(--line)}
+@media(min-width:701px){.det-grid .wide{grid-column:span 2}}
