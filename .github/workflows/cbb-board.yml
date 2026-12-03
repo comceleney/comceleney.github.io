@@ -3,8 +3,13 @@ name: College basketball board
 # Every morning: pull fresh box scores, run the cbb-fantasy model, seal today's slate,
 # grade earlier slates, and commit the results so GitHub Pages republishes the site.
 on:
+  # GitHub runs scheduled jobs on a best-effort basis and sometimes skips one, so there are three tries.
+  # The pipeline is safe to rerun: a day's slate is sealed once and never overwritten, and games that
+  # have already tipped are left out of the seal.
   schedule:
-    - cron: "17 13 * * *"   # 13:17 UTC = 7:17 a.m. Central (standard time), before the earliest tips
+    - cron: "17 13 * * *"   # 7:17 a.m. Central (standard time)
+    - cron: "43 14 * * *"   # 8:43 a.m. Central, backup
+    - cron: "11 16 * * *"   # 10:11 a.m. Central, backup
   workflow_dispatch:
 
 permissions:
@@ -53,6 +58,7 @@ jobs:
           git add data/cbb
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "CBB board $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
           git push
 
       - name: Ask GitHub Pages to rebuild
