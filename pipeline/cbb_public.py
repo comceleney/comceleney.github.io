@@ -254,7 +254,7 @@ for row in board:
 jdump("history.json", hist)
 # ---------- game logs for board players (player pages), in current scoring, with any sealed projection for that game
 try:
-    ids = {int(r[16]) for r in board}
+    ids = {int(r[16]) for r in board} | {int(p["aid"]) for p in slate} | {int(r[10]) for w in weeks for r in w["rows"]} | {int(a) for a in jload("players/index.json", {})}
     gl = L[L.aid.isin(ids) & (L["min"] > 0)].copy()
     gs = G.drop_duplicates("id").set_index("id")
     sealed = {}
@@ -283,8 +283,13 @@ try:
         logs.setdefault(str(int(r.aid)), []).append([pd.Timestamp(r.date).strftime("%Y-%m-%d"), opp, res, r1(r.min),
             int(r.pts), int(r.reb), int(r.ast), int(r.stl), int(r.blk), int(r.to), int(r.fgm), int(r.fga),
             int(r.fg3m), int(r.ftm), int(r.fta), r1(r.fp3), pj[0], pj[1], pj[2]])
-    jdump("gamelogs.json", dict(updated=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), scoring_label=C.SC_LABEL,
-          cols="date opp result min pts reb ast stl blk to fgm fga fg3m ftm fta fp proj p10 p90".split(), p=logs))
+    os.makedirs(os.path.join(OUT, "players"), exist_ok=True)
+    cols = "date opp result min pts reb ast stl blk to fgm fga fg3m ftm fta fp proj p10 p90".split()
+    for a, lg in logs.items():
+        jdump(f"players/{a}.json", dict(updated=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), scoring_label=C.SC_LABEL, cols=cols, log=lg))
+    old = os.path.join(OUT, "gamelogs.json")
+    if os.path.exists(old):
+        os.remove(old)
 except Exception as ex:          # game logs must never block the board
     print("game logs skipped:", ex)
 # ---------- daily share graphics from today's sealed slate

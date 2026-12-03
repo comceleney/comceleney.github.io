@@ -51,11 +51,14 @@ jobs:
       - name: Build board, seal today, grade past slates
         run: python -I pipeline/cbb_public.py model/cbb-fantasy "$RUNNER_TEMP/pull/cbb_data" data/cbb
 
+      - name: Player pages
+        run: python -I pipeline/player_pages.py "$GITHUB_WORKSPACE"
+
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/cbb
+          git add data/cbb basketball/players sitemap-players.xml
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "CBB board $(date -u +%Y-%m-%d)"
           git pull --rebase origin main

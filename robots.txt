@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://comceleney.github.io/sitemap.xml
+Sitemap: https://comceleney.github.io/sitemap-players.xml

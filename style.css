@@ -605,3 +605,11 @@ tr.det-t .det-today{border-top:1px solid var(--line);padding-top:var(--space-4)}
 .gl-tbl td small{display:block;font-size:12px;color:var(--muted)}
 .gl-tbl td small.miss{color:var(--acc-ink)}
 .gl-tbl td:first-child{white-space:nowrap}
+/* player links and the player list */
+.pl-a{color:inherit;text-decoration:none}
+.pl-a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.pl-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 var(--space-5);border-top:1px solid var(--line)}
+.pl-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px}
+.pl-list b{font-weight:600}.pl-list span{grid-column:1;font-size:14px;color:var(--muted)}
+.pl-list em{grid-row:1/3;grid-column:2;align-self:center;font:600 16px "Barlow Condensed",sans-serif;font-style:normal;color:var(--muted)}
+.pl-list a:hover b{color:var(--blue)}
