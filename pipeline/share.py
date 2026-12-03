@@ -1,5 +1,7 @@
 """Draws the daily share graphics (today's top 5) from the sealed slate. Inter font, SIL OFL 1.1."""
 import datetime as dt, json, os
+from zoneinfo import ZoneInfo
+CT = ZoneInfo("America/Chicago")
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -8,12 +10,12 @@ BLUE, DEEP, INK, WHITE, PALE, ACC, BAR = "#1d3fcf", "#1734ad", "#0f1420", "#ffff
 
 
 def _ct(iso):
-    t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")) - dt.timedelta(hours=6)
+    t = dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(CT)
     return t.strftime("%-I:%M %p").replace("AM", "a.m.").replace("PM", "p.m.")
 
 
 def _tip(iso):
-    t = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00")) - dt.timedelta(hours=6)
+    t = dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00")).astimezone(CT)
     return t.strftime("%-I:%M").lstrip("0") + (" p.m." if t.hour >= 12 else " a.m.")
 
 
