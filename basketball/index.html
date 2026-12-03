@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=27aa59c75c">
+<link rel="stylesheet" href="/style.css?v=17868135bf">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Daily college fantasy basketball projections", "description": "Projected fantasy points with 80% ranges for every D-I men's college basketball player-game, sealed before tipoff and graded after.", "url": "https://comceleney.github.io/basketball/", "creator": {"@type": "Person", "name": "Connor McEleney"}, "isAccessibleForFree": true, "temporalCoverage": "2026-11-01/..", "keywords": ["college basketball", "fantasy basketball", "projections"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://comceleney.github.io/data/cbb/board.json"}]}</script>
 </head>
 <body>
@@ -35,9 +35,10 @@
 <header class="top"><nav class="nav" aria-label="Main"><a class="me" href="/">Connor McEleney</a><a href="/football/">Football</a><a href="/basketball/" aria-current="page">Basketball</a><a href="/portal/">Portal</a><a href="/hockey/">Hockey</a><a href="/track-record/">Track record</a><a href="/methods/">Methods</a><a href="/faq/">FAQ</a></nav></header>
 <main id="main" tabindex="-1">
 
-<section class="hero band page"><div class="wrap"><span class="lbl">College basketball</span><h1>Every D-I game, projected each morning</h1><p class="dek">Fantasy points for every D-I player with a game today, with an 80% range, plus a season board ranked by per-game value. Projections are sealed before the first tip and graded the next morning.</p><p class="updated" id="bb-upd" role="status">Loading</p></div></section>
+<section class="hero band page"><div class="wrap hero-grid bb-hero"><div><span class="lbl">College basketball</span><h1>Every D-I game, projected each morning</h1><p class="dek">Fantasy points for every D-I player with a game today, with an 80% range, plus a season board ranked by per-game value. Projections are sealed before the first tip and graded the next morning.</p><p class="updated" id="bb-upd" role="status">Loading</p></div>
+<aside class="glance" aria-labelledby="gl-h"><h2 id="gl-h">At a glance</h2><dl class="gl-grid" id="bb-glance"><div><dt>Games today</dt><dd>…</dd></div><div><dt>Players projected</dt><dd>…</dd></div><div><dt>First tip</dt><dd>…</dd></div><div><dt>Season No. 1</dt><dd>…</dd></div></dl><p class="gl-grade" id="gl-grade"></p><div class="gl-links"><a href="#today">Today's slate</a><a href="#week">This week</a><a href="#board">Season board</a></div></aside></div></section>
 <div id="bb-warn"></div>
-<section class="band tight" style="padding-top:28px" id="scoring"><div class="wrap">
+<section class="band tight bb-controls" id="scoring"><div class="wrap">
 <details class="panel" id="sc-box"><summary style="cursor:pointer;font:600 22px 'Barlow Condensed',sans-serif">Your league's scoring: <span id="sc-sum"></span></summary>
 <p class="note" style="margin-top:10px">Change the points per stat to match your league. Every projection, range, rank and export below rescores instantly, and your settings are saved on this device. Ranges for today's games are scaled to the new totals. Season FP/G and the daily grades stay in site scoring.</p>
 <form id="sc-form" class="sc-grid">
@@ -70,7 +71,7 @@
 <div class="find" style="margin-top:14px"><span class="lbl" style="margin:0">Show</span><div class="tabs" role="group" aria-label="Which players" id="lg-mode" style="margin:0"></div></div>
 <div id="cmp" hidden></div>
 </div></section>
-<section class="band" id="today"><div class="wrap">
+<section class="band bb-today" id="today"><div class="wrap">
 <div class="sec-head"><div><span class="lbl">Today</span><h2 id="t-h">Today's top projections</h2></div>
 <p>Players expected to play at least 15 minutes, chosen before tipoff. Tap a player for minutes, availability, his stat line and his season baseline.</p></div>
 <div class="feat" id="t-feat"></div>
@@ -168,6 +169,11 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
  const newStats=!!(slate&&slate.stat_order&&slate.stat_order.join()===K.join());
  $('bb-upd').innerHTML=B?'Board refreshed '+esc(ct(B.updated,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' CT, with games through '+esc(B.data_through?dayLbl(B.data_through):'yesterday')+'. '+(slate?'Today\'s slate sealed '+esc(tip(S[skey].sealed_at))+' CT, fingerprint <code>'+esc(S[skey].sha256.slice(0,16))+'…</code>. ':'No games left to seal today. ')+'Model '+esc(B.model||'v2')+'. Source: CollegeBasketballData.com.':'The board could not be loaded.';
  const P=slate?slate.players:[],R=B?B.rows:[];
+ {const gs=new Set(P.map(r=>r.gameId)).size,ft=P.length?P.map(r=>r.tip).sort()[0]:null,lead=B&&B.rows&&B.rows[0];
+  const cell=(t,v,s)=>`<div><dt>${t}</dt><dd>${v}${s?`<small>${s}</small>`:''}</dd></div>`;
+  $('bb-glance').innerHTML=cell('Games today',P.length?gs:'0',P.length?'D-I games on the slate':'No games left today')+cell('Players projected',P.length.toLocaleString(),'15+ expected minutes')+cell('First tip',ft?esc(tip(ft)):'None',ft?'Central time':'')+cell('Season No. 1',lead?esc(lead[1]):'n/a',lead?esc(lead[2])+', '+f1(lead[4])+' per game':'');
+  const gl=Object.entries(G).filter(([,g])=>g.status==='graded').sort().pop();
+  $('gl-grade').innerHTML=gl?`<b>Last graded, ${esc(dayLbl(gl[0].slice(0,10)))}:</b> off by ${gl[1].mae.toFixed(2)} points per player, against ${gl[1].base_mae.toFixed(2)} for season averages. ${Math.round(gl[1].cover*100)}% landed inside the 80% range.${gl[1].scoring&&B&&gl[1].scoring===B.scoring_label?'':' Graded in that day\'s scoring.'}`:'The first grade posts the morning after the first sealed slate.'}
  // scoring form
  K.forEach(k=>{$('w-'+k).value=W[k]});
  const sumTxt=()=>{$('sc-sum').textContent=(custom()?'custom: ':'site default: ')+K.map(k=>LBL[k]+' '+W[k]).join(', ')};
