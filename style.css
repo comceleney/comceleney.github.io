@@ -655,3 +655,12 @@ tr.det-t .det-today{border-top:1px solid var(--line);padding-top:var(--space-4)}
 .pf-dot small{font-size:11px;line-height:1.2;text-align:center;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .pf-tbl td,.pf-tbl th{padding-block:6px}
 .pf-d.up{color:var(--good);font-weight:700}.pf-d.dn{color:var(--bad);font-weight:700}
+/* player page: recruiting */
+.rec-h{margin:var(--space-6) 0 var(--space-3);font-size:26px}
+.rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-3)}
+.rec-card{display:grid;gap:4px;padding:var(--space-4);border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.rec-sub{font:700 19px "Barlow Condensed",sans-serif}
+.rec-card dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:6px 0 0}
+.rec-card dt{font:600 15px "Barlow Condensed",sans-serif;color:var(--muted)}
+.rec-card dd{margin:0;font-size:15px}
+.stars{color:var(--acc-ink);letter-spacing:1px;font-size:16px}.stars span{color:var(--line)}

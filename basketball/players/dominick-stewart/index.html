@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=7f179e2e57">
+<link rel="stylesheet" href="/style.css?v=024637f69c">
 
 </head>
 <body>
@@ -59,7 +59,7 @@
 <span class="gl-key" aria-hidden="true"><span>Worse</span><i></i><span>Better</span></span></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Game log (scrolls sideways)"><table class="gl-tbl"><thead><tr id="gl-head"></tr></thead><tbody id="pp-log"><tr><td colspan="15" class="note">Loading</td></tr></tbody></table></div>
 <p class="note" id="gl-sum" style="margin-top:10px"></p></div></section>
-<section class="band tight" id="bio"><div class="wrap"><div class="sec-head"><div><span class="lbl">Profile</span><h2>Bio</h2></div><p>From the team roster, updated every morning.</p></div><dl class="bio-grid" id="pp-bio"><div><dt>Roster details</dt><dd>Loading</dd></div></dl></div></section>
+<section class="band tight" id="bio"><div class="wrap"><div class="sec-head"><div><span class="lbl">Profile</span><h2>Bio</h2></div><p>From the team roster, updated every morning.</p></div><dl class="bio-grid" id="pp-bio"><div><dt>Roster details</dt><dd>Loading</dd></div></dl><div id="pp-rec"></div></div></section>
 <section class="band tight"><div class="wrap"><p class="disc">Projections are educational and unpaid. <a href="/methods/basketball/">How the model works</a> · <a href="/track-record/">Every sealed forecast and its grade</a> · <a href="/basketball/">Back to today's board</a></p></div></section>
 </main>
 <footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
@@ -157,6 +157,15 @@ Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/his
   const dob=RO.dob?new Date(RO.dob.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}):null;
   const cell=(t,v)=>v!=null&&v!==''?`<div><dt>${t}</dt><dd>${v}</dd></div>`:'';
   $('pp-bio').innerHTML=cell('Full name',esc(RO.name))+cell('Jersey',RO.jersey!=null?'#'+esc(RO.jersey):null)+cell('Position',RO.pos?esc(posW[RO.pos]||RO.pos):null)+cell('Height',htF(RO.ht))+cell('Weight',RO.wt?Math.round(RO.wt)+' lb':null)+cell('Hometown',home?esc(home):null)+cell('Date of birth',dob?dob+(age(RO.dob.slice(0,10))!=null?` (age ${age(RO.dob.slice(0,10))})`:''):null)+cell('First season at '+esc(RO.team||'his school'),RO.start?`${RO.start-1}-${String(RO.start).slice(2)}`:null)+cell('Last season on the roster',RO.end?`${RO.end-1}-${String(RO.end).slice(2)}`:null);
+ // recruiting: high school and transfer portal
+  const star=n=>n?`<span class="stars" aria-label="${n} stars">${'★'.repeat(n)}<span>${'★'.repeat(Math.max(0,5-n))}</span></span>`:'<span class="note">Unrated</span>';
+  const rc=(t,sub,rows)=>`<div class="rec-card"><span class="lbl" style="margin:0">${t}</span><b class="rec-sub">${sub}</b><dl>${rows.filter(x=>x[1]!=null&&x[1]!=='').map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div>`;
+  const H2=RO.hs,PT=RO.portal||[];const cards=[];
+  if(H2)cards.push(rc('High school recruit',`Class of ${esc(H2.year)}${H2.school?' · '+esc(H2.school):''}`,[['Stars',star(H2.stars)],['Rating',H2.rating!=null?(+H2.rating).toFixed(4):null],['National rank',H2.rank?'No. '+H2.rank:null],['Committed to',H2.committed?esc(H2.committed):null]]));
+  PT.forEach(t=>cards.push(rc('Transfer portal',`${esc(t.year)}: ${esc(t.frm||'?')} → ${esc(t.to||'?')}`,[['Stars',star(t.stars)],['Rating',t.rating!=null?(+t.rating).toFixed(4):null],['Portal rank',t.rank?`No. ${t.rank} of ${t.of} rated transfers`:null],['Eligibility',t.elig?esc(t.elig):null],['Years left',t.left!=null?esc(t.left):null]])));
+  $('pp-rec').innerHTML=cards.length?`<h3 class="rec-h">Recruiting</h3><div class="rec-grid">${cards.join('')}</div>`:'<h3 class="rec-h">Recruiting</h3><p class="note">No high school or transfer portal rating on record for him.</p>';
+  const hl=H2&&H2.stars?`${H2.stars}★ recruit${H2.rank?' (No. '+H2.rank+')':''}`:null;const tl=PT.length&&PT[0].stars?`${PT[0].stars}★ transfer`:null;
+  const line=document.querySelector('.pp-bio-line');if(line&&(hl||tl))line.insertAdjacentHTML('beforeend',' · '+[hl,tl].filter(Boolean).join(' · '));
  }else $('pp-bio').innerHTML=`<div><dt>Roster details</dt><dd class="note">Not listed on his team’s roster in the data yet.</dd></div>`;
  const hp=H&&H.p&&H.p[String(AID)]||[];
  $('pp-trend').textContent=hp.length>1?`Season rank over the last ${hp.length} updates: ${hp.map(x=>'No. '+x[2]).join(', ')}.`:`His rank history starts ${hp.length?day(hp[0][0]):'with the next update'} and builds every morning.`;
