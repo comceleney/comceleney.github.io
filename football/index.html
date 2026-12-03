@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=aab2fffbda">
+<link rel="stylesheet" href="/style.css?v=acbdc6714c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Weekly college fantasy football projections, 2026 season", "description": "Sealed weekly non-PPR projections with 80% ranges for college football players, with SHA-256 fingerprints and grades.", "url": "https://comceleney.github.io/football/", "creator": {"@type": "Person", "name": "Connor McEleney"}, "isAccessibleForFree": true, "temporalCoverage": "2026-11/2026-11", "keywords": ["college football", "fantasy football", "projections"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://comceleney.github.io/data/cfb/archive.json"}]}</script>
 </head>
 <body>
@@ -77,6 +77,7 @@ let A,cur='week13b',pos='QB',q='',k=3,open=-1,lim=15;
 const store={get(){try{return JSON.parse(localStorage.getItem('fb-view')||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem('fb-view',JSON.stringify(v))}catch(e){}}};
 const P=['QB','RB','WR','TE'];
 const fromHash=()=>{const h=location.hash.slice(1).toLowerCase(),m=h.match(/^(week\d+[a-z]?)(?:-(qb|rb|wr|te))?$/);if(m&&A.rows[m[1]]){cur=m[1];if(m[2])pos=m[2].toUpperCase()}};
+let TC={};const tcode=t=>{const c=TC[t];return c?`<span class="tc" style="background:${c[1]};color:${c[2]}" title="${esc(t)}">${esc(c[0])}</span>`:esc(t)+" "};
 const draw=()=>{
  const v=A.variants.find(x=>x.id===cur);
  $('fb-week').innerHTML=A.variants.slice().reverse().map(x=>`<option value="${x.id}"${x.id===cur?' selected':''}>Week ${x.week}${x.variant?' ('+x.variant+')':''}: ${esc(x.status)}</option>`).join('');
@@ -85,13 +86,13 @@ const draw=()=>{
  $('fb-note').innerHTML=(v.grade?'<b>'+esc(v.grade)+'</b><br>':'')+(v.note?'Note: '+esc(v.note):'');
  $('fb-tabs').innerHTML=P.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p===pos}">${p}</button>`).join('');
  const R=A.rows[cur][pos].map((r,i)=>({r,i})).filter(o=>!q||(o.r[0]+' '+o.r[1]+' '+o.r[2]).toLowerCase().includes(q)).sort((a,b)=>(b.r[k]??-1e9)-(a.r[k]??-1e9));
- $('fb-feat').innerHTML=A.rows[cur][pos].slice(0,3).map(r=>`<div class="fc"><div class="n">${f1(r[3])}</div><b>${esc(r[0])}</b><span>${esc(r[1])} ${esc(r[2])}${r[4]!=null?', range '+f1(r[4])+' to '+f1(r[5]):''}</span></div>`).join('');
+ $('fb-feat').innerHTML=A.rows[cur][pos].slice(0,3).map(r=>`<div class="fc"><div class="n">${f1(r[3])}</div><b>${esc(r[0])}</b><span>${tcode(r[1])}${esc(r[2])}${r[4]!=null?', range '+f1(r[4])+' to '+f1(r[5]):''}</span></div>`).join('');
  const mx=Math.max(1,...A.rows[cur][pos].map(r=>r[5]??r[3]));
  document.querySelectorAll('#fb-rows').forEach(()=>{});
  document.querySelectorAll('th[aria-sort]').forEach(t=>t.removeAttribute('aria-sort'));
  const th=document.querySelector(`th button[data-k="${k}"]`);if(th)th.parentElement.setAttribute('aria-sort','descending');
  $('fb-rows').innerHTML=R.length?R.slice(0,lim).map((o,j)=>{const r=o.r;const rg=r[4]!=null?`<div class="rg" aria-label="${f1(r[4])} to ${f1(r[5])}"><i style="left:${r[4]/mx*100}%;width:${(r[5]-r[4])/mx*100}%"></i><b style="left:${r[3]/mx*100}%"></b></div>`:'<span class="note">No range (v1)</span>';
-  const row=`<tr class="pr" data-i="${o.i}" tabindex="0" aria-expanded="${open===o.i}"><td class="rk">${o.i+1}</td><td class="pl"><b>${esc(r[0])}</b><span>${esc(r[1])} ${esc(r[2])}</span></td><td class="n"><b>${f1(r[3])}</b></td><td>${rg}</td><td class="n hide">${f1(r[5])}</td><td class="n hide">${f1(r[8])}</td></tr>`;
+  const row=`<tr class="pr" data-i="${o.i}" tabindex="0" aria-expanded="${open===o.i}"><td class="rk">${o.i+1}</td><td class="pl"><b>${esc(r[0])}</b><span>${tcode(r[1])}${esc(r[2])}</span></td><td class="n"><b>${f1(r[3])}</b></td><td>${rg}</td><td class="n hide">${f1(r[5])}</td><td class="n hide">${f1(r[8])}</td></tr>`;
   const det=open===o.i?`<tr class="det"><td colspan="6"><div class="det-grid"><div><b>${r[6]!=null?f1(r[6]):'n/a'}</b>Base: opportunity × efficiency</div><div><b>${r[7]!=null?'×'+Number(r[7]).toFixed(2):'n/a'}</b>Matchup and market factor</div><div><b>${r[9]??'n/a'}</b>Opponent defense rank vs. ${pos}</div><div><b>${f1(r[8])}</b>Value over replacement</div></div><p class="note" style="margin:8px 0 0">${r[7]!=null?(r[7]>=1.05?'A favorable matchup lifts him above his base.':r[7]<=0.95?'A tough matchup pulls him below his base.':'His matchup is close to neutral, so his base drives the projection.'):'The v1 model did not publish the base and matchup split.'}</p></td></tr>`:'';
   return row+det}).join(''):'<tr><td colspan="6" class="empty">No match.</td></tr>';
  $('fb-more').hidden=R.length<=lim;
@@ -109,7 +110,7 @@ $('fb-csv').addEventListener('click',()=>{const v=A.variants.find(x=>x.id===cur)
  const rows=[['rank','player','team','matchup','proj','floor_p10','ceiling_p90','base','matchup_factor','vor','opp_def_rank'],...A.rows[cur][pos].map((r,i)=>[i+1,r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9]])];
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([meta.map(m=>'# '+m).join('\n')+'\n'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='cfb-'+cur+'-'+pos.toLowerCase()+'.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}});
 document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;k=+b.dataset.k;draw()});
-fetch('/data/cfb/archive.json').then(r=>r.json()).then(d=>{A=d;const s=store.get();if(s.cur&&A.rows[s.cur])cur=s.cur;if(s.pos)pos=s.pos;if(s.k)k=s.k;fromHash();draw()}).catch(()=>{$('fb-rows').innerHTML='<tr><td colspan="7" class="empty">The archive could not be loaded.</td></tr>'});
+Promise.all([fetch('/data/cfb/archive.json').then(r=>r.json()),fetch('/data/cfb/teams.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,tm])=>{A=d;TC=(tm&&tm.teams)||{};const s=store.get();if(s.cur&&A.rows[s.cur])cur=s.cur;if(s.pos)pos=s.pos;if(s.k)k=s.k;fromHash();draw()}).catch(()=>{$('fb-rows').innerHTML='<tr><td colspan="7" class="empty">The archive could not be loaded.</td></tr>'});
 addEventListener('hashchange',()=>{fromHash();draw()});
 }
 </script>
