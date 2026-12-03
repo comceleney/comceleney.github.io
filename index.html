@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=04685d25c7">
+<link rel="stylesheet" href="/style.css?v=29eb4588c5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Connor McEleney", "url": "https://comceleney.github.io/", "description": "Projection models for college fantasy sports, locked before kickoff and graded after.", "email": "mailto:comceleney@gmail.com", "knowsAbout": ["Sports analytics", "Fantasy sports projections"], "sameAs": ["https://www.linkedin.com/in/connor-mceleney/", "https://github.com/comceleney", "https://fantasi.substack.com/"]}</script>
 </head>
 <body>
@@ -139,7 +139,7 @@
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const ct=t=>{try{return new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})+' CT'}catch(e){return ''}};
-Promise.all([fetch('/data/cbb/board.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('/data/cbb/seals.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([B,S])=>{document.getElementById("live-status").textContent="Projections loaded.";
+Promise.all([fetch('/data/cbb/board.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('/data/cbb/seals.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([B,S])=>{const LS=document.getElementById('live-status');if(LS)LS.textContent=B?'Projections loaded.':'Projections could not be loaded.';
  const m=document.getElementById('sb-cbb-meta');
  if(!B){m.textContent='The board could not be loaded right now.';return}
  const sk=B.slate_key||(S[B.as_of+'b']?B.as_of+'b':B.as_of),s=S[sk];

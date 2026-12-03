@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=04685d25c7">
+<link rel="stylesheet" href="/style.css?v=29eb4588c5">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Weekly college fantasy football projections, 2026 season", "description": "Sealed weekly non-PPR projections with 80% ranges for college football players, with SHA-256 fingerprints and grades.", "url": "https://comceleney.github.io/football/", "creator": {"@type": "Person", "name": "Connor McEleney"}, "isAccessibleForFree": true, "temporalCoverage": "2026-11/2026-11", "keywords": ["college football", "fantasy football", "projections"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://comceleney.github.io/data/cfb/archive.json"}]}</script>
 </head>
 <body>
@@ -43,7 +43,7 @@
 <div class="feat" id="fb-feat"></div>
 <div class="tabs" role="group" aria-label="Position" id="fb-tabs"></div>
 <div class="find"><input id="fb-q" type="search" placeholder="Find a player or team" aria-label="Search players"><button type="button" class="sel" id="fb-csv">Download CSV</button><span class="note">Tap a player for why he's projected where he is.</span></div>
-<div class="scroll" tabindex="0" aria-label="Football projections (scrollable table)"><table>
+<div class="scroll" tabindex="0" role="region" aria-label="Football projections (scrolls sideways)"><table>
 <thead><tr><th>#</th><th>Player</th><th class="n" aria-sort="descending"><button type="button" data-k="3">Proj.</button></th><th>80% range</th><th class="n hide"><button type="button" data-k="5">Ceiling</button></th><th class="n hide"><button type="button" data-k="8">VOR</button></th></tr></thead>
 <tbody id="fb-rows"></tbody></table></div>
 <button type="button" class="more-btn" id="fb-more" style="margin-top:14px">Show more</button>
@@ -111,7 +111,7 @@ $('fb-csv').addEventListener('click',()=>{const v=A.variants.find(x=>x.id===cur)
  const rows=[['rank','player','team','matchup','proj','floor_p10','ceiling_p90','base','matchup_factor','vor','opp_def_rank'],...A.rows[cur][pos].map((r,i)=>[i+1,r[0],r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9]])];
  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([meta.map(m=>'# '+m).join('\n')+'\n'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));a.download='cfb-'+cur+'-'+pos.toLowerCase()+'.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}});
 document.querySelector('thead').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;k=+b.dataset.k;draw()});
-Promise.all([fetch('/data/cfb/archive.json').then(r=>r.json()),fetch('/data/cfb/teams.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,tm])=>{A=d;TC=(tm&&tm.teams)||{};const s=store.get();if(s.cur&&A.rows[s.cur])cur=s.cur;if(s.pos)pos=s.pos;if(s.k)k=s.k;fromHash();draw();document.getElementById("live-status").textContent="Projections loaded.";}).catch(()=>{document.getElementById("live-status").textContent="Projections could not be loaded.";$('fb-rows').innerHTML='<tr><td colspan="7" class="empty">The archive could not be loaded.</td></tr>'});
+Promise.all([fetch('/data/cfb/archive.json').then(r=>r.json()),fetch('/data/cfb/teams.json').then(r=>r.ok?r.json():null).catch(()=>null)]).then(([d,tm])=>{A=d;TC=(tm&&tm.teams)||{};const s=store.get();if(s.cur&&A.rows[s.cur])cur=s.cur;if(s.pos)pos=s.pos;if(s.k)k=s.k;fromHash();draw();const LS=document.getElementById('live-status');if(LS)LS.textContent='Projections loaded.'}).catch(()=>{const LS=document.getElementById('live-status');if(LS)LS.textContent='The archive could not be loaded.';$('fb-rows').innerHTML='<tr><td colspan="7" class="empty">The archive could not be loaded.</td></tr>'});
 addEventListener('hashchange',()=>{fromHash();draw()});
 }
 </script>
