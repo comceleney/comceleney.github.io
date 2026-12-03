@@ -25,7 +25,8 @@ def _fit(d, text, font_w, size, maxw):
     return F(font_w, size)
 
 
-def draw(slate, out_dir, W, H, name):
+def draw(slate, out_dir, W, H, name, teams=None):
+    teams = teams or {}
     rows = sorted(slate["players"], key=lambda r: -r["proj"])[:5]
     day = dt.date.fromisoformat(slate["date"])
     im = Image.new("RGB", (W, H), BLUE)
@@ -54,7 +55,16 @@ def draw(slate, out_dir, W, H, name):
         name_w = numx - nx - d.textlength("00.0", font=nfont) - int(W * 0.04)
         d.text((nx, cy - rh * 0.14), r["name"], font=_fit(d, r["name"], "Bold", int(rh * 0.3), name_w), fill=WHITE, anchor="lm")
         sub = f"{r['team']} {r['opp']}, {_tip(r['tip'])}"
-        d.text((nx, cy + rh * 0.2), sub, font=_fit(d, sub, "Regular", int(rh * 0.2), name_w), fill=PALE, anchor="lm")
+        sx = nx
+        c = teams.get(r["team"])
+        if c:
+            cf = F("Bold", int(rh * 0.15))
+            cw = max(d.textlength(c[0], font=cf) + rh * 0.12, rh * 0.42)
+            ch = rh * 0.24
+            d.rounded_rectangle([sx, cy + rh * 0.2 - ch / 2, sx + cw, cy + rh * 0.2 + ch / 2], radius=int(ch * 0.2), fill=c[1])
+            d.text((sx + cw / 2, cy + rh * 0.2), c[0], font=cf, fill=c[2], anchor="mm")
+            sx += cw + rh * 0.1
+        d.text((sx, cy + rh * 0.2), sub, font=_fit(d, sub, "Regular", int(rh * 0.2), name_w - (sx - nx)), fill=PALE, anchor="lm")
         d.text((numx, cy), f"{r['proj']:.1f}", font=nfont, fill=WHITE, anchor="rm")
         bx, bh = numx + int(W * 0.02), max(8, int(rh * 0.14))
         d.rounded_rectangle([bx, cy - bh / 2, bx + barw, cy + bh / 2], radius=bh // 2, fill="#2f4fdc")
@@ -76,8 +86,10 @@ def make(slate_path, out_dir):
     slate = json.load(open(slate_path))
     if not slate.get("players"):
         return None
-    rows = draw(slate, out_dir, 1200, 675, "top5-wide.png")
-    draw(slate, out_dir, 1080, 1080, "top5-square.png")
+    tp = os.path.join(os.path.dirname(os.path.abspath(out_dir)), "teams.json")
+    teams = json.load(open(tp)).get("teams", {}) if os.path.exists(tp) else {}
+    rows = draw(slate, out_dir, 1200, 675, "top5-wide.png", teams)
+    draw(slate, out_dir, 1080, 1080, "top5-square.png", teams)
     day = dt.date.fromisoformat(slate["date"])
     lines = [f"{i + 1}. {r['name']}, {r['team']} {r['opp']}: {r['proj']:.1f}" for i, r in enumerate(rows)]
     caption = (f"Today's top 5 college fantasy basketball projections ({day.strftime('%b.')} {day.day}):\n\n" + "\n".join(lines)
