@@ -308,7 +308,7 @@ body{line-height:1.6}
 @media(max-width:600px){.top{position:static}html{scroll-padding-top:var(--space-3)}}
 .fc{display:flex;flex-direction:column}
 .fc-act{margin-top:auto;padding-top:var(--space-3)}
-.fc-act .sel{min-height:36px;font-size:15px;padding:0 12px}
+.fc-act .sel{min-height:44px;font-size:15px;padding:0 12px}
 .nf .card{text-decoration:none;color:var(--ink)}
 .nf .card:hover h3{color:var(--blue)}
 
@@ -548,6 +548,10 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .panel,.card,.dcard,.t10,.glance,.fc,.cc{break-inside:avoid;box-shadow:none}
  a{color:#000!important;text-decoration:underline}
  a[href^="http"]::after{content:" (" attr(href) ")";font-size:10px}
+ .hero,.letter,.why{background:#fff!important;color:#000!important}
+ .hero .dek,.hero .lbl,.hero a,.hero .updated,.hero .cred,.hero .stat span,.crumb a,.letter p,.letter .lbl,.why,.why p,.why a{color:#000!important}
+ .scroll{overflow:visible!important}
+ .scroll th,.scroll td{padding:3pt 4pt}
 }
 /* player detail panel */
 .det .why{max-width:none;padding-bottom:var(--space-3);margin-bottom:var(--space-3);border-bottom:1px solid var(--line)}
