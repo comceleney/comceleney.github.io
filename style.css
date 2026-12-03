@@ -617,7 +617,7 @@ tr.det-t .det-today{border-top:1px solid var(--line);padding-top:var(--space-4)}
 :root{--good:light-dark(#e5482b,#ff6a3d);--bad:light-dark(#2f6bff,#4d7dff)}
 .gl-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);margin:var(--space-4) 0 var(--space-3)}
 .gl-key{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-left:auto}
-.gl-key i{display:block;width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 58%,transparent),transparent 45%,transparent 55%,color-mix(in srgb,var(--good) 58%,transparent))}
+.gl-key i{display:block;width:180px;height:12px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 88%,transparent) 0%,color-mix(in srgb,var(--bad) 60%,transparent) 15%,color-mix(in srgb,var(--bad) 35%,transparent) 30%,color-mix(in srgb,var(--bad) 14%,transparent) 42%,transparent 50%,color-mix(in srgb,var(--good) 14%,transparent) 58%,color-mix(in srgb,var(--good) 35%,transparent) 70%,color-mix(in srgb,var(--good) 60%,transparent) 85%,color-mix(in srgb,var(--good) 88%,transparent) 100%)}
 .gl-tbl th button{all:unset;cursor:pointer;font:inherit;color:inherit;white-space:nowrap}
 .gl-tbl th button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .gl-tbl th[aria-sort=descending] button::after{content:" ↓"}
@@ -667,3 +667,5 @@ tr.det-t .det-today{border-top:1px solid var(--line);padding-top:var(--space-4)}
 :root{--gold:light-dark(#b8860b,#f5c542)}
 .stars{color:var(--gold)}
 .gold{color:#f5c542}
+.gl-tbl td[data-hs]{color:#fff;font-weight:600}
+.gl-tbl td[data-hs] b{color:#fff}

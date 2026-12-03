@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=56a55e179c">
+<link rel="stylesheet" href="/style.css?v=a2c8c71137">
 
 </head>
 <body>
@@ -115,7 +115,7 @@ Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/his
  const refT={fg:(()=>{const m=tavg(22),a=tavg(23);return a?m/a:null})(),ft:(()=>{const m=tavg(24),a=tavg(25);return a?m/a:null})()};
  let gsort={k:'d',dir:-1},grange='all',gheat='self';
  const stat=(rows,f)=>{const v=rows.map(f).filter(x=>x!=null);const m=v.reduce((a,b)=>a+b,0)/(v.length||1);const sd=Math.sqrt(v.reduce((a,b)=>a+(b-m)*(b-m),0)/(v.length||1));return{m,sd}};
- const heat=(c,v,ref)=>{if(gheat==='off'||c[3]==null||v==null||!ref)return '';const sc=Math.max(ref.sd,c[0]==='fg'||c[0]==='ft'?0.08:1);const z=c[3]*(v-ref.m)/sc;const a=Math.min(Math.abs(z)/2,1);if(a<0.12)return '';return ` style="background:color-mix(in srgb,${z>0?'var(--good)':'var(--bad)'} ${Math.round(a*58)}%,transparent)"`};
+ const heat=(c,v,ref)=>{if(gheat==='off'||c[3]==null||v==null||!ref)return '';const sc=Math.max(ref.sd,c[0]==='fg'||c[0]==='ft'?0.08:1);const z=c[3]*(v-ref.m)/sc;const a=Math.min(Math.abs(z)/2.5,1);if(a<0.06)return '';const pc=Math.round(8+a*80);return `${pc>=60?' data-hs':''} style="background:color-mix(in srgb,${z>0?'var(--good)':'var(--bad)'} ${pc}%,transparent)"`};
  const fmt=(c,g)=>{switch(c[0]){case 'd':return esc(day(g[0]));case 'o':return esc(g[1]);case 'r':return esc(g[2]);case 'min':return f1(g[3]);case 'fg':return g[10]+'-'+g[11];case 'ft':return g[13]+'-'+g[14];case 'fp':return '<b>'+f1(g[15])+'</b>';case 'pj':return g[16]!=null?`${f1(g[16])}<small class="${g[15]>=g[17]&&g[15]<=g[18]?'':'miss'}">${f1(g[17])}–${f1(g[18])}</small>`:'–';default:return c[2](g)}};
  const drawLog=()=>{
   if(!lg2.length){$('pp-log').innerHTML='<tr><td colspan="15" class="note">No games logged yet.</td></tr>';$('gl-head').innerHTML=COLS.map(c=>`<th${c[3]!=null||c[0]==='pj'?' class="n"':''}>${c[1]}</th>`).join('');return}
