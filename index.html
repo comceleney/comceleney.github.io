@@ -139,9 +139,9 @@
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const ct=t=>{try{return new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})+' CT'}catch(e){return ''}};
-Promise.all([fetch('/data/cbb/board.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('/data/cbb/seals.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([B,S])=>{const LS=document.getElementById('live-status');if(LS)LS.textContent=B?'Projections loaded.':'Projections could not be loaded.';
+Promise.all([fetch('/data/cbb/board.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('/data/cbb/seals.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([B,S])=>{const LS=document.getElementById('live-status')||{};
  const m=document.getElementById('sb-cbb-meta');
- if(!B){m.textContent='The board could not be loaded right now.';return}
+ if(!B){m.textContent='The board could not be loaded right now.';document.getElementById('t10-meta').textContent='Today\u2019s projections are unavailable. Try again later.';LS.textContent='Today\u2019s projections could not be loaded.';return}
  const sk=B.slate_key||(S[B.as_of+'b']?B.as_of+'b':B.as_of),s=S[sk];
  m.textContent=s?s.n.toLocaleString()+' players, sealed '+ct(s.sealed_at):'No games left to seal today';
  fetch('/data/cbb/grades.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(G=>{
@@ -151,10 +151,10 @@ Promise.all([fetch('/data/cbb/board.json',{cache:'no-cache'}).then(r=>r.ok?r.jso
  // today's top 10
  const day=B.as_of,key=B.slate_key||(S[day+'b']?day+'b':(S[day]?day:null));
  const meta=document.getElementById('t10-meta'),list=document.getElementById('t10-list'),tabs=document.getElementById('t10-tabs');
- if(!key){meta.textContent='No D-I games left to project today. The next slate posts tomorrow morning.';return}
+ if(!key){meta.textContent='No D-I games left to project today. The next slate posts tomorrow morning.';LS.textContent='There are no D-I games left to project today.';return}
  Promise.all([fetch('/data/cbb/slates/'+key+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('/data/cbb/teams.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([sl,TM])=>{
   const TC=(TM&&TM.teams)||{};const chip=t=>{const c=TC[t];return c?`<span class="tc" style="background:${c[1]};color:${c[2]}" aria-hidden="true">${esc(c[0])}</span>`:''};
-  if(!sl||!sl.players.length){meta.textContent='Today\'s slate could not be loaded.';return}
+  if(!sl||!sl.players.length){meta.textContent='Today\'s slate could not be loaded.';LS.textContent='Today\u2019s projections could not be loaded.';return}
   const tm=t=>{try{return new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})}catch(e){return ''}};
   const [y,m,d]=day.split('-').map(Number);
   meta.textContent=new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+': '+sl.players.length+' players projected, sealed '+tm(sl.sealed_at)+' CT';
@@ -164,6 +164,7 @@ Promise.all([fetch('/data/cbb/board.json',{cache:'no-cache'}).then(r=>r.ok?r.jso
    list.innerHTML=L.map((r,i)=>`<li><span class="rk">${i+1}</span><span class="who"><a href="/basketball/#today"><b>${esc(r.name)}</b></a><small>${chip(r.team)}${esc(r.team)} ${esc(r.opp)}, ${esc(tm(r.tip))}</small></span><span class="pj">${Number(r.proj).toFixed(1)}</span><span class="rg" role="img" aria-label="80% range ${r.p10} to ${r.p90}"><i style="left:${r.p10/mx*100}%;width:${(r.p90-r.p10)/mx*100}%"></i><b style="left:${r.proj/mx*100}%"></b></span></li>`).join('')||'<li class="none">No players at this position today.</li>'};
   tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;draw()});
   draw();
+  LS.textContent='Today\u2019s top projections loaded.';
  });
 });
 }
