@@ -525,7 +525,7 @@ h1,h2,h3,h4,p,li,td,th{overflow-wrap:break-word}
 h4{text-wrap:balance}
 .t10,.glance,.sb,.scroll,.feat,.route{min-width:0}
 [data-state="loading"],[data-state="empty"]{min-height:96px;border:1px solid var(--line);border-radius:var(--radius-panel);background:var(--panel);display:grid;place-items:center;padding:var(--space-5);text-align:center}
-.alert,[data-state="error"]{border:1px solid var(--accent);border-radius:var(--radius-panel);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:var(--space-4)}
+[data-state="error"]{border:1px solid var(--accent);border-radius:var(--radius-panel);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:var(--space-4)}
 /* text rendering and readable prose */
 html{text-rendering:optimizeLegibility}
 body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
