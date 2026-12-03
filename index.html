@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=0098048675">
+<link rel="stylesheet" href="/style.css?v=b3fae854eb">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Connor McEleney", "url": "https://comceleney.github.io/", "description": "Projection models for college fantasy sports, locked before kickoff and graded after.", "email": "mailto:comceleney@gmail.com", "knowsAbout": ["Sports analytics", "Fantasy sports projections"], "sameAs": ["https://www.linkedin.com/in/connor-mceleney/", "https://github.com/comceleney", "https://fantasi.substack.com/"]}</script>
 </head>
 <body>
@@ -53,25 +53,34 @@
 </div></section>
 
 <section class="band" id="dashboard"><div class="wrap">
-<div class="sec-head"><div><span class="lbl">Recently updated</span><h2>Four models, where each one stands today</h2></div>
-<p>Each card shows the latest forecast, when it was made, and the method behind it. Dates are Central time.</p></div>
-<div class="dash">
-<article class="dcard" id="d-cbb"><div class="top-row"><h3>College basketball</h3><span class="pill live">Live daily</span></div>
-<p class="meta" id="d-cbb-meta">Loading the latest board</p>
-<ol id="d-cbb-top"></ol>
-<div class="acts"><a href="/basketball/">Today's board</a><a href="/methods/basketball/">How it works</a><a href="/track-record/#cbb">Daily grades</a></div></article>
-<article class="dcard"><div class="top-row"><h3>College football</h3><span class="pill done">Regular season complete</span></div>
-<p class="meta">Latest sealed board: week 13, published Nov. 27, 2026, 1:29 PM CT. Graded Nov. 30: 6.53 vs. 7.06 for season averages over weeks 11 to 13.</p>
-<ol><li><span>Jackson Gutierrez, Navy (QB)</span><b>31.1</b></li><li><span>Aiden Flora, IASt (RB)</span><b>24.2</b></li><li><span>Malachi Toney, MiaFL (WR)</span><b>15.7</b></li></ol>
-<div class="acts"><a href="/football/">Week 13 board and archive</a><a href="/methods/football/">How it works</a></div></article>
-<article class="dcard"><div class="top-row"><h3>Transfer portal</h3><span class="pill done">Refreshed each March</span></div>
-<p class="meta">Validated on the 2024-25 and 2025-26 transfer classes. Next refresh in March 2027.</p>
-<ol><li><span>Model's top 25 who signed power-conference deals</span><b>64%</b></li><li><span>Error on box impact vs. best baseline</span><b>20-24% lower</b></li></ol>
-<div class="acts"><a href="/portal/">For coaching staffs</a><a href="/methods/portal/">How it works</a></div></article>
-<article class="dcard"><div class="top-row"><h3>NHL dynasty</h3><span class="pill off">Rankings not public yet</span></div>
-<p class="meta">Runs weekly on MoneyPuck data for private leagues. The method and its validation are published.</p>
-<ol><li><span>Games for time on ice to reach half signal</span><b>1.5</b></li><li><span>Shots for finishing to reach half signal</span><b>550</b></li></ol>
-<div class="acts"><a href="/hockey/">About the model</a><a href="/methods/hockey/">How it works</a></div></article>
+<div class="sec-head"><div><span class="lbl">Model status</span><h2>Where each model stands</h2></div>
+<p>The latest forecast from each model, how it has scored against the simplest honest baseline, and when it updates next. Times are Central.</p></div>
+<div class="sb" role="table" aria-label="Model status">
+<div class="sb-row sb-head" role="row"><span role="columnheader">Model</span><span role="columnheader">Latest</span><span role="columnheader">Track record</span><span role="columnheader">Next update</span></div>
+<div class="sb-row" role="row">
+<div class="sb-m" role="cell"><a href="/basketball/">College basketball</a><span class="pill live">Live daily</span></div>
+<div class="sb-l" role="cell"><b id="sb-cbb-latest">Today's slate</b><span id="sb-cbb-meta">Loading</span></div>
+<div class="sb-r" role="cell" id="sb-cbb-rec"><div class="mb"><span>Model</span><i style="--w:92.8%" class="hot"></i><b>9.51</b></div><div class="mb"><span>Season avg.</span><i style="--w:100%"></i><b>10.25</b></div><small>Average miss in points, walk-forward test, 14,233 games</small></div>
+<div class="sb-n" role="cell"><b>Tomorrow</b><span>About 7:15 a.m.</span><a href="/methods/basketball/">How it works</a></div>
+</div>
+<div class="sb-row" role="row">
+<div class="sb-m" role="cell"><a href="/football/">College football</a><span class="pill done">Season complete</span></div>
+<div class="sb-l" role="cell"><b>Week 13 board</b><span>Sealed Nov. 27, 1:29 PM CT</span></div>
+<div class="sb-r" role="cell"><div class="mb"><span>Model</span><i style="--w:92.5%" class="hot"></i><b>6.53</b></div><div class="mb"><span>Season avg.</span><i style="--w:100%"></i><b>7.06</b></div><small>Average miss in points, sealed weeks 11 to 13, 780 games</small></div>
+<div class="sb-n" role="cell"><b>2027 season</b><span>Weekly in season</span><a href="/methods/football/">How it works</a></div>
+</div>
+<div class="sb-row" role="row">
+<div class="sb-m" role="cell"><a href="/portal/">Transfer portal</a><span class="pill done">Seasonal</span></div>
+<div class="sb-l" role="cell"><b>2025-26 class</b><span>Validated on two held-out classes</span></div>
+<div class="sb-r" role="cell"><div class="mb"><span>Model</span><i style="--w:78%" class="hot"></i><b>-22%</b></div><div class="mb"><span>Baseline</span><i style="--w:100%"></i><b>&nbsp;</b></div><small>Error on box impact, 20 to 24% below the best baseline</small></div>
+<div class="sb-n" role="cell"><b>March 2027</b><span>When the portal opens</span><a href="/methods/portal/">How it works</a></div>
+</div>
+<div class="sb-row" role="row">
+<div class="sb-m" role="cell"><a href="/hockey/">NHL dynasty</a><span class="pill off">Private</span></div>
+<div class="sb-l" role="cell"><b>Weekly, private leagues</b><span>Rankings not public yet</span></div>
+<div class="sb-r" role="cell"><p class="sb-text">Out-of-sample correlation of +0.58 between projected and actual production. No head-to-head baseline published yet.</p></div>
+<div class="sb-n" role="cell"><b>Not scheduled</b><span>Method published</span><a href="/methods/hockey/">How it works</a></div>
+</div>
 </div>
 <p class="disc">Projections are estimates with stated uncertainty, built for fantasy decisions. They are not betting advice and guarantee nothing about any game. <a href="/faq/#estimates">More on this</a>.</p>
 </div></section>
@@ -122,11 +131,14 @@
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const ct=t=>{try{return new Date(t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})+' CT'}catch(e){return ''}};
 Promise.all([fetch('/data/cbb/board.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('/data/cbb/seals.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([B,S])=>{
- const m=document.getElementById('d-cbb-meta'),o=document.getElementById('d-cbb-top');
+ const m=document.getElementById('sb-cbb-meta');
  if(!B){m.textContent='The board could not be loaded right now.';return}
- const s=S[B.as_of];
- m.textContent='Board refreshed '+ct(B.updated)+'. '+(s?s.n.toLocaleString()+' player-games sealed for today at '+ct(s.sealed_at)+'.':'No games left to seal today.');
- o.innerHTML=B.rows.slice(0,3).map(r=>`<li><span>${esc(r[1])}, ${esc(r[2])}</span><b>${Number(r[4]).toFixed(1)}</b></li>`).join('');
+ const sk=B.slate_key||(S[B.as_of+'b']?B.as_of+'b':B.as_of),s=S[sk];
+ m.textContent=s?s.n.toLocaleString()+' players, sealed '+ct(s.sealed_at):'No games left to seal today';
+ fetch('/data/cbb/grades.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(G=>{
+  const g=Object.values(G||{}).filter(x=>x.status==='graded'&&x.scoring===B.scoring_label);if(!g.length)return;
+  let n=0,mm=0,bb=0;g.forEach(x=>{n+=x.played;mm+=x.mae*x.played;bb+=x.base_mae*x.played});const M=mm/n,Bs=bb/n;
+  document.getElementById('sb-cbb-rec').innerHTML=`<div class="mb"><span>Model</span><i style="--w:${Math.min(M/Bs,1.2)*100/1.2*1.2}%" class="hot"></i><b>${M.toFixed(2)}</b></div><div class="mb"><span>Season avg.</span><i style="--w:100%"></i><b>${Bs.toFixed(2)}</b></div><small>Average miss in points, ${g.length} sealed day${g.length>1?'s':''}, ${n.toLocaleString()} games</small>`});
  // today's top 10
  const day=B.as_of,key=B.slate_key||(S[day+'b']?day+'b':(S[day]?day:null));
  const meta=document.getElementById('t10-meta'),list=document.getElementById('t10-list'),tabs=document.getElementById('t10-tabs');
