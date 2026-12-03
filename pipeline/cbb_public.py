@@ -193,4 +193,63 @@ jdump("board.json", dict(updated=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), as_of=day, 
                          sources=["CollegeBasketballData.com box scores, schedules and team stats"], model=MODEL, slate_key=key if key in seals else None,
                          scoring=C.SC, scoring_label=C.SC_LABEL, stat_order=C.STATS, prev_as_of=prev["as_of"] if pidx else None,
                          ranges=QC["calibrated_on"], cols=cols, rows=board))
+# ---------- weekly view: every scheduled game this fantasy week (Mon-Sun) and next, projected game by game
+def week_bounds(d):
+    end = d + pd.Timedelta(days=(6 - d.weekday()))
+    return d, end, end + pd.Timedelta(days=1), end + pd.Timedelta(days=7)
+
+
+w0s, w0e, w1s, w1e = week_bounds(TODAY)
+fut = []
+for i in range((w1e - TODAY).days + 1):
+    dd = TODAY + pd.Timedelta(days=i)
+    sd = C.games_on(G, dd, ctx["d1"], only_unstarted_after=NOW if i == 0 else None)
+    if i > 0:
+        sd = sd[sd.gameId.isin(G[(G.date == dd) & (G.status == "scheduled")].id)]
+    if not len(sd):
+        continue
+    cg = C.candidates(ctx, sd)
+    if not len(cg):
+        continue
+    pj = C.project(ctx, cg, M)
+    pj["p10"], pj["p90"] = bands(pj.p_fp.values)
+    pj["date"] = dd
+    fut.append(pj[["aid", "teamId", "gameId", "date", "opp", "home", "neutral", "p_play", "p_min", "p_fp", "p10", "p90"]])
+weeks = []
+if fut:
+    F = pd.concat(fut)
+    F = F[F.teamId.isin(D1PUB) & (F.p_min >= 8)]
+    F["sd"] = (F.p90 - F.p10) / 2.563
+    for label, a0, a1 in [("This week", w0s, w0e), ("Next week", w1s, w1e)]:
+        W_ = F[(F.date >= a0) & (F.date <= a1)].sort_values("date")
+        if not len(W_):
+            continue
+        agg = W_.groupby("aid").agg(games=("gameId", "nunique"), total=("p_fp", "sum"), var=("sd", lambda x: float((x ** 2).sum())),
+                                     p_play=("p_play", "min"), mins=("p_min", "mean"))
+        agg["p10"] = (agg.total - 1.2816 * np.sqrt(agg["var"])).clip(lower=0)
+        agg["p90"] = agg.total + 1.2816 * np.sqrt(agg["var"])
+        agg["exp"] = agg.total * agg.p_play          # rank by expected points, availability included
+        agg = agg.sort_values("exp", ascending=False).head(400)
+        games = W_.groupby("aid").apply(lambda g: [[x.date.strftime("%a"), ("vs " if x.home else ("n " if x.neutral else "at ")) + str(x.opp), r1(x.p_fp)] for x in g.itertuples()])
+        rows = []
+        for i, (aid, r) in enumerate(agg.iterrows(), 1):
+            if aid not in last.index:
+                continue
+            lr = last.loc[aid]
+            rows.append([i, lr["name"], lr["team"], pos(lr["pos"]), int(r.games), r1(r.total), r1(r.p10), r1(r.p90),
+                         round(float(r.p_play), 2), r1(r.mins), int(aid), games.get(aid, []), r1(r.exp)])
+        weeks.append(dict(label=label, start=a0.strftime("%Y-%m-%d"), end=a1.strftime("%Y-%m-%d"),
+                          cols="rank name team pos games total p10 p90 p_play min aid games_list expected".split(), rows=rows))
+jdump("week.json", dict(updated=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), as_of=day, scoring_label=C.SC_LABEL, model=MODEL,
+                        note="Totals add each game's projection, given the player plays; ranks use expected points, which weigh in his chance to play. Ranges treat games as independent.", weeks=weeks))
+
+# ---------- daily history of board value, for player trend charts (current scoring only)
+hist = jload("history.json", None)
+if not hist or hist.get("scoring_label") != C.SC_LABEL:
+    hist = dict(scoring_label=C.SC_LABEL, p={})
+for row in board:
+    seq = [e for e in hist["p"].get(str(row[16]), []) if e[0] != day]
+    seq.append([day, row[4], row[0]])
+    hist["p"][str(row[16])] = seq[-120:]
+jdump("history.json", hist)
 print(f"{day}: board {len(board)}, slate {len(slate)} ({key + ' sealed' if key in seals else 'none'}), graded {sum(1 for g in grades.values() if g.get('status') == 'graded')}")
