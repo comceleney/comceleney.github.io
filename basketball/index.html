@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=888714f3f9">
+<link rel="stylesheet" href="/style.css?v=3606d54c0b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Daily college fantasy basketball projections", "description": "Projected fantasy points with 80% ranges for every D-I men's college basketball player-game, sealed before tipoff and graded after.", "url": "https://comceleney.github.io/basketball/", "creator": {"@type": "Person", "name": "Connor McEleney"}, "isAccessibleForFree": true, "temporalCoverage": "2026-11-01/..", "keywords": ["college basketball", "fantasy basketball", "projections"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://comceleney.github.io/data/cbb/board.json"}]}</script>
 </head>
 <body>
@@ -40,8 +40,9 @@
 <aside class="glance" aria-labelledby="gl-h"><h2 id="gl-h">At a glance</h2><dl class="gl-grid" id="bb-glance"><div><dt>Games today</dt><dd>…</dd></div><div><dt>Players projected</dt><dd>…</dd></div><div><dt>First tip</dt><dd>…</dd></div><div><dt>Season No. 1</dt><dd>…</dd></div></dl><p class="gl-grade" id="gl-grade"></p><div class="gl-links"><a href="#today">Today's slate</a><a href="#week">This week</a><a href="#board">Season board</a></div></aside></div></section>
 <div id="bb-warn"></div>
 <section class="band tight bb-controls" id="scoring"><div class="wrap">
-<details class="panel" id="sc-box"><summary style="cursor:pointer;font:600 22px 'Barlow Condensed',sans-serif">Your league's scoring: <span id="sc-sum"></span></summary>
-<p class="note" style="margin-top:10px">Change the points per stat to match your league. Every projection, range, rank and export below rescores instantly, and your settings are saved on this device. Ranges for today's games are scaled to the new totals. Season FP/G and the daily grades stay in site scoring.</p>
+<div class="tb"><div class="tb-toggles"><button type="button" class="tb-btn" id="sc-tg" aria-expanded="false" aria-controls="sc-box"><span class="tb-k">Scoring</span><span class="tb-v" id="sc-sum"></span><svg class="tb-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="tb-btn" id="lg-tg" aria-expanded="false" aria-controls="lg-box"><span class="tb-k">My league</span><span class="tb-v" id="lg-sum">Not set</span><svg class="tb-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="seg" role="group" aria-label="Which players to show" id="lg-mode"></div></div>
+<div class="drawer" id="sc-box" hidden>
+<p class="note" style="margin-top:0">Change the points per stat to match your league. Every projection, range, rank and export below rescores instantly, and your settings are saved on this device. Ranges for today's games are scaled to the new totals. Season FP/G and the daily grades stay in site scoring.</p>
 <form id="sc-form" class="sc-grid">
 <label>Points<input type="number" step="0.05" id="w-pts" inputmode="decimal"></label>
 <label>3-pointers made<input type="number" step="0.05" id="w-fg3m" inputmode="decimal"></label>
@@ -56,9 +57,9 @@
 <label>Turnovers<input type="number" step="0.05" id="w-to" inputmode="decimal"></label>
 </form>
 <button type="button" class="sel" id="sc-reset" style="margin-top:12px">Reset to site scoring</button>
-</details>
-<details class="panel" id="lg-box" style="margin-top:12px"><summary style="cursor:pointer;font:600 22px 'Barlow Condensed',sans-serif">My league: <span id="lg-sum">not set</span></summary>
-<p class="note" style="margin-top:10px">Tell the board who's already taken and who's on your team. Then show only available players for waivers and streaming, or only your own for lineups. Everything stays in this browser; nothing is uploaded.</p>
+</div>
+<div class="drawer" id="lg-box" hidden>
+<p class="note" style="margin-top:0">Tell the board who's already taken and who's on your team. Then show only available players for waivers and streaming, or only your own for lineups. Everything stays in this browser; nothing is uploaded.</p>
 <div class="lg-grid">
 <div><label class="lbl" for="lg-file" style="margin-bottom:4px">Upload a Fantrax player export (CSV)</label><input type="file" id="lg-file" accept=".csv,text/csv">
 <div id="lg-team-wrap" hidden style="margin-top:8px"><label for="lg-team" class="note">Which team is yours?</label> <select id="lg-team" class="sel"></select></div>
@@ -68,8 +69,7 @@
 </div>
 <p class="note" id="lg-match" style="margin-top:8px"></p>
 <button type="button" class="sel" id="lg-clear">Clear my league</button>
-</details>
-<div class="find" style="margin-top:14px"><span class="lbl" style="margin:0">Show</span><div class="tabs" role="group" aria-label="Which players" id="lg-mode" style="margin:0"></div></div>
+</div>
 <div id="cmp" hidden></div>
 </div></section>
 <section class="band bb-today" id="today"><div class="wrap">
@@ -172,7 +172,8 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
  const P=slate?slate.players:[],R=B?B.rows:[];
  // scoring form
  K.forEach(k=>{$('w-'+k).value=W[k]});
- const sumTxt=()=>{$('sc-sum').textContent=(custom()?'custom: ':'site default: ')+K.map(k=>LBL[k]+' '+W[k]).join(', ')};
+ const sumTxt=()=>{const n=K.filter(k=>+W[k]!==DEF[k]).length;$('sc-sum').textContent=custom()?'Custom, '+n+(n===1?' change':' changes'):'Site default';$('sc-tg').title=K.map(k=>LBL[k]+' '+W[k]).join(', ')};
+ [['sc-tg','sc-box'],['lg-tg','lg-box']].forEach(([t,b],_,A)=>$(t).addEventListener('click',()=>{const open=$(t).getAttribute('aria-expanded')!=='true';A.forEach(([t2,b2])=>{$(t2).setAttribute('aria-expanded','false');$(b2).hidden=true});$(t).setAttribute('aria-expanded',String(open));$(b).hidden=!open}));
  $('sc-form').addEventListener('input',()=>{K.forEach(k=>{const v=parseFloat($('w-'+k).value);W[k]=isNaN(v)?0:v});ls.set('bb-scoring-v3',W);sumTxt();redraw()});
  $('sc-form').addEventListener('submit',e=>e.preventDefault());
  $('sc-reset').addEventListener('click',()=>{W=Object.assign({},DEF);K.forEach(k=>{$('w-'+k).value=W[k]});ls.set('bb-scoring-v3',{});sumTxt();redraw()});
@@ -185,7 +186,7 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
  const allNames=new Set([...(R||[]).map(r=>norm(r[1])),...P.map(r=>norm(r.name)),...((WK&&WK.weeks)||[]).flatMap(w=>w.rows.map(r=>norm(r[1])))]);
  const setLG=()=>{MINE=new Set(LG.mine.map(norm));TAKEN=new Set(LG.taken.map(norm));
   const n=LG.mine.length+LG.taken.length,miss=[...LG.mine,...LG.taken].filter(x=>!allNames.has(norm(x)));
-  $('lg-sum').textContent=n?(LG.mine.length+' on my team, '+LG.taken.length+' taken'):'not set';
+  $('lg-sum').textContent=n?(LG.mine.length+' mine \u00b7 '+LG.taken.length+' taken'):'Not set';
   $('lg-match').textContent=n?(n-miss.length)+' of '+n+' names matched a player on this site.'+(miss.length?' Not found (often players outside the top 300 or with no games yet): '+miss.slice(0,12).join(', ')+(miss.length>12?'…':''):''):'';
   $('lg-mine').value=LG.mine.join('\n');$('lg-taken').value=LG.taken.join('\n');ls.set('bb-league',LG)};
  const lgOK=name=>{const k=norm(name);return mode==='all'||(mode==='avail'?!MINE.has(k)&&!TAKEN.has(k):MINE.has(k))};
