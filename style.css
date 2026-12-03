@@ -264,3 +264,19 @@ main:focus{outline:none}
 .det .why{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink);max-width:78ch}
 .det .why b{font-weight:700}
 .det .why{margin:0 0 14px;max-width:none}
+/* Spacing and rhythm pass */
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px}
+.band{padding-left:max(clamp(16px,4vw,32px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,32px),env(safe-area-inset-right,0px))}
+.nav{padding-inline:clamp(16px,4vw,32px)}
+.hero:not(.page){padding-block:clamp(32px,6vw,48px) clamp(56px,8vw,96px)}
+.hero-grid{gap:clamp(32px,5vw,56px)}
+.dek,.sec-head p,.card p{line-height:1.65}
+.dek{max-width:62ch}.hero .dek{max-width:62ch}
+@media(max-width:600px){
+ .band{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:48px}
+ .band.tight{padding-top:0}
+ .nav{padding:10px 16px;gap:2px 16px}
+ .hero-grid{gap:32px}
+ .card{padding:24px}
+}
+.updated code{display:inline;white-space:normal;word-break:break-all}
