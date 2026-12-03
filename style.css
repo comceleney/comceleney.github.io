@@ -614,7 +614,7 @@ tr.det-t .det-today{border-top:1px solid var(--line);padding-top:var(--space-4)}
 .pl-list em{grid-row:1/3;grid-column:2;align-self:center;font:600 16px "Barlow Condensed",sans-serif;font-style:normal;color:var(--muted)}
 .pl-list a:hover b{color:var(--blue)}
 /* player pages: heat-mapped game log, per-game chart, bio */
-:root{--good:light-dark(#2f6bff,#4d7dff);--bad:light-dark(#ff6a3d,#ff6a3d)}
+:root{--good:light-dark(#e5482b,#ff6a3d);--bad:light-dark(#2f6bff,#4d7dff)}
 .gl-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4);margin:var(--space-4) 0 var(--space-3)}
 .gl-key{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-left:auto}
 .gl-key i{display:block;width:110px;height:10px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 58%,transparent),transparent 45%,transparent 55%,color-mix(in srgb,var(--good) 58%,transparent))}
@@ -640,3 +640,18 @@ tr.det-t .det-today{border-top:1px solid var(--line);padding-top:var(--space-4)}
 .bio-grid dd{margin:2px 0 0;font-size:16px}
 @media(max-width:600px){.gl-key{margin-left:0}.gl-chart{height:120px}.glc-b em{display:none}}
 .pp-bio-line{margin:6px 0 0}
+/* player page: up next + recent form */
+.pp-up{align-items:start}
+.pp-up .pp-next{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.pp-form{display:grid;gap:var(--space-4)}
+.pf-top{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+.pf-big{display:block;font:700 44px/1 "Barlow Condensed",sans-serif;color:var(--acc-ink)}
+.pf-cap{font-size:14px;color:var(--muted)}
+.pf-tag{font:700 16px "Barlow Condensed",sans-serif;padding:3px 10px;border-radius:999px;border:1.5px solid currentColor;color:var(--muted)}
+.pf-tag.up{color:var(--good)}.pf-tag.dn{color:var(--bad)}
+.pf-dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.pf-dot{display:grid;justify-items:center;gap:2px;padding:8px 4px;border-radius:8px;color:#fff}
+.pf-dot b{font:700 22px/1 "Barlow Condensed",sans-serif}
+.pf-dot small{font-size:11px;line-height:1.2;text-align:center;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.pf-tbl td,.pf-tbl th{padding-block:6px}
+.pf-d.up{color:var(--good);font-weight:700}.pf-d.dn{color:var(--bad);font-weight:700}

@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=39b5468c25">
+<link rel="stylesheet" href="/style.css?v=7f179e2e57">
 
 </head>
 <body>
@@ -42,16 +42,17 @@
 <p class="dek" id="pp-dek">Daily fantasy projection, season value and where his points come from, updated every morning.</p>
 <p class="updated" id="pp-upd">Loading</p></div>
 <aside class="glance" aria-labelledby="pp-gl-h"><h2 id="pp-gl-h">Season snapshot</h2><dl class="gl-grid" id="pp-glance"><div><dt>Season rank</dt><dd>…</dd></div><div><dt>Value per game</dt><dd>…</dd></div><div><dt>Fantasy points per game</dt><dd>…</dd></div><div><dt>Minutes</dt><dd>…</dd></div></dl><p class="gl-grade" id="pp-league"></p></aside></div></section>
-<section class="band bb-today" id="next"><div class="wrap">
-<div class="sec-head"><div><span class="lbl">Up next</span><h2>Next games</h2></div><p>Each game is projected on its own, with an 80% range. Today's line is sealed before the first tip and graded the next morning.</p></div>
-<div id="pp-next" class="pp-next"></div></div></section>
+<section class="band bb-today" id="next"><div class="wrap grid2 pp-up">
+<div><span class="lbl">Up next</span><h2>Next games</h2><p class="sub">Each game is projected on its own, with an 80% range. Today's line is sealed before the first tip and graded the next morning.</p><div id="pp-next" class="pp-next"></div></div>
+<div><span class="lbl">Recent form</span><h2>Last 5 games</h2><p class="sub">His last five games against his season, in site scoring.</p><div id="pp-form" class="pp-form"><p class="note">Loading</p></div></div>
+</div></section>
 <section class="band tight" id="mix"><div class="wrap grid2">
 <div><span class="lbl">Where his points come from</span><h2>Fantasy points by category</h2><p class="sub" id="pp-mix-sub">Per game, in site scoring, against the average of the top 100.</p><div id="pp-mix"></div></div>
 <div><span class="lbl">Per game</span><h2>Season averages</h2><div class="scroll" tabindex="0" role="region" aria-label="Season averages per game (scrolls sideways)"><table><thead><tr><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">STL</th><th class="n">BLK</th><th class="n">TO</th></tr></thead><tbody id="pp-avg"></tbody></table></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Shooting per game (scrolls sideways)" style="margin-top:16px"><table><thead><tr><th class="n">FGM-FGA</th><th class="n">FG%</th><th class="n">3PM</th><th class="n">FTM-FTA</th><th class="n">FT%</th><th class="n">Games</th></tr></thead><tbody id="pp-shoot"></tbody></table></div>
 <p class="note" id="pp-trend" style="margin-top:16px"></p></div></div></section>
 <section class="band tight" id="log"><div class="wrap">
-<div class="sec-head"><div><span class="lbl">Game by game</span><h2>Game log</h2></div><p>Every game this season with fantasy points in site scoring. Colors show how each number compares: blue for good, orange for bad, stronger the further from the mark. Tap a column to sort.</p></div>
+<div class="sec-head"><div><span class="lbl">Game by game</span><h2>Game log</h2></div><p>Every game this season with fantasy points in site scoring. Colors show how each number compares: red for good, blue for bad, stronger the further from the mark. Tap a column to sort.</p></div>
 <div class="gl-chart" id="pp-chart" aria-hidden="true"></div>
 <div class="gl-ctl"><div class="seg" role="group" aria-label="Which games" id="gl-range"><button type="button" data-r="all" aria-pressed="true">All games</button><button type="button" data-r="10" aria-pressed="false">Last 10</button><button type="button" data-r="5" aria-pressed="false">Last 5</button></div>
 <div class="seg" role="group" aria-label="Color the log against" id="gl-heat"><button type="button" data-h="self" aria-pressed="true">vs his average</button><button type="button" data-h="top" aria-pressed="false">vs top 100</button><button type="button" data-h="off" aria-pressed="false">No color</button></div>
@@ -133,6 +134,17 @@ Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/his
  const segs=(id,set)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));set(b);drawLog()});
  segs('gl-range',b=>grange=b.dataset.r);segs('gl-heat',b=>gheat=b.dataset.h);
  drawLog();
+ // ---- recent form: last 5 vs season
+ if(lg2.length){const l5=lg2.slice(-5),A=(rows,i)=>rows.reduce((x,g)=>x+g[i],0)/rows.length;
+  const rowsF=[['Fantasy points',15],['Minutes',3],['Points',4],['Rebounds',5],['Assists',6],['Steals + blocks',null]];
+  const val=(rows,i)=>i==null?A(rows,7)+A(rows,8):A(rows,i);
+  const d5=val(l5,15)-val(lg2,15);
+  const trend=lg2.length<6?'':d5>=3?'Trending up':d5<=-3?'Trending down':'Steady';
+  const own=(()=>{const v=lg2.map(g=>g[15]);const m=v.reduce((a,b)=>a+b,0)/v.length;return{m,sd:Math.sqrt(v.reduce((a,b)=>a+(b-m)**2,0)/v.length)}})();
+  $('pp-form').innerHTML=`<div class="pf-top"><div><span class="pf-big">${f1(val(l5,15))}</span><span class="pf-cap">fantasy points per game, last ${l5.length}</span></div>${trend?`<span class="pf-tag ${d5>=3?'up':d5<=-3?'dn':''}">${trend} ${d5>=0?'+':'−'}${f1(Math.abs(d5))}</span>`:''}</div>
+  <div class="pf-dots">${l5.map(g=>{const z=(g[15]-own.m)/Math.max(own.sd,1);return `<span class="pf-dot" title="${esc(day(g[0]))} ${esc(g[1])}: ${f1(g[15])} FP" style="background:${z>0.25?'var(--good)':z<-0.25?'var(--bad)':'var(--muted)'}"><b>${Math.round(g[15])}</b><small>${esc(g[1].replace(/^(vs|at|n) /,''))}</small></span>`}).join('')}</div>
+  <table class="pf-tbl"><thead><tr><th></th><th class="n">Last ${l5.length}</th><th class="n">Season</th><th class="n">Diff.</th></tr></thead><tbody>${rowsF.map(([l,i])=>{const a=val(l5,i),b=val(lg2,i),d=a-b;return `<tr><td>${l}</td><td class="n">${f1(a)}</td><td class="n">${f1(b)}</td><td class="n pf-d ${d>0.05?'up':d<-0.05?'dn':''}">${d>=0?'+':'−'}${f1(Math.abs(d))}</td></tr>`}).join('')}</tbody></table>`;
+ }else $('pp-form').innerHTML='<p class="note">Shows once he has a game logged.</p>';
  // ---- bio from the team roster
  const RO=(GL&&GL.bio)||null;const SEASON=2027;
  const htF=i=>i?`${Math.floor(i/12)}'${Math.round(i%12)}"`:null;
