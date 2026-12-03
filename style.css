@@ -234,3 +234,4 @@ main:focus{outline:none}
 .t10-foot{margin-top:12px}
 @media(max-width:600px){.t10-list li{grid-template-columns:1.4em minmax(0,1fr) 2.8em 56px;gap:8px}.t10-list .rg{width:56px}.hero-grid>div:first-child{padding-top:0}}
 @media(max-width:600px){.t10{padding:18px 16px}.t10-tabs button{padding:0 11px;font-size:16px}.t10-top h2{font-size:25px}}
+.hero-grid{align-items:center}.hero-grid>div:first-child{padding-top:0}

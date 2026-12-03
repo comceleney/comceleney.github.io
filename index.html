@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=ba1c8c1d9d">
+<link rel="stylesheet" href="/style.css?v=0098048675">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Connor McEleney", "url": "https://comceleney.github.io/", "description": "Projection models for college fantasy sports, locked before kickoff and graded after.", "email": "mailto:comceleney@gmail.com", "knowsAbout": ["Sports analytics", "Fantasy sports projections"], "sameAs": ["https://www.linkedin.com/in/connor-mceleney/", "https://github.com/comceleney", "https://fantasi.substack.com/"]}</script>
 </head>
 <body>
@@ -44,7 +44,7 @@
 <p class="cred">Tested on games the models never saw: both beat season averages, by 7.5% in football's sealed weeks and 7.2% in basketball's walk-forward test. The live record is still short. <a href="/track-record/">Every grade</a> · <a href="/methods/">How the models work</a></p>
 </div>
 <aside class="t10" aria-labelledby="t10-h">
-<div class="t10-top"><h2 id="t10-h">Today's top 10</h2><a href="/basketball/">Full board</a></div>
+<div class="t10-top"><h2 id="t10-h">Today's top 5</h2><a href="/basketball/">Full board</a></div>
 <p class="t10-meta" id="t10-meta">Loading today's college basketball slate</p>
 <div class="t10-tabs" role="group" aria-label="Position" id="t10-tabs"></div>
 <ol class="t10-list" id="t10-list"></ol>
@@ -138,7 +138,7 @@ Promise.all([fetch('/data/cbb/board.json',{cache:'no-cache'}).then(r=>r.ok?r.jso
   meta.textContent=new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})+': '+sl.players.length+' players projected, sealed '+tm(sl.sealed_at)+' CT';
   let pos='All';
   const draw=()=>{tabs.innerHTML=['All','G','F','C'].map(p=>`<button type="button" aria-pressed="${p===pos}" data-p="${p}">${p==='All'?'All':p==='G'?'Guards':p==='F'?'Forwards':'Centers'}</button>`).join('');
-   const L=sl.players.filter(r=>pos==='All'||r.pos===pos).slice(0,10),mx=Math.max(1,...L.map(r=>r.p90));
+   const L=sl.players.filter(r=>pos==='All'||r.pos===pos).slice(0,5),mx=Math.max(1,...L.map(r=>r.p90));
    list.innerHTML=L.map((r,i)=>`<li><span class="rk">${i+1}</span><span class="who"><a href="/basketball/#today"><b>${esc(r.name)}</b></a><small>${esc(r.team)} ${esc(r.opp)}, ${esc(tm(r.tip))}</small></span><span class="pj">${Number(r.proj).toFixed(1)}</span><span class="rg" role="img" aria-label="80% range ${r.p10} to ${r.p90}"><i style="left:${r.p10/mx*100}%;width:${(r.p90-r.p10)/mx*100}%"></i><b style="left:${r.proj/mx*100}%"></b></span></li>`).join('')||'<li class="none">No players at this position today.</li>'};
   tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;draw()});
   draw();
