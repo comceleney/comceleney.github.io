@@ -252,6 +252,41 @@ for row in board:
     seq.append([day, row[4], row[0]])
     hist["p"][str(row[16])] = seq[-120:]
 jdump("history.json", hist)
+# ---------- game logs for board players (player pages), in current scoring, with any sealed projection for that game
+try:
+    ids = {int(r[16]) for r in board}
+    gl = L[L.aid.isin(ids) & (L["min"] > 0)].copy()
+    gs = G.drop_duplicates("id").set_index("id")
+    sealed = {}
+    for fn in sorted(os.listdir(os.path.join(OUT, "slates"))):
+        sj = json.load(open(os.path.join(OUT, "slates", fn)))
+        if sj.get("scoring") != C.SC_LABEL:
+            continue                                      # only projections made in the current scoring
+        for pl in sj.get("players", []):
+            sealed[(int(pl["gameId"]), int(pl["aid"]))] = (pl.get("proj"), pl.get("p10"), pl.get("p90"))
+    def side(r):
+        g = gs.loc[r.gameId] if r.gameId in gs.index else None
+        if g is None:
+            return "", ""
+        home = int(g.homeTeamId) == int(r.teamId)
+        opp = g.awayTeam if home else g.homeTeam
+        tag = "n " if bool(g.get("neutralSite", False)) else ("vs " if home else "at ")
+        res = ""
+        if "homePoints" in gs.columns and pd.notna(g.get("homePoints")) and pd.notna(g.get("awayPoints")):
+            us, them = (g.homePoints, g.awayPoints) if home else (g.awayPoints, g.homePoints)
+            res = ("W " if us > them else "L ") + f"{int(us)}-{int(them)}"
+        return tag + str(opp), res
+    logs = {}
+    for r in gl.sort_values("date").itertuples():
+        opp, res = side(r)
+        pj = sealed.get((int(r.gameId), int(r.aid)), (None, None, None))
+        logs.setdefault(str(int(r.aid)), []).append([pd.Timestamp(r.date).strftime("%Y-%m-%d"), opp, res, r1(r.min),
+            int(r.pts), int(r.reb), int(r.ast), int(r.stl), int(r.blk), int(r.to), int(r.fgm), int(r.fga),
+            int(r.fg3m), int(r.ftm), int(r.fta), r1(r.fp3), pj[0], pj[1], pj[2]])
+    jdump("gamelogs.json", dict(updated=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), scoring_label=C.SC_LABEL,
+          cols="date opp result min pts reb ast stl blk to fgm fga fg3m ftm fta fp proj p10 p90".split(), p=logs))
+except Exception as ex:          # game logs must never block the board
+    print("game logs skipped:", ex)
 # ---------- daily share graphics from today's sealed slate
 try:
     import share

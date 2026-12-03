@@ -602,3 +602,6 @@ tr.det-t .det-today{border-top:1px solid var(--line);padding-top:var(--space-4)}
 .pp-bar i.hot{background:var(--accent);opacity:1}
 .pp-bar u{position:absolute;top:-3px;width:2px;height:18px;background:var(--ink);text-decoration:none}
 @media(max-width:600px){.pp-mb{grid-template-columns:7em minmax(0,1fr) 3em}}
+.gl-tbl td small{display:block;font-size:12px;color:var(--muted)}
+.gl-tbl td small.miss{color:var(--acc-ink)}
+.gl-tbl td:first-child{white-space:nowrap}

@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=e21cbbe205">
+<link rel="stylesheet" href="/style.css?v=8bae0a9758">
 <meta name="robots" content="noindex">
 </head>
 <body>
@@ -50,6 +50,9 @@
 <div><span class="lbl">Per game</span><h2>Season averages</h2><div class="scroll" tabindex="0" role="region" aria-label="Season averages per game (scrolls sideways)"><table><thead><tr><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">STL</th><th class="n">BLK</th><th class="n">TO</th></tr></thead><tbody id="pp-avg"></tbody></table></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Shooting per game (scrolls sideways)" style="margin-top:16px"><table><thead><tr><th class="n">FGM-FGA</th><th class="n">FG%</th><th class="n">3PM</th><th class="n">FTM-FTA</th><th class="n">FT%</th><th class="n">Games</th></tr></thead><tbody id="pp-shoot"></tbody></table></div>
 <p class="note" id="pp-trend" style="margin-top:16px"></p></div></div></section>
+<section class="band tight" id="log"><div class="wrap">
+<div class="sec-head"><div><span class="lbl">Game by game</span><h2>Game log</h2></div><p>Every game this season, newest first, with fantasy points in site scoring. Where the model sealed a projection for that game, it sits next to the result.</p></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Game log (scrolls sideways)"><table class="gl-tbl"><thead><tr><th>Date</th><th>Opponent</th><th>Result</th><th class="n">MIN</th><th class="n">PTS</th><th class="n">REB</th><th class="n">AST</th><th class="n">STL</th><th class="n">BLK</th><th class="n">TO</th><th class="n">FG</th><th class="n">3PM</th><th class="n">FT</th><th class="n">FP</th><th class="n">Proj.</th></tr></thead><tbody id="pp-log"><tr><td colspan="15" class="note">Loading</td></tr></tbody></table></div></div></section>
 <section class="band tight"><div class="wrap"><p class="disc">Projections are educational and unpaid. <a href="/methods/basketball/">How the model works</a> · <a href="/track-record/">Every sealed forecast and its grade</a> · <a href="/basketball/">Back to today's board</a></p></div></section>
 </main>
 <footer class="band" style="padding-block:28px"><div class="wrap" style="display:grid;gap:10px">
@@ -64,7 +67,7 @@ const tip=t=>new Date(t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-di
 const day=d=>{const[y,m,dd]=d.split('-').map(Number);return new Date(Date.UTC(y,m-1,dd,12)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})};
 const J=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 const LS=$('live-status')||{};
-Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/history.json'),J('/data/cbb/teams.json')]).then(async([B,WK,H,TM])=>{
+Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/history.json'),J('/data/cbb/teams.json'),J('/data/cbb/gamelogs.json')]).then(async([B,WK,H,TM,GL])=>{
  if(!B){$('pp-upd').textContent='The board could not be loaded right now.';LS.textContent='Player data could not be loaded.';return}
  const R=B.rows,r=R.find(x=>x[16]===AID);
  const TC=(TM&&TM.teams)||{};const chip=t=>{const c=TC[t];return c?`<span class="tc" style="background:${c[1]};color:${c[2]}" aria-hidden="true">${esc(c[0])}</span>`:''};
@@ -94,6 +97,8 @@ Promise.all([J('/data/cbb/board.json'),J('/data/cbb/week.json'),J('/data/cbb/his
  $('pp-avg').innerHTML=`<tr><td class="n">${f1(r[5])}</td><td class="n">${f1(r[6])}</td><td class="n">${f1(r[7])}</td><td class="n">${f1(r[8])}</td><td class="n">${f1(r[9])}</td><td class="n">${f1(r[10])}</td><td class="n">${f1(r[11])}</td></tr>`;
  const pct=(m,a)=>a>0?Math.round(m/a*1000)/10+'%':'n/a';
  $('pp-shoot').innerHTML=`<tr><td class="n">${f1(r[22])}-${f1(r[23])}</td><td class="n">${pct(r[22],r[23])}</td><td class="n">${f1(r[21])}</td><td class="n">${f1(r[24])}-${f1(r[25])}</td><td class="n">${pct(r[24],r[25])}</td><td class="n">${r[13]}</td></tr>`;
+ const lg2=GL&&GL.p&&GL.p[String(AID)];
+ $('pp-log').innerHTML=lg2&&lg2.length?lg2.slice().reverse().map(g=>{const pj=g[16]!=null?`<td class="n">${f1(g[16])}<small class="${g[15]>=g[17]&&g[15]<=g[18]?'':'miss'}">${f1(g[17])}–${f1(g[18])}</small></td>`:'<td class="n note">–</td>';return `<tr><td>${esc(day(g[0]))}</td><td>${esc(g[1])}</td><td>${esc(g[2])}</td><td class="n">${f1(g[3])}</td><td class="n">${g[4]}</td><td class="n">${g[5]}</td><td class="n">${g[6]}</td><td class="n">${g[7]}</td><td class="n">${g[8]}</td><td class="n">${g[9]}</td><td class="n">${g[10]}-${g[11]}</td><td class="n">${g[12]}</td><td class="n">${g[13]}-${g[14]}</td><td class="n"><b>${f1(g[15])}</b></td>${pj}</tr>`}).join(''):`<tr><td colspan="15" class="note">${GL?'No games logged yet.':'The game log is added by the next morning update.'}</td></tr>`;
  const hp=H&&H.p&&H.p[String(AID)]||[];
  $('pp-trend').textContent=hp.length>1?`Season rank over the last ${hp.length} updates: ${hp.map(x=>'No. '+x[2]).join(', ')}.`:`His rank history starts ${hp.length?day(hp[0][0]):'with the next update'} and builds every morning.`;
  LS.textContent=`${r[1]} loaded: No. ${r[0]} on the season board.`;
