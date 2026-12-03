@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=3606d54c0b">
+<link rel="stylesheet" href="/style.css?v=32fa748ccd">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Daily college fantasy basketball projections", "description": "Projected fantasy points with 80% ranges for every D-I men's college basketball player-game, sealed before tipoff and graded after.", "url": "https://comceleney.github.io/basketball/", "creator": {"@type": "Person", "name": "Connor McEleney"}, "isAccessibleForFree": true, "temporalCoverage": "2026-11-01/..", "keywords": ["college basketball", "fantasy basketball", "projections"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://comceleney.github.io/data/cbb/board.json"}]}</script>
 </head>
 <body>
@@ -186,26 +186,29 @@ Promise.all([get('/data/cbb/board.json'),get('/data/cbb/seals.json'),get('/data/
  const allNames=new Set([...(R||[]).map(r=>norm(r[1])),...P.map(r=>norm(r.name)),...((WK&&WK.weeks)||[]).flatMap(w=>w.rows.map(r=>norm(r[1])))]);
  const setLG=()=>{MINE=new Set(LG.mine.map(norm));TAKEN=new Set(LG.taken.map(norm));
   const n=LG.mine.length+LG.taken.length,miss=[...LG.mine,...LG.taken].filter(x=>!allNames.has(norm(x)));
-  $('lg-sum').textContent=n?(LG.mine.length+' mine \u00b7 '+LG.taken.length+' taken'):'Not set';
+  $('lg-sum').textContent=(LG.fx&&!LG.team)?'Pick your team':n?(LG.mine.length+' mine \u00b7 '+LG.taken.length+' taken'):'Not set';$('lg-sum').classList.toggle('warn',!!(LG.fx&&!LG.team));
   $('lg-match').textContent=n?(n-miss.length)+' of '+n+' names matched a player on this site.'+(miss.length?' Not found (often players outside the top 300 or with no games yet): '+miss.slice(0,12).join(', ')+(miss.length>12?'…':''):''):'';
-  $('lg-mine').value=LG.mine.join('\n');$('lg-taken').value=LG.taken.join('\n');ls.set('bb-league',LG)};
+  $('lg-mine').value=LG.mine.join('\n');$('lg-taken').value=LG.taken.join('\n');try{ls.set('bb-league',LG)}catch(e){const L2=Object.assign({},LG);delete L2.fx;ls.set('bb-league',L2)}};
  const lgOK=name=>{const k=norm(name);return mode==='all'||(mode==='avail'?!MINE.has(k)&&!TAKEN.has(k):MINE.has(k))};
  const lgTag=name=>{const k=norm(name);return MINE.has(k)?' <span class="tag2">My team</span>':TAKEN.has(k)?' <span class="tag2 ret">Taken</span>':''};
  const drawMode=()=>{$('lg-mode').innerHTML=[['all','All players'],['avail','Available only'],['mine','My team']].map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${k===mode}">${l}</button>`).join('')};
  $('lg-mode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;ls.set('bb-mode',mode);drawMode();if(window.__bbRedraw)window.__bbRedraw()});
- ['lg-mine','lg-taken'].forEach(id=>$(id).addEventListener('change',()=>{LG={mine:splitNames($('lg-mine').value),taken:splitNames($('lg-taken').value)};setLG();if(window.__bbRedraw)window.__bbRedraw()}));
- $('lg-clear').addEventListener('click',()=>{LG={mine:[],taken:[]};setLG();$('lg-team-wrap').hidden=true;$('lg-file').value='';if(window.__bbRedraw)window.__bbRedraw()});
+ ['lg-mine','lg-taken'].forEach(id=>$(id).addEventListener('change',()=>{LG={mine:splitNames($('lg-mine').value),taken:splitNames($('lg-taken').value)};FX=null;setLG();if(window.__bbRedraw)window.__bbRedraw()}));
+ $('lg-clear').addEventListener('click',()=>{LG={mine:[],taken:[]};FX=null;setLG();$('lg-team-wrap').hidden=true;$('lg-file').value='';if(window.__bbRedraw)window.__bbRedraw()});
  let FX=null;
  const parseCSV=t=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))};
- const applyFX=team=>{if(!FX)return;LG={mine:FX.filter(r=>r.st===team).map(r=>r.n),taken:FX.filter(r=>r.st&&r.st!==team&&!/^(fa|w|w \(.*\)|waivers?)$/i.test(r.st)).map(r=>r.n)};setLG();if(window.__bbRedraw)window.__bbRedraw()};
+ const fxTeams=()=>[...new Set(FX.map(r=>r.st).filter(x=>x&&!/^(fa|w|w \(.*\)|waivers?)$/i.test(x)))].sort();
+ const showPicker=team=>{$('lg-team').innerHTML='<option value="">Choose your team</option>'+fxTeams().map(t=>`<option${t===team?' selected':''}>${esc(t)}</option>`).join('');$('lg-team-wrap').hidden=false};
+ const applyFX=team=>{if(!FX)return;LG={mine:team?FX.filter(r=>r.st===team).map(r=>r.n):[],taken:FX.filter(r=>r.st&&r.st!==team&&!/^(fa|w|w \(.*\)|waivers?)$/i.test(r.st)).map(r=>r.n),fx:FX.map(r=>[r.n,r.st]),team:team||''};setLG();if(window.__bbRedraw)window.__bbRedraw()};
  $('lg-file').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const rows=parseCSV(String(rd.result));const h=(rows[0]||[]).map(x=>x.trim().toLowerCase());const ni=h.findIndex(x=>x==='player'||x==='name'),si=h.findIndex(x=>x==='status'||x==='owner'||x==='team owner'||x==='fantasy team');
   if(ni<0){$('lg-file-msg').textContent='That file has no Player or Name column. Try pasting names instead.';return}
   FX=rows.slice(1).map(r=>({n:(r[ni]||'').trim(),st:si>=0?(r[si]||'').trim():''})).filter(r=>r.n);
-  const teams=[...new Set(FX.map(r=>r.st).filter(x=>x&&!/^(fa|w|w \(.*\)|waivers?)$/i.test(x)))].sort();
+  const teams=fxTeams();
   if(si<0||!teams.length){LG={mine:[],taken:FX.map(r=>r.n)};setLG();$('lg-file-msg').textContent='No Status column found, so every player in the file was marked taken.';if(window.__bbRedraw)window.__bbRedraw();return}
-  $('lg-team').innerHTML='<option value="">Choose your team</option>'+teams.map(t=>`<option>${esc(t)}</option>`).join('');$('lg-team-wrap').hidden=false;
-  $('lg-file-msg').textContent=FX.length+' players read, '+teams.length+' fantasy teams found. Pick yours.';applyFX('')};rd.readAsText(f)});
+  const keep=LG.team&&teams.includes(LG.team)?LG.team:'';showPicker(keep);
+  $('lg-file-msg').textContent=FX.length+' players read, '+teams.length+' fantasy teams found.'+(keep?' Kept your team, '+keep+'.':' Pick yours below.');applyFX(keep);if(!keep)$('lg-team').focus()};rd.readAsText(f)});
  $('lg-team').addEventListener('change',e=>applyFX(e.target.value));
+ if(LG.fx&&LG.fx.length){FX=LG.fx.map(([n,st])=>({n,st}));showPicker(LG.team||'')}
  setLG();drawMode();
  // ---- compare and trends
  const HP=(HI&&HI.p)||{};

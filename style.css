@@ -579,3 +579,4 @@ body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .seg button{min-height:44px;padding:0 6px}
  .drawer{padding:18px var(--space-4)}
 }
+.tb-v.warn{color:var(--acc-ink)}
