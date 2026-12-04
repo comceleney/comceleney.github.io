@@ -7,9 +7,10 @@ on:
   # The pipeline is safe to rerun: a day's slate is sealed once and never overwritten, and games that
   # have already tipped are left out of the seal.
   schedule:
-    - cron: "17 13 * * *"   # 7:17 a.m. Central (standard time)
-    - cron: "43 14 * * *"   # 8:43 a.m. Central, backup
-    - cron: "11 16 * * *"   # 10:11 a.m. Central, backup
+    - cron: "07 11 * * *"   # 5:07 a.m. Central (standard time)
+    - cron: "23 12 * * *"   # 6:23 a.m. Central
+    - cron: "41 13 * * *"   # 7:41 a.m. Central
+    - cron: "11 16 * * *"   # 10:11 a.m. Central, backup if GitHub skipped or delayed the morning runs
   workflow_dispatch:
 
 permissions:
