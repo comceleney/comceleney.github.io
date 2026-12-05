@@ -47,6 +47,14 @@ if os.path.exists(wp):
         for r in w.get("rows", []):
             e = idx.setdefault(str(r[10]), {})
             e.setdefault("name", r[1]); e.setdefault("team", r[2]); e.setdefault("pos", r[3])
+# and every player on a D-I roster, so search can find anyone
+rp = P("data/cbb/roster.json")
+if os.path.exists(rp):
+    for aid, b in json.load(open(rp)).get("players", {}).items():
+        if not b.get("name"):
+            continue
+        e = idx.setdefault(str(aid), {})
+        e.setdefault("name", b["name"]); e.setdefault("team", b.get("team") or ""); e.setdefault("pos", b.get("pos") or "")
 on = {str(r[16]) for r in board["rows"]}
 for aid, e in idx.items():
     if aid not in on:
@@ -82,12 +90,14 @@ for aid, e in idx.items():
         f.write(out)
 
 order = sorted(idx.values(), key=lambda e: (e.get("rank") or 9999, e["name"]))
+json.dump(dict(p=[[e["slug"], e["name"], e["team"], e.get("pos") or "", e.get("rank")] for e in order]),
+          open(P("data/cbb/players/search.json"), "w"), separators=(",", ":"))
 items = "".join(
     f'<li><a href="/basketball/players/{e["slug"]}/"><b>{html.escape(e["name"])}</b>'
     f'<span>{html.escape(e["team"])}, {POS.get(e["pos"], e["pos"])}</span>'
-    f'<em>{("No. " + str(e["rank"])) if e.get("rank") else "Off the board"}</em></a></li>' for e in order)
+    f'<em>{("No. " + str(e["rank"])) if e.get("rank") else "Off the board"}</em></a></li>' for e in order if e.get("rank"))
 with open(P("basketball/players/index.html"), "w") as f:
-    f.write(open(P("pipeline/players_index_template.html")).read().replace("__LIST__", items))
+    f.write(open(P("pipeline/players_index_template.html")).read().replace("__LIST__", items).replace("__COUNT__", f"{len(idx):,}"))
 
 with open(P("sitemap-players.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

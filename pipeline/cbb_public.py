@@ -254,7 +254,7 @@ for row in board:
 jdump("history.json", hist)
 # ---------- game logs for board players (player pages), in current scoring, with any sealed projection for that game
 try:
-    ids = {int(r[16]) for r in board} | {int(p["aid"]) for p in slate} | {int(r[10]) for w in weeks for r in w["rows"]} | {int(a) for a in jload("players/index.json", {})}
+    ids = {int(r[16]) for r in board} | {int(p["aid"]) for p in slate} | {int(r[10]) for w in weeks for r in w["rows"]} | {int(a) for a in jload("players/index.json", {})} | {int(a) for a in jload("roster.json", {}).get("players", {})}
     gl = L[L.aid.isin(ids) & (L["min"] > 0)].copy()
     gs = G.drop_duplicates("id").set_index("id")
     sealed = {}
